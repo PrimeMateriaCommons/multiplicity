@@ -1,0 +1,32 @@
+{
+  "schema": "av/contract/v1",
+  "contract_id": "multiplicity-ontological-foundations",
+  "source_type": "doc",
+  "source_path": "contracts/Multiplicity Ontological Foundations.md",
+  "source_hash": "sha256:aad51b463bed704587311d8d20d2d526c5f6d00061978c1e9d573255a97906c6",
+  "phase": "S0",
+  "status": "source-bound",
+  "date": "2026-12-17",
+  "preserved_verdict": "NOT_EVALUATED",
+  "description": "Ontological Multiplicity Across Categorical, Physical, and Philosophical Domains \u2014 integrated structural analysis and vocabulary contract, transposed into the .av language pack lexlean.std.multiplicity@1.0.0.",
+  "anchor_kappa": "",
+  "acceptance_criteria": [
+    "source_hash matches sha256(canonical Multiplicity Ontological Foundations.md)",
+    "language pack multiplicity@1.0.0 implements the three-tier glossary (exact / structural_count / conditional / position)",
+    "Tier 1 entries carry axiom declarations audited against forbidden set",
+    "Tier 2 entries typed as count/structural correspondence, not M:X\u2192N",
+    "Tier 3 entries annotated conditional/illustrative, no theorem obligation",
+    "multiplicity_as_ontology carried as position note, not axiom/theorem",
+    "K_0 and Grothendieck group completion are separate entries",
+    "sources are primary literature, versioned in glossary anchor",
+    "glossary carries @1.0.0 with declared and hashed axiom set (theory_kappa pattern)"
+  ],
+  "inputs": {
+    "contract_source": "contracts/Multiplicity Ontological Foundations.md",
+    "language_pack": "language/multiplicity@1.0.0/lexicon.toml"
+  },
+  "outputs": {
+    "glossary": "language/multiplicity@1.0.0/entries/",
+    "component": "library/multiplicity.av"
+  }
+}

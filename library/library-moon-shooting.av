@@ -1,0 +1,7 @@
+{
+  "schema": "av/component/v1",
+  "name": "library-moon-shooting",
+  "type": "experimental-moon-shot",
+  "source_path": "library/moon-shooting",
+  "verdict": "NOT_EVALUATED"
+}

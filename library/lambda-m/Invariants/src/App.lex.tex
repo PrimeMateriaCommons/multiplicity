@@ -1,0 +1,53 @@
+\begin{lexlean}{App}
+\useglossary{lexlean.std.bool@1.2.0}
+\useglossary{lexlean.std.nat@1.2.0}
+\useglossary{prism.arch@1.0.0}
+\importmodule{Foundation.Library.V1.Model}
+\importmodule{Foundation.View.Text.V1.Model}
+\title{Natural number}
+\begin{semanticmodule}
+definition{name: identity, parameters: [value : Nat], result: Nat, body: value}
+
+definition{name: dispatch, parameters: [request : Bytes], result: Bytes, body: request}
+
+theorem{
+  name: answers_with_the_request,
+  parameters: [request : Bytes],
+  statement: ((dispatch request) = request),
+  proof: simplify{
+    definitions: [dispatch]
+  },
+  axioms: []
+}
+
+theorem{
+  name: identity_reflexive,
+  parameters: [value : Nat],
+  statement: ((identity value) = value),
+  proof: simplify{
+    definitions: [identity]
+  },
+  axioms: []
+}
+
+definition{
+  name: acceptance,
+  parameters: [],
+  result: Bool,
+  body: (prim equal (identity 42) 42 : Bool)
+}
+
+definition{
+  name: probeLibrary,
+  parameters: [],
+  result: Foundation.Library.V1.Model::NativeLibrary,
+  body: (record Foundation.Library.V1.Model::NativeLibrary {profile := "prismpm/native-library/1", name := "Invariants", cargoName := "invariants", cargoVersion := "0.1.0", cargoDescription := "Invariants library package", cargoRepository := "https://github.com/UOR-Foundation/Invariants", cargoHomepage := "https://github.com/UOR-Foundation/Invariants", exportRoots := (cons "Invariants.App.acceptance" (cons "Invariants.App.identity" (cons "Invariants.App.dispatch" (nil String)))), acceptanceRoots := (cons "Invariants.App.acceptance" (nil String))})
+}
+definition{
+  name: application,
+  parameters: [],
+  result: Foundation.View.Text.V1.Model::TextApplication,
+  body: (record Foundation.View.Text.V1.Model::TextApplication {profile := "prismpm/text-application/1", name := "invariants", cargoName := "invariants", cargoVersion := "0.1.0", cargoDescription := "Invariants native library acceptance application", cargoRepository := "", cargoHomepage := "", libraryRoots := (cons "Invariants.App.dispatch" (nil String)), acceptanceVectors := (cons (record Foundation.View.Text.V1.Model::AcceptanceVector {request := 0x68656c6c6f, response := 0x68656c6c6f}) (nil Foundation.View.Text.V1.Model::AcceptanceVector)), entryRoot := "Invariants.App.dispatch", coreContract := "hologram:guest/core-wasm@1", requestMaximum := (64 : UInt32), responseMaximum := (128 : UInt32), guestAllocationMaximum := (256 : UInt32), capabilitiesEmpty := true, fatArchive := true, primaryLayer := (0 : UInt8), viewLayer := (1 : UInt8), view := (record Foundation.View.Text.V1.Model::TextView {title := "Invariants", heading := "Invariants", inputLabel := "Request", submitLabel := "Send", outputLabel := "Identity", inputError := "Invalid request", responseError := "Invalid response"})})
+}
+\end{semanticmodule}
+\end{lexlean}

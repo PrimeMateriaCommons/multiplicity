@@ -1,0 +1,898 @@
+\documentclass[11pt,a4paper]{article}
+
+% ============================================================================
+% PACKAGES
+% ============================================================================
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage{bm}
+\usepackage{booktabs}
+\usepackage{longtable}
+\usepackage{array}
+\usepackage{xcolor}
+\usepackage{epigraph}
+\usepackage{tcolorbox}
+\usepackage{fancyhdr}
+\usepackage{hyperref}
+\usepackage{enumitem}
+\usepackage{tikz}
+\usepackage{float}
+\usepackage{caption}
+\usepackage{listings}
+\usepackage{natbib}
+\usepackage{titlesec}
+\usepackage{microtype}
+
+\hypersetup{
+    colorlinks=true,
+    linkcolor=blue!60!black,
+    urlcolor=blue!60!black,
+    citecolor=blue!60!black,
+    pdftitle={The Diagnosis and the Discipline},
+    pdfauthor={Van Gelder, Van Osdol, McCae, and Ezzine},
+    pdfsubject={Neo-Khaldunian Philosophy and Post-Trauma Physics},
+}
+
+\lstset{
+    basicstyle=\ttfamily\footnotesize,
+    breaklines=true,
+    frame=single,
+    backgroundcolor=\color{gray!5},
+    columns=fullflexible,
+}
+
+% ============================================================================
+% THEOREM ENVIRONMENTS
+% ============================================================================
+\newtheorem{definition}{Definition}[section]
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{principle}[theorem]{Principle}
+\newtheorem{remark}[theorem]{Remark}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{protocol}[theorem]{Protocol}
+\newtheorem{requirement}[theorem]{Requirement}
+\newtheorem{gate}[theorem]{Gate}
+\newtheorem{failure}[theorem]{Failure Mode}
+\newtheorem{invariant}[theorem]{Invariant}
+\newtheorem{criterion}[theorem]{Criterion}
+\newtheorem{prediction}[theorem]{Prediction}
+\newtheorem{obligation}[theorem]{Obligation}
+
+% ============================================================================
+% HEADER
+% ============================================================================
+\pagestyle{fancy}
+\fancyhf{}
+\rhead{\small\textit{The Diagnosis and the Discipline}}
+\lhead{\small\textit{Composition Report}}
+\cfoot{\thepage}
+
+\setlength{\epigraphwidth}{0.72\textwidth}
+
+% ============================================================================
+% SHORTCUTS
+% ============================================================================
+\newcommand{\calT}{\mathcal{T}}
+\newcommand{\calC}{\mathcal{C}}
+\newcommand{\calK}{\mathcal{K}}
+\newcommand{\calU}{\mathcal{U}}
+\newcommand{\calR}{\mathcal{R}}
+\newcommand{\calS}{\mathcal{S}}
+\newcommand{\calA}{\mathcal{A}}
+\newcommand{\calD}{\mathcal{D}}
+\newcommand{\calM}{\mathcal{M}}
+\newcommand{\calX}{\mathcal{X}}
+\newcommand{\calE}{\mathcal{E}}
+\newcommand{\Hol}{\mathrm{Hol}}
+\newcommand{\Tr}{\mathrm{Tr}}
+\newcommand{\Lip}{\mathrm{Lip}}
+\newcommand{\HASH}{\mathrm{Hash}}
+\newcommand{\REJEXP}{\texttt{REJ\_EXPANSION}}
+\newcommand{\REJENT}{\texttt{REJ\_ENTROPY}}
+\newcommand{\REJABS}{\texttt{REJ\_ABSORPTION}}
+\newcommand{\REJBRIDGE}{\texttt{REJ\_BRIDGE}}
+\newcommand{\REJIRR}{\texttt{REJ\_IRREVERSIBLE}}
+\newcommand{\REJMODEL}{\texttt{REJ\_MODEL\_VALIDITY}}
+\newcommand{\REJLEDGER}{\texttt{REJ\_NO\_LEDGER}}
+\newcommand{\REJUNTYPED}{\texttt{REJ\_UNTYPED\_ASSUMPTIONS}}
+\newcommand{\REJSTALE}{\texttt{REJ\_STALE\_DIAGNOSIS}}
+\newcommand{\REJCOVER}{\texttt{REJ\_LOW\_COVERAGE}}
+\newcommand{\WARNTIME}{\texttt{WARN\_TIMESCALE\_VIOLATION}}
+\newcommand{\SIGGOV}{\texttt{SIG\_GOV\_KILL}}
+
+% ============================================================================
+\begin{document}
+
+% ============================================================================
+% TITLE PAGE
+% ============================================================================
+\begin{titlepage}
+\centering
+\vspace*{2cm}
+
+{\small\textsc{Multiplicity Social Physics \textperiodcentered\ Third Wave}}\\[0.4em]
+{\small\textsc{and}}\\[0.4em]
+{\small\textsc{Neo-Khaldunian Philosophy \textperiodcentered\ Research Program}}\\[2.5em]
+
+\rule{0.85\textwidth}{0.4pt}\\[1.2em]
+
+{\LARGE\bfseries The Diagnosis and the Discipline}\\[0.8em]
+
+{\Large A Composition of Neo-Khaldunian Philosophy\\[0.3em]
+and Post-Trauma Physics}\\[1.8em]
+
+{\large\itshape On the hierarchical composition of onto-epistemic diagnosis\\[0.2em]
+and fail-closed operational control}\\[1.8em]
+
+\rule{0.85\textwidth}{0.4pt}\\[2.5em]
+
+{\large Ryan O.~Van Gelder \quad\textperiodcentered\quad Tyler Van Osdol \quad\textperiodcentered\quad Amy McCae}\\[0.5em]
+{\large with a substantive engagement of the work of Jelel Ezzine}\\[2.5em]
+
+\begin{minipage}{0.82\textwidth}
+\small
+\textbf{Abstract.}\;
+Two independent research programs converge on the same architectural conclusion: a knowledge system that misrepresents the system it is trying to govern cannot produce valid stability certificates. Neo-Khaldunian Philosophy (NK) diagnoses the misrepresentation at the civilizational scale; Post-Trauma Physics (PTP) disciplines it at the transition scale. This report specifies their composition. It establishes the structural isomorphisms that connect the two frameworks (Linchpin Paradox $\leftrightarrow$ autocatalytic regime; Endarkenment $\leftrightarrow$ false-healthy regime; MOE Triad $\leftrightarrow$ deficit field; domestication events $\leftrightarrow$ suppression and liability gates; wrong-model claim $\leftrightarrow$ model-system gap). It then specifies the composition itself: a hierarchical structure whose three premises (the diagnosis's soundness, the bridge's translation, the gate's conditional validity) must each be discharged, and whose validity is a conjunction, not a disjunction. The composition produces a new object---the \emph{diagnosed assumption ledger}---that neither framework produces alone. It requires a two-loop architecture, a model-validity gate, a two-level reversion rule, a model-level override primitive, and a legal meta-certificate. It is tested by four pre-registered predictions (CP1--CP4) and is subject to four failure modes. The composition is \emph{partially falsifiable}: the pilot tests the bridge and the gate, not the diagnosis's foundation. The system that cannot lie about its own capacity requires both the diagnosis of the misalignment and the discipline that refuses to execute on an undiagnosed or stale model.
+\end{minipage}
+
+\vfill
+
+{\small \today}
+\end{titlepage}
+
+\tableofcontents
+\newpage
+
+% ============================================================================
+\part{Preliminaries}
+% ============================================================================
+
+\section{Introduction}
+
+\subsection{The Convergent Diagnosis}
+
+Two research programs, developed independently and from different lineages, have arrived at the same structural claim: \emph{a certificate is only as valid as the model it certifies, and a model that misrepresents the system it governs will produce certificates that are formally sound and substantively void}.
+
+The first is \textbf{Neo-Khaldunian Philosophy} (NK), developed by Jelel Ezzine at the Neo-Khaldunian Institute. NK diagnoses a civilizational condition---the \emph{Metacrisis}---in which the modern Western configuration of metaphysics, ontology, and epistemology is structurally misaligned with what is. Ezzine states the claim in control-theoretic language:
+
+\begin{quote}\itshape
+``A control engineer confronted with a dynamical system will confirm what every stability theorist knows: you cannot secure the stability of a system using a model that misrepresents the system's actual dynamics. The analysis may be internally consistent, the mathematics impeccable---but if the model is wrong, the stability certificate is void.'' \citep{nk2025}
+\end{quote}
+
+The second is \textbf{Post-Trauma Physics} (PTP), developed by Van Gelder, Van Osdol, and McCae within the Multiplicity Social Physics framework. PTP specifies a governance control plane in which every state transition must carry a machine-checked witness that certifies both contraction (\(c_W \le c_{\text{gate}}\)) and target-set membership (\(x^* \in \calT_{\text{safe}}\)). The framework's central correctness requirement is that contraction alone is insufficient---a contractive map can converge to an unhealthy fixed point---and that the certificate is therefore \emph{model-relative}.
+
+The two claims are the same claim at different scales. NK names the source of the model's misalignment; PTP specifies the runtime discipline that refuses to execute on it. This report specifies their composition.
+
+\subsection{The Structure of the Report}
+
+The report proceeds in seven parts:
+
+\begin{itemize}[leftmargin=2em]
+    \item \textbf{Part I} presents the two frameworks as independent objects. Sections 2 and 3 summarize NK and PTP respectively, at the level of detail needed for the composition.
+    \item \textbf{Part II} establishes the five structural isomorphisms that connect the frameworks. Section 4 formalizes them as basin, projection, hierarchy, signature, and meta-witness statements, and distinguishes isomorphism from identity.
+    \item \textbf{Part III} specifies the composition itself. Sections 5--7 establish the hierarchical structure, the three-premise inference form, and the bridge premise that connects the diagnosis to the ledger.
+    \item \textbf{Part IV} specifies the new object the composition produces: the \emph{diagnosed assumption ledger}. Sections 8--10 specify the typing relation, the timescale separation, and the model-validity gate.
+    \item \textbf{Part V} specifies the composition's operational mechanisms: the two-level reversion rule (§11), the model-level override primitive (§12), and the legal meta-certificate (§13).
+    \item \textbf{Part VI} specifies the composition's empirical content: the four pre-registered predictions (CP1--CP4, §14) and the composition's failure modes (§15).
+    \item \textbf{Part VII} concludes with the composition's honest epistemic status (§16) and its deployment conditions (§17).
+\end{itemize}
+
+\subsection{The Report's Central Claim}
+
+The composition's central claim is stated once, at the outset:
+
+\begin{principle}[The Composition Claim]
+The composition is valid if and only if \emph{all three} of the following premises hold:
+\begin{enumerate}[leftmargin=2em]
+    \item \textbf{The diagnosis's soundness:} NK's diagnosis of the MOE misalignment is sound.
+    \item \textbf{The bridge's translation:} the diagnosis translates to a typed and current ledger.
+    \item \textbf{The gate's conditional validity:} the gate's certificate is valid relative to the diagnosed model.
+\end{enumerate}
+The composition is a conjunction, not a disjunction. A failure of any one premise is a failure of the composition.
+\end{principle}
+
+The composition's honesty is in \emph{naming} the first premise as the one that the pilot cannot discharge. NK's soundness is a foundational claim; the pilot tests the bridge and the gate, not the foundation.
+
+% ============================================================================
+\part{The Two Frameworks}
+% ============================================================================
+
+\section{Neo-Khaldunian Philosophy: A Summary}
+\label{sec:nk-summary}
+
+\subsection{The Metacrisis and the MOE Triad}
+
+NK's central concept is the \emph{Metacrisis}: the structural misalignment between modern Western civilization's foundational metaphysical assumptions, ontological architecture, and epistemological framework---its MOE Triad---and what is.
+
+\begin{definition}[The MOE Triad]
+A civilization's MOE Triad is the triple
+\[
+    \bigl(M, O, E\bigr)
+\]
+of its metaphysical commitments (what ultimately exists), its ontological architecture (how entities are constituted, bounded, and related), and its epistemological framework (how knowledge is produced and validated).
+\end{definition}
+
+The modern Western MOE is characterized by:
+\begin{itemize}[leftmargin=2em]
+    \item \textbf{Metaphysics:} substance rather than process.
+    \item \textbf{Ontology:} discrete, context-independent entities rather than relational, emergent processes.
+    \item \textbf{Epistemology:} universal, observer-independent knowledge rather than situated, contextually embedded understanding.
+\end{itemize}
+
+The Metacrisis is the claim that this configuration is \emph{misaligned with what is}, and that the misalignment is the structural condition that produces the Polycrisis (the cross-domain symptomatic expression of the Metacrisis).
+
+\subsection{The Linchpin Paradox}
+
+NK identifies a structural paradox at the heart of the Metacrisis:
+
+\begin{principle}[The Linchpin Paradox]
+MOE revision is most urgently needed precisely when the conditions for it are worst. The Polycrisis furnishes the richest diagnostic signal while simultaneously eroding the \emph{'Asabiyyah} that would make revision possible.
+\end{principle}
+
+The 'Asabiyyah is NK's name (from Ibn Khaldun) for social cohesion, collective solidarity, and civilizational vitality. It is the dynamic force whose presence enables reconstruction and whose absence makes decline self-reinforcing. Under Metacrisis conditions, the 'Asabiyyah is progressively eroded by the very crisis that requires it to be strong.
+
+\subsection{The Endarkenment}
+
+NK's counter-reading of the Western Enlightenment:
+
+\begin{principle}[The Endarkenment]
+The Western Enlightenment produced real gains (precision, technique, scientific advance) at the cost of onto-epistemic adequacy. It substituted a pluriversal, relational knowing with a monist, analytic one. The gains in technical precision were purchased at the cost of the epistemological framework that makes relational reality intelligible.
+\end{principle}
+
+The Endarkenment is not a dismissal of the Enlightenment's achievements. It is the claim that the achievements are \emph{partial}: a laser illuminates only where it points, and the Sun presences everywhere simultaneously.
+
+\subsection{The Three Instruments}
+
+NK proposes three instruments:
+
+\begin{enumerate}[leftmargin=2em]
+    \item \textbf{NKIE} (Neo-Khaldunian Integrated Epistemology): a four-committee validation architecture with strict veto logic, implementing the \(\Pi\)-gate (individual), \(\Phi\)-gate (material), \(\Lambda\)-gate (collective), and \(\Omega\)-gate (ontological) with three bidirectional bridges between domains.
+    \item \textbf{KCH Index} (Khaldunian Civilization Health): a $3 \times 5$ indicator architecture over the 'Asabiyyah, 'Adl, and 'Umran dimensions, aggregated in geometric means into a composite score in Khalduns.
+    \item \textbf{OED} (Onto-Epistemic Diagnostics): a forensic methodology that enters each domain on its own terms and identifies \emph{domestication events}---instances where relational phenomena were suppressed, deformed, or pathologized by the Cartesian paradigm's inability to accommodate them.
+\end{enumerate}
+
+\subsection{The Domestication Signature}
+
+NK identifies a recognizable signature of domestication events:
+\begin{itemize}[leftmargin=2em]
+    \item Phenomena demoted to noise or pathology when the paradigm cannot accommodate them.
+    \item Relational processes forced into discrete, linear, single-cause models.
+    \item Accumulated failures never traced to their common onto-epistemic root.
+    \item Institutional structures crystallized around the wrong framework, with active resistance to revision.
+\end{itemize}
+
+The inaugural OED case study is molecular biology: the dismissal of 98\% of the human genome as ``junk DNA,'' the pathologization of intrinsically disordered proteins, the invisibility of non-coding RNA, and the Human Genome Project's deterministic failure are all domestication events with a common root in the Cartesian insistence on discrete identity, single function, and context-independence.
+
+\section{Post-Trauma Physics: A Summary}
+\label{sec:ptp-summary}
+
+\subsection{The Deficit Field}
+
+PTP's central concept is the \emph{deficit field}: the triple
+\[
+    \bigl(\kappa(r,t),\; c(r,t),\; E(r,t)\bigr)
+\]
+at spatial coordinate $r$ and time $t$, where:
+\begin{itemize}[leftmargin=2em]
+    \item $\kappa$ is the local gauge curvature of the interaction connection---the failure of parallel transport of consent, voice, and role expectation across the connections between people.
+    \item $c$ is the Lipschitz constant of the state-feedback operator under the capacity-weighted norm---the degree to which small perturbations are absorbed (contracted) or amplified.
+    \item $E(r,t) = C_{\text{avail}}(r,t) - S_{\text{load}}(r,t)$ is the net embodied capacity, measured from opted-in autonomic telemetry.
+\end{itemize}
+
+The \emph{healthy operating envelope} requires $\kappa \approx 0$, $c < 1$, and $E \ge 0.65$ at the lower quantile. Crossing any bound places the patch outside the Banach fixed-point regime.
+
+\subsection{The Target-Set Condition}
+
+PTP's central correctness requirement:
+
+\begin{principle}[Health-Targeted Contraction]
+Banach fixed-point existence under $c \le 0.995$ is necessary but not sufficient. A contractive map can converge to a low-capacity fixed point (learned-helplessness attractor) while remaining strictly contractive. The witness must therefore certify the conjunction
+\[
+    c_W \le c_{\text{gate}} \quad \wedge \quad x^* \in \calT_{\text{safe}},
+\]
+where $\calT_{\text{safe}}$ requires $E \ge 0.75$, $\kappa_{\log} \le 0.05$, and dignity invariants.
+\end{principle}
+
+The implementable procedure is the \emph{certified fixed-point enclosure}: iterate $T$, bound the distance by Banach, certify that the resulting ball lies inside $\calT_{\text{safe}}$. The witness is $(x_0, n, c_W, W, \text{model bounds}, m)$.
+
+\subsection{The Control Plane}
+
+PTP specifies a \emph{control plane}: a deterministic loop that every state transition passes through. The loop is:
+
+\begin{center}
+Sense $\to$ Verify $\to$ Gate $\to$ Execute/Pause $\to$ Resolve $\to$ Learn
+\end{center}
+
+The loop is \emph{fail-closed}: absence of a witness is a refusal, not a deferred audit. The gate has a graded ladder (Green / Yellow / Red), a Phase Mirror resolution pipeline, and a legal attestation pipeline.
+
+\subsection{The Model-System Gap}
+
+PTP identifies a residual gap:
+
+\begin{principle}[The Model-System Gap]
+The certificates are model-relative. A Lean 4 proof certifies a statement about the model, not about the system. The assumption ledger records every assumption with a monitoring condition and an invalidation consequence, but the ledger does not close the gap.
+\end{principle}
+
+The gap is the reason for the pre-registration discipline, the refutation tests, and the reversion rule: if the model is wrong, the predictions will fail, and the framework will be refuted.
+
+\subsection{The Pre-Registered Predictions}
+
+PTP commits to six predictions, of which two are primary and four are secondary:
+
+\begin{table}[H]
+\centering
+\small
+\begin{tabular}{@{}p{1.2cm}p{5.4cm}p{4.0cm}@{}}
+\toprule
+\textbf{ID} & \textbf{Prediction} & \textbf{Failure response} \\
+\midrule
+P1 & Transient-growth flags ($c_W - w_W \ge 0.05$) predict amplification events at $\ge 2\times$ base rate & Reversion \\
+P2 & Undischarged barrier fraction predicts transient-collapse incidence & Reversion \\
+P3 & Deficit field predicts collapse at 7-day lead with AUC $\ge 0.75$ & Scope reduction \\
+P4 & Control plane refusals reduce collapse by $\ge 30\%$ & Scope reduction \\
+P5 & Recovery half-life matches entropy bound within a factor of 2 & Model revision \\
+P6 & 12-operator ceiling holds for $\beta/\alpha \approx 5.5$ & Model revision \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+% ============================================================================
+\part{Structural Isomorphisms}
+% ============================================================================
+
+\section{The Five Isomorphisms}
+\label{sec:isomorphisms}
+
+The two frameworks are structurally isomorphic at five load-bearing points. This section formalizes them precisely, distinguishing isomorphism from identity.
+
+\subsection{Basin: The Linchpin Paradox and the Autocatalytic Regime}
+
+\begin{definition}[Basin Structure]
+A basin structure is a triple $(\calX, \calT, R)$ where $\calX$ is the state space, $\calT \subset \calX$ is the safe set, and $R : \calX \to \calX$ is the recovery map. The basin structure holds the condition:
+\[
+    R \text{ is a contraction on } \calT, \quad \text{but for } x \in \calX \setminus \calT,\ R^n(x) \to x^* \notin \calT.
+\]
+\end{definition}
+
+\begin{proposition}[Linchpin Paradox as Basin Structure]
+The Linchpin Paradox is a basin structure with $\calX$ the civilizational state space, $\calT$ the set of states in which MOE revision is possible, and $R$ the recovery dynamics (the 'Asabiyyah-driven renewal process). The condition is that $R$ is contractive on $\calT$ but diverges on $\calX \setminus \calT$.
+\end{proposition}
+
+\begin{proposition}[Autocatalytic Regime as Basin Structure]
+The autocatalytic regime of PTP is a basin structure with $\calX$ the patch state space, $\calT$ the safe set defined by $\rho < 0.95$ and $E > 0.4$, and $R$ the natural recovery dynamics. The condition is that $R$ is contractive on $\calT$ but the entropy production exceeds the entropy export on $\calX \setminus \calT$.
+\end{proposition}
+
+\begin{remark}[Isomorphism, not identity]
+The two basin structures are the same \emph{structural object} (a contraction on the safe set, divergence on the complement) instantiated in different variables (civilizational 'Asabiyyah vs. patch entropy). The composition's value is that it allows the diagnosis of one to be translated into the other: when NK says the Linchpin Paradox is active, PTP can predict that the entropy balance has crossed the autocatalytic threshold, and \emph{vice versa}.
+\end{remark}
+
+\subsection{Projection: The Endarkenment and the False-Healthy Regime}
+
+\begin{definition}[Projection Structure]
+A projection structure is a triple $(\calX, S, M)$ where $\calX$ is the state space, $S \subset \calX$ is the observation subspace, and $M : \calX \to \mathbb{R}$ is the metric, with the property that $M = M \circ \pi_S$ (the metric depends only on the projection onto $S$). The structure holds the condition: $\pi_S(x_t) = \pi_S(x_0)$ for all $t$, but $x_t \notin \calT$ for some $t$.
+\end{definition}
+
+\begin{proposition}[Endarkenment as Projection Structure]
+The Endarkenment is a projection structure with $\calX$ the civilizational state space, $S$ the Cartesian-observable subspace (precision, GDP, throughput), and $M$ the Cartesian metric. The condition is that the Cartesian metric reports invariance while the relational substrate leaves the safe set.
+\end{proposition}
+
+\begin{proposition}[False-Healthy Regime as Projection Structure]
+The false-healthy regime of PTP is a projection structure with $\calX$ the patch state space, $S$ the unweighted-norm subspace, and $M$ the spectral radius $\rho$. The condition is that $\rho < 0.95$ (the projection reports health) while $c_W > 0.95$ (the unweighted dimension of the state has left the safe set).
+\end{proposition}
+
+\subsection{Hierarchy: The MOE Triad and the Deficit Field}
+
+\begin{definition}[Hierarchical Projection]
+A hierarchical projection between triples $(M, O, E)$ and $(\kappa, c, E')$ is a bijection $\phi$ that preserves the depth ordering:
+\begin{itemize}[leftmargin=2em]
+    \item $M \mapsto \kappa$ (foundational: the curvature is the shape of the space in which the other components live).
+    \item $O \mapsto c$ (relational: the contraction is the dynamics of the entities' relations).
+    \item $E \mapsto E'$ (embodied: the capacity is the condition under which knowledge production is possible).
+\end{itemize}
+\end{definition}
+
+\begin{proposition}[MOE-Deficit Hierarchy]
+There is a hierarchical projection from the MOE Triad to the deficit field, with the design (MOE) mapping to the state (deficit). The mapping is structural, not arbitrary: it preserves the depth ordering (foundational, relational, embodied).
+\end{proposition}
+
+\subsection{Signature: Domestication Events and the Runtime Gates}
+
+\begin{definition}[Exclusion Signature]
+An exclusion signature is a pattern $S = (p, \text{category})$ where $p$ is a phenomenon and $\text{category} \in \{\text{noise}, \text{pathology}, \text{anomaly}\}$ is the framework's reclassification. The pattern holds when $p$ is real but $p \notin$ the framework's observation space.
+\end{definition}
+
+\begin{proposition}[Domestication as Exclusion Signature]
+NK's OED identifies exclusion signatures retrospectively: the framework reads the historical record and finds phenomena that were reclassified because they could not be accommodated.
+\end{proposition}
+
+\begin{proposition}[Runtime Gates as Exclusion Signature Detection]
+PTP's suppression gate and liability gate detect exclusion signatures prospectively: the gate observes the survey instrument's readings and the behavioral proxy, and flags the discrepancy when the instrument's reclassification is contradicted by the proxy.
+\end{proposition}
+
+\begin{remark}[Same signature, different temporal position]
+The OED is forensic (retrospective); the gates are runtime (prospective). The structure is the same; the temporal position differs.
+\end{remark}
+
+\subsection{Meta-Witness: The Wrong-Model Claim and the Model-System Gap}
+
+\begin{definition}[Meta-Witness Structure]
+A meta-witness structure is a triple $(W, M, S)$ where $W$ is a witness (a machine-checked certificate), $M$ is the model the witness certifies, and $S$ is the system the model represents. The structure holds the condition: $W$ is valid relative to $M$, but $W$'s validity relative to $S$ is conditional on $M$'s validity relative to $S$.
+\end{definition}
+
+\begin{proposition}[Wrong-Model Claim and Model-System Gap as Meta-Witness]
+NK's wrong-model claim states that $M$'s validity relative to $S$ is the load-bearing premise. PTP's model-system gap states that $W$'s validity relative to $M$ is what the witness certifies. The composition's meta-witness is the joint statement: $W$'s validity relative to $S$ is conditional on $M$'s validity relative to $S$, and the two conditions are the composition's two premises.
+\end{proposition}
+
+% ============================================================================
+\part{The Composition}
+% ============================================================================
+
+\section{The Hierarchical Structure}
+\label{sec:hierarchy}
+
+The composition is \emph{hierarchical}, not symmetric. This is its most important structural feature.
+
+\subsection{The Inference Form}
+
+The composition's certificate is the conclusion of a modus ponens with three premises:
+
+\begin{principle}[The Three-Premise Inference]
+The composition's certificate is valid if and only if
+\[
+    \underbrace{\text{NK}_{\text{sound}}}_{\text{Premise 1}} \;\wedge\; \underbrace{(\text{NK}_{\text{sound}} \Rightarrow \text{model}_{\text{diagnosed}})}_{\text{Premise 2 (bridge)}} \;\wedge\; \underbrace{(\text{model}_{\text{diagnosed}} \Rightarrow \text{certificate}_{\text{valid}})}_{\text{Premise 3}} \;\Rightarrow\; \text{gate}_{\text{valid}}.
+\]
+\end{principle}
+
+The three premises have distinct burdens:
+\begin{itemize}[leftmargin=2em]
+    \item \textbf{Premise 1} (soundness): NK must establish that the diagnosis of the MOE misalignment is sound. This is NK's burden.
+    \item \textbf{Premise 2} (bridge): the composition must establish that the diagnosis, when sound, produces a typed and current ledger. This is the bridge's burden.
+    \item \textbf{Premise 3} (conditional validity): PTP must establish that the gate's certificate is valid relative to the diagnosed model. This is PTP's burden.
+\end{itemize}
+
+\subsection{Why the Bridge Is Load-Bearing}
+
+The bridge premise (Premise 2) is the composition's load-bearing one. NK's diagnosis does not, by itself, produce a ledger: it produces a diagnosis. PTP's ledger does not, by itself, become diagnosed: it is a record of assumptions, not a diagnosis of their origin. The bridge is the translation rule that maps the diagnosis's categories onto the ledger's entries.
+
+\begin{requirement}[The Bridge's Three-Way Classification]
+For each assumption $a$ in the ledger, the bridge assigns one of three types:
+\begin{enumerate}[leftmargin=2em]
+    \item \textbf{Typed:} $a$ has an MOE origin $m \in \{M, O, E\}$ and an OED classification $d \in \{\text{domesticated}, \text{not domesticated}, \text{contested}\}$.
+    \item \textbf{Residual:} $a$ is technical and outside the MOE, with a stated reason.
+    \item \textbf{Unclassified:} $a$ is pending diagnosis.
+\end{enumerate}
+The ledger's validity requires that no assumption is \emph{unclassified}; residual assumptions are permitted but flagged.
+\end{requirement}
+
+\section{The Diagnosed Assumption Ledger}
+\label{sec:ledger}
+
+The composition produces an object that neither framework produces alone.
+
+\begin{definition}[Diagnosed Assumption Ledger]
+A diagnosed assumption ledger is an assumption ledger in which each assumption is typed by its MOE origin and carries its OED classification, with a temporal record of the typing and classification.
+\end{definition}
+
+\subsection{The Typing Relation}
+
+\begin{definition}[Typing Relation]
+Let $\calA$ be the set of assumptions, $\calM$ the set of MOE categories, and $\calD$ the set of OED classifications. The typing relation is a total, single-valued function
+\[
+    \tau : \calA \to (\calM \times \calD) \cup \{\text{residual}, \text{unclassified}\}.
+\]
+For each assumption $a \in \calA$, $\tau(a)$ is one of:
+\begin{itemize}[leftmargin=2em]
+    \item $(m, d)$ with $m \in \calM$ and $d \in \calD$.
+    \item $\text{residual}$: the assumption is technical, with a stated reason.
+    \item $\text{unclassified}$: pending diagnosis.
+\end{itemize}
+\end{definition}
+
+\begin{remark}[Total and single-valued]
+The typing is total (every assumption has a type) and single-valued (each assumption has one type). A multi-typed assumption is split into multiple single-typed assumptions.
+\end{remark}
+
+\subsection{The Temporal Structure}
+
+The typing is not static. It changes when:
+\begin{enumerate}[leftmargin=2em]
+    \item A new assumption is added; it is initially unclassified and becomes typed when the OED diagnoses it.
+    \item An OED diagnosis is revised; the classification changes, and the ledger's version history records the change.
+    \item A model is revised; the typing is recomputed for the new assumptions.
+\end{enumerate}
+
+\begin{principle}[Temporal Validity]
+The ledger is valid if and only if every assumption is typed (or residual) and no typing is older than the staleness threshold.
+\end{principle}
+
+\subsection{The Epistemic Status}
+
+The typing is not a claim about the world; it is a claim about the diagnosis. A type $(m, d)$ says: ``the OED diagnosis categorizes this assumption as belonging to the MOE category $m$ and being in state $d$ with respect to domestication.'' It does not say: ``this assumption is, in fact, a Cartesian residue.''
+
+\begin{remark}[The Residual Gap]
+The typing does not close the composition's gap; it displaces it from the gate to the diagnosis. The gate's certificate is valid relative to the model; the ledger's typing is valid relative to the diagnosis; the diagnosis's soundness is the composition's residual gap.
+\end{remark}
+
+\section{The Two-Loop Architecture}
+\label{sec:two-loop}
+
+The composition has two loops with distinct cadences.
+
+\subsection{The Cadences}
+
+\begin{table}[H]
+\centering
+\small
+\begin{tabular}{@{}p{3.0cm}p{2.6cm}p{2.4cm}p{3.0cm}@{}}
+\toprule
+\textbf{Loop} & \textbf{Cadence} & \textbf{Unit} & \textbf{Latency} \\
+\midrule
+OED diagnostic & Months to decades & Intellectual history & Months \\
+KCH Index & Annual & Nation-state & Weeks \\
+Model revision & Per model change & Team/system & Days \\
+Model-validity gate & Per transition & State transition & Milliseconds \\
+Gate & Per transition & State transition & Milliseconds \\
+Capacity estimator & Per check-in & Individual agent & Minutes \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+The cadence gap between the OED diagnostic and the gate is \textbf{six orders of magnitude}.
+
+\subsection{The Two-Loop Structure}
+
+The composition cannot be strictly sequential. It is a \emph{two-loop structure}:
+
+\begin{itemize}[leftmargin=2em]
+    \item \textbf{Slow loop} (diagnostic): NK's OED runs on a months-to-years cadence, producing the diagnosis. The diagnosis updates the \emph{diagnosed assumption ledger}.
+    \item \textbf{Fast loop} (operational): PTP's gate runs on a seconds-to-minutes cadence, consuming the diagnosed ledger as input.
+\end{itemize}
+
+The two loops are connected by the \emph{ledger}: the slow loop writes to it; the fast loop reads from it.
+
+\subsection{The Timescale Separation Condition}
+
+\begin{principle}[Diagnosis-Speed Separation]
+The composition is valid only if
+\[
+    t_{\text{OED}} \gg t_{\text{model}} \gg t_{\text{gate}},
+\]
+where $t_{\text{OED}}$ is the OED diagnostic latency, $t_{\text{model}}$ is the model revision latency, and $t_{\text{gate}}$ is the gate's evaluation latency.
+\end{principle}
+
+\subsection{The Three Regimes}
+
+\begin{table}[H]
+\centering
+\small
+\begin{tabular}{@{}p{2.8cm}p{4.6cm}p{4.2cm}@{}}
+\toprule
+\textbf{Regime} & \textbf{Condition} & \textbf{Consequence} \\
+\midrule
+Separated & $t_{\text{OED}} \gg t_{\text{model}} \gg t_{\text{gate}}$ & Two-loop structure valid; ledger stable \\
+Coupled & $t_{\text{OED}} \approx t_{\text{model}}$ & Freeze ledger during model revision \\
+Inverted & $t_{\text{OED}} \ll t_{\text{model}}$ or $t_{\text{gate}} \ll t_{\text{model}}$ & Cadence adjustment required \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+The V1 default is the separated regime. The coupled regime requires a frozen ledger. The inverted regime requires a cadence adjustment.
+
+\section{The Model-Validity Gate}
+\label{sec:model-validity}
+
+The composition's runtime gate has five checks, ordered by detectability.
+
+\subsection{The Five Checks}
+
+\begin{table}[H]
+\centering
+\small
+\begin{tabular}{@{}p{1.0cm}p{3.0cm}p{3.4cm}p{3.0cm}@{}}
+\toprule
+\textbf{Check} & \textbf{Condition} & \textbf{Failure code} & \textbf{Fallback} \\
+\midrule
+D1 & The ledger exists & \REJLEDGER & Refuse (no fallback) \\
+D2 & Every assumption typed or residual & \REJUNTYPED & Refuse (no fallback) \\
+D3 & No typing older than $\theta_{\text{stale}}$ & \REJSTALE & Conservative mode \\
+D4 & $f_{\text{diag}} \ge f_{\text{diag}}^{\min}$ & \REJCOVER & Conservative mode \\
+D5 & Cadence ordering respected & \WARNTIME & Frozen ledger; proceed \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+The first two checks are hard refusals; the third and fourth are soft refusals with a diagnostic penalty; the fifth is a warning.
+
+\subsection{The Diagnostic Penalty}
+
+The conservative mode for D3 and D4 widens the safety margins:
+\begin{align}
+    E_{\text{critical}}' &= E_{\text{critical}} \cdot (1 - \delta_{\text{diag}}), \\
+    c_{\text{gate}}' &= c_{\text{gate}} \cdot (1 + \delta_{\text{diag}}), \\
+    \kappa_{\max}' &= \kappa_{\max} \cdot (1 + \delta_{\text{diag}}),
+\end{align}
+where $\delta_{\text{diag}}$ is a function of the diagnostic gap:
+\[
+    \delta_{\text{diag}} = \max\left( \frac{\theta_{\text{stale}} - \theta_{\text{observed}}}{\theta_{\text{stale}}},\ \max(0, f_{\text{diag}}^{\min} - f_{\text{diag}}) \right).
+\]
+
+\begin{principle}[The Conservative Mode Compensates for the Absence of Current Diagnosis]
+The conservative mode does not replace the diagnosis; it compensates for the absence of a current diagnosis by widening the safety margin.
+\end{principle}
+
+% ============================================================================
+\part{Operational Mechanisms}
+% ============================================================================
+
+\section{The Two-Level Reversion Rule}
+\label{sec:reversion}
+
+The composition has two failure surfaces, at two levels.
+
+\subsection{The Two Levels}
+
+\begin{itemize}[leftmargin=2em]
+    \item \textbf{Level 1 (gate-level):} PTP's predictions fail (P1, P2 of \S\ref{sec:ptp-summary}). The gate is refuted.
+    \item \textbf{Level 2 (diagnosis-level):} NK's OED diagnosis is refuted (a model is diagnosed as misaligned but is not, or \emph{vice versa}). The diagnosis is refuted.
+\end{itemize}
+
+\subsection{The Interaction}
+
+The two levels are logically independent but causally coupled:
+\begin{itemize}[leftmargin=2em]
+    \item A level-2 failure can \emph{cause} a level-1 failure: if the model was diagnosed as not misaligned and the gate used it, and the diagnosis is then revised, the gate's predictions are evaluated against a model that was not, in fact, diagnosed.
+    \item A level-1 failure can \emph{suggest} a level-2 failure: if the gate's predictions fail for reasons the model cannot explain, the diagnosis may have missed a misalignment.
+\end{itemize}
+
+\subsection{The Ordering Rule}
+
+\begin{principle}[Reversion Ordering]
+When both levels fail in the same period, the level-2 reversion takes precedence. The diagnosis is revised first; the gate is reverted second; the gate's reversion is evaluated against the revised diagnosis.
+\end{principle}
+
+The rationale: the gate's validity is conditional on the diagnosis. Reverting the gate before revising the diagnosis would revert the gate against a diagnosis that is itself being revised.
+
+\subsection{The Full Reversion Protocol}
+
+\begin{protocol}[Composition Reversion]
+\begin{enumerate}[leftmargin=2em]
+    \item \textbf{Detect:} determine which level(s) failed.
+    \item \textbf{Order:} if both, revise the diagnosis first.
+    \item \textbf{Revert:} apply the reversion to each level in order.
+    \item \textbf{Re-run:} the gate's predictions are re-evaluated against the revised diagnosis.
+    \item \textbf{Disclose:} the reversion is disclosed with its reason, its level(s), and the composition's state after reversion.
+\end{enumerate}
+\end{protocol}
+
+\section{The Model-Level Override}
+\label{sec:override}
+
+The composition requires a sovereignty primitive at the model level.
+
+\begin{definition}[Model-Level Override]
+The model-level override allows an authorized signer to use a model whose OED diagnosis flags a misalignment, subject to:
+\begin{enumerate}[leftmargin=2em]
+    \item \textbf{Disclosure:} the override record discloses the diagnosis and the signer's reason for proceeding.
+    \item \textbf{Bounding:} the override is bounded to a specific scope (transition types, patches).
+    \item \textbf{Time limit:} the override expires within a pre-registered period (default: 30 days).
+    \item \textbf{Audit:} the override is reviewed at the next OED diagnostic cycle.
+    \item \textbf{Non-overridable gates:} the override cannot override G0 (consent) or dignity invariants.
+\end{enumerate}
+\end{definition}
+
+\begin{principle}[Override as Acceptance of Burden]
+An override is not a denial of the diagnosis; it is the signer's acceptance of the burden of proceeding under an unresolved diagnosis. The override record makes this explicit, the same way the transition-level override record makes the burden of proceeding under a refusal explicit.
+\end{principle}
+
+\section{The Legal Meta-Certificate}
+\label{sec:meta-cert}
+
+The composition requires the legal pipeline to be extended.
+
+\begin{definition}[Meta-Certificate]
+A meta-certificate is a court-admissible record that:
+\begin{enumerate}[leftmargin=2em]
+    \item Contains the gate's proof receipt.
+    \item Contains the model's assumption ledger, with OED classifications.
+    \item Contains the OED diagnosis's timestamp and staleness state.
+    \item Contains the diagnosed fraction $f_{\text{diag}}$ for the model's class.
+    \item Contains the model-validity gate's verdict (current, expired, or overridden).
+\end{enumerate}
+\end{definition}
+
+\subsection{The Additional Evidentiary Burden}
+
+The gate's receipt must establish:
+\begin{enumerate}[leftmargin=2em]
+    \item The transition was refused.
+    \item The refusal was based on a witness.
+    \item The witness is valid.
+\end{enumerate}
+
+The meta-certificate must establish all of the above \emph{plus}:
+\begin{enumerate}[leftmargin=2em,start=4]
+    \item The witness was based on a model whose diagnosis is current.
+    \item The diagnosis is sound (or, at minimum, the diagnosis's soundness is a matter of record).
+    \item The composition's premises hold for this transition.
+\end{enumerate}
+
+\subsection{The Honest Disclosure}
+
+The meta-certificate must disclose what it does \emph{not} establish:
+\begin{itemize}[leftmargin=2em]
+    \item It does not establish that the diagnosis is \emph{correct}; it establishes that the diagnosis is \emph{current} and \emph{recorded}.
+    \item It does not establish that the composition's premises \emph{hold in the world}; it establishes that they are \emph{asserted} and \emph{traceable}.
+    \item It does not establish that the model is \emph{right}; it establishes that the model is \emph{diagnosed}.
+\end{itemize}
+
+% ============================================================================
+\part{Empirical Content and Failure Modes}
+% ============================================================================
+
+\section{Pre-Registered Predictions}
+\label{sec:predictions}
+
+The composition makes predictions that neither framework makes alone.
+
+\begin{prediction}[CP1: Composition Adds Predictive Power]
+Models with current OED diagnoses have gate certificates that are more predictive of observed outcomes than models without current diagnoses, controlling for model class, patch state, and transition type.
+\end{prediction}
+
+\begin{prediction}[CP2: Diagnosed Misalignment Predicts Gate Failure]
+Models whose OED diagnosis flags a misalignment have higher gate-prediction failure rates than models diagnosed as not misaligned, controlling for the above.
+\end{prediction}
+
+\begin{prediction}[CP3: Model-Validity Gate Is Load-Bearing]
+Transitions refused by the model-validity gate (because the model's diagnosis is stale or absent) have higher observed collapse incidence than transitions admitted by the gate on a current-diagnosis model.
+\end{prediction}
+
+\begin{prediction}[CP4: Diagnosed Ledger Reduces the Model-System Gap]
+Models with diagnosed ledgers have assumption violations that are detected earlier (shorter time to invalidation) than models with undiagnosed ledgers.
+\end{prediction}
+
+The four predictions are the composition's empirical content. They are testable in the pilot with the same shadow-mode discipline as PTP's predictions.
+
+\section{Failure Modes}
+\label{sec:failures}
+
+The composition has four failure modes, distinct from either framework's.
+
+\begin{failure}[Diagnosis-Reversion Cascade]
+A level-2 reversion (OED diagnosis corrected) invalidates the models that the gate was using, causing a wave of gate refusals, which causes the operator to trigger level-1 overrides, which causes the override rate to spike, which triggers the model-level sovereignty audit.
+
+\textbf{Mitigation:} stage the diagnosis corrections. A corrected diagnosis is applied to a subset of models first, with the gate's behavior monitored; if the subset is stable, the correction is rolled out.
+\end{failure}
+
+\begin{failure}[Diagnosis-Freeze]
+The OED diagnosis is not re-run (because it is expensive), so the diagnosed fraction $f_{\text{diag}}$ decays, and the model-validity gate's refusal rate climbs until the gate is effectively disabled.
+
+\textbf{Mitigation:} the diagnosis cadence is a frozen parameter, set at the model-revision cadence.
+\end{failure}
+
+\begin{failure}[Override-Ratchet]
+The model-level override is used repeatedly, and each override's disclosure becomes the justification for the next. The override rate ratchets upward.
+
+\textbf{Mitigation:} cumulative override limits and audit precision questions.
+\end{failure}
+
+\begin{failure}[Composition-Premise Failure]
+NK's diagnosis itself is refuted. The composition's premise fails.
+
+\textbf{Mitigation:} the OED is subject to the same pre-registration and reversion discipline as the gate.
+\end{failure}
+
+% ============================================================================
+\part{Deployment and Epistemic Status}
+% ============================================================================
+
+\section{The Composition's Epistemic Status}
+\label{sec:epistemic}
+
+\subsection{The Three Premises and Their Testability}
+
+\begin{table}[H]
+\centering
+\small
+\begin{tabular}{@{}p{2.6cm}p{4.0cm}p{3.4cm}p{2.6cm}@{}}
+\toprule
+\textbf{Premise} & \textbf{Question} & \textbf{Burden} & \textbf{Testable in pilot?} \\
+\midrule
+Premise 1 & Is the OED's diagnosis sound? & NK & No \\
+Premise 2 & Does the diagnosis translate to a typed ledger? & Bridge & Yes \\
+Premise 3 & Is the gate valid relative to the diagnosed model? & PTP & Yes \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\subsection{The Partial Falsifiability}
+
+The composition's honest statement:
+
+\begin{principle}[Partial Falsifiability]
+The pilot can refute the composition's bridge and gate; it cannot refute the composition's foundation. The composition's validity is a conjunction of a tested claim (the bridge and gate) and an untested claim (NK's soundness). The composition is \emph{partially} falsifiable.
+\end{principle}
+
+This is not a weakness of the composition. It is the composition's epistemic status, and it is the same status as any framework that builds on a foundational premise. The composition's honesty is in naming the untested premise, not in pretending it is tested.
+
+\subsection{The Composition's Reversion Rule}
+
+The composition's reversion rule is the same as PTP's, extended to the diagnosis level:
+\begin{itemize}[leftmargin=2em]
+    \item A level-1 failure reverts the gate.
+    \item A level-2 failure reverts the diagnosis.
+    \item A \emph{level-0} failure---a failure of NK's soundness---would revert the \emph{composition}, which is outside the pilot's scope.
+\end{itemize}
+
+The composition's reversion rule is therefore \emph{bounded}: it can revert the bridge and the gate, but it cannot revert the foundation.
+
+\section{Deployment Conditions}
+\label{sec:deployment}
+
+The composition is deployable only when all of the following hold.
+
+\subsection{The Required Mechanisms}
+
+\begin{enumerate}[leftmargin=2em]
+    \item \textbf{The two-loop architecture} with the timescale separation $t_{\text{OED}} \gg t_{\text{model}} \gg t_{\text{gate}}$.
+    \item \textbf{The diagnosed assumption ledger} with total, single-valued typing and temporal validity.
+    \item \textbf{The model-validity gate} with the five checks (D1--D5).
+    \item \textbf{The two-level reversion rule} with the ordering rule.
+    \item \textbf{The model-level override} with disclosure, bounding, time limit, audit, and non-overridable gates.
+    \item \textbf{The legal meta-certificate} with the additional evidentiary burden and the honest disclosure.
+\end{enumerate}
+
+\subsection{The Deployment Sequence}
+
+\begin{enumerate}[leftmargin=2em]
+    \item \textbf{Phase $\alpha_1$:} test the bridge (the typing relation's coverage) and the gate's speed on the certification model.
+    \item \textbf{Phase $\alpha_2$:} test the bridge under adversarial model perturbations.
+    \item \textbf{Phase $\beta$:} shadow-mode deployment with CP1--CP4 tested against real outcomes.
+    \item \textbf{Phase $\gamma$:} full deployment with enforcement, subject to the pre-registered reversion rule.
+\end{enumerate}
+
+\subsection{The Deployment's Honest Position}
+
+\begin{tcolorbox}[colback=gray!5, colframe=gray!50, title={\bfseries The composition's honest position}, sharp corners]
+The composition is valid iff the diagnosis is sound (NK's burden), the diagnosis translates to a typed and current ledger (the bridge's burden), and the gate's certificate is valid relative to the diagnosed model (PTP's burden). The pilot tests the last two; the first is the composition's foundational premise. The composition is deployable only when all three burdens are discharged, and the composition's honesty is in naming the first burden as the one that the pilot cannot discharge.
+\end{tcolorbox}
+
+% ============================================================================
+\part{Conclusion}
+% ============================================================================
+
+\section{The Diagnosis and the Discipline}
+
+The composition of Neo-Khaldunian Philosophy and Post-Trauma Physics is the composition of a \emph{diagnosis} and a \emph{discipline}. NK diagnoses the Metacrisis: the structural misalignment of the modern Western MOE with what is. PTP disciplines the Metacrisis: the fail-closed control plane refuses transitions that would reproduce the misalignment before it is corrected.
+
+The two frameworks are not competitors. They are two halves of the same response to the same structural problem. NK names the source; PTP specifies the discipline. NK cannot say what to do at the cadence of a state transition; PTP cannot say why the model it gates on is misaligned. The composition is the answer to the question both frameworks ask, from different directions:
+
+\begin{quote}\itshape
+What does it take to make a system that cannot lie about its own capacity?
+\end{quote}
+
+NK's answer: \emph{It takes a recovery of the onto-epistemic adequacy that Cartesian modernity suppressed.}
+
+PTP's answer: \emph{It takes a fail-closed control plane with a pre-registered reversion rule.}
+
+The composed answer: \emph{It takes both---the diagnosis of why the model is wrong, and the discipline that refuses to execute on it until it is right.}
+
+The composition is not a merger. It is a hierarchical structure whose validity is a conjunction of three premises, and whose honesty is in naming the premise that the pilot cannot discharge. The composition's claim is stronger than either framework's alone, and its epistemic status is more honest than either framework's alone. It is what a serious response to the Metacrisis requires.
+
+\vspace{1em}
+
+\begin{center}
+\rule{0.5\textwidth}{0.4pt}\\[0.5em]
+\textit{End of Report}
+\end{center}
+
+% ============================================================================
+% BIBLIOGRAPHY
+% ============================================================================
+
+\newpage
+\nocite{*}
+\bibliographystyle{plainnat}
+\bibliography{reference}
+
+\end{document}

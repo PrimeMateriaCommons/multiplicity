@@ -1,0 +1,51 @@
+name: multiplicity.av Verification & Header Check
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  verify:
+    name: Audit, S5 header check, and typewriter tests
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Setup Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+          cache: pip
+
+      - name: Install test dependencies
+        run: python3 -m pip install --upgrade pip pytest
+
+      - name: Run verification harness
+        run: ./run-tests.sh
+
+      - name: Publish job summary
+        if: always()
+        run: |
+          if [ -f reports/TEST_REPORT_LATEST.md ]; then
+            cat reports/TEST_REPORT_LATEST.md >> "$GITHUB_STEP_SUMMARY"
+          fi
+
+      - name: Upload verification telemetry
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: multiplicity-av-telemetry
+          path: reports/
+          retention-days: 30

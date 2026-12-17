@@ -1,0 +1,175 @@
+\textbf{CITIZEN GARDENS UNA · UOR FOUNDRY}
+
+\textbf{ADR-049c}
+
+\textbf{CRMF seal packing, width fork, and bind order}
+
+\emph{Option C on bind order. Option B on width. Base 2\^{}32 on limbs.
+Status remains Proposed. Two identities still required to Accept.}
+
+\begin{longtable}[]{@{}
+  >{\raggedright\arraybackslash}p{(\columnwidth - 2\tabcolsep) * \real{0.2500}}
+  >{\raggedright\arraybackslash}p{(\columnwidth - 2\tabcolsep) * \real{0.7500}}@{}}
+\toprule\noalign{}
+\endhead
+\bottomrule\noalign{}
+\endlastfoot
+\textbf{Field} & \textbf{Binding} \\
+\textbf{Document} & ADR-049c · CRMF seal packing, width, bind order \\
+\textbf{Version / date} & 1.1 · 22 September 2026 \\
+\textbf{Status} & Proposed. Pending architect counter-sign and a second
+cryptographic identity. Drafter Accept refused. \\
+\textbf{Supersedes} & ADR-049b Decision §2 (flat t=8 live seal) and §1
+lane table \\
+\textbf{Does not supersede} & ADR-049b field, α, R\_F, R\_P, Grain, MDS,
+instance source. ADR-005 hide wire. Circular-absorb ban on
+poseidonCommitment. \\
+\textbf{Fork closed on paper} & C applied. B selected. A not built. Safe
+radix 2\^{}32. \\
+\textbf{L0} & L0-L no mathlib no sorry of Poseidon2. L0-F packing is not
+a new primitive. L0-Q no shop copy until t=12 KATs exist. \\
+\end{longtable}
+
+\textbf{0. One sentence}
+
+Sign the squeeze. Do not absorb the signature. Absorb limbs that are
+already less than p. Use the t=12 sponge because the list does not fit
+one t=8 permutation.
+
+\textbf{1. Bind order --- Option C applied}
+
+Preimage does not contain poseidonCommitment. Preimage does not contain
+ed25519Signature.
+
+Order: canonicalize content → pack base-2\^{}32 limbs →
+Poseidon2-Goldilocks t=12 sponge → squeeze 4 Goldilocks elements (256
+bits) into poseidonCommitment → Ed25519 signs that 256-bit squeeze (and
+a fixed domain string). The signature is a witness. It is not a limb.
+
+Ed25519 remains Shor-broken as a long-term authenticator. Out of scope.
+Not ML-DSA. Not ADR-005.
+
+\textbf{2. Width --- Option B selected}
+
+Live CRMF seal is Horizen / Plonky3 Poseidon2-Goldilocks t=12, rate 8,
+capacity 4. Multi-absorb the ordered limb list. Squeeze 4 field
+elements.
+
+t=8 remains a crate permutation helper and the object of official t=8
+KATs. It is not the live seal. Merkle Option A is not specified and is
+not built.
+
+Permutation invariants from ADR-049b stand on both widths: α=7, R\_F=8,
+R\_P=22, Grain LFSR field=1 / α=7 / n=64 / given t / R\_F=8 / R\_P=22,
+Horizen external 4×4 circulant block tiled, sparse internal I+diag(μ),
+HADES schedule.
+
+\textbf{3. Safe radix}
+
+Every absorbed limb is an integer in {[}0, 2\^{}32). Therefore every
+limb is less than p. Values in {[}p, 2\^{}64) cannot appear as limbs.
+Reduction-as-hash is refused. A 256-bit string in one u64 is refused.
+
+\begin{longtable}[]{@{}
+  >{\raggedright\arraybackslash}p{(\columnwidth - 4\tabcolsep) * \real{0.2778}}
+  >{\raggedright\arraybackslash}p{(\columnwidth - 4\tabcolsep) * \real{0.5040}}
+  >{\raggedright\arraybackslash}p{(\columnwidth - 4\tabcolsep) * \real{0.2183}}@{}}
+\toprule\noalign{}
+\endhead
+\bottomrule\noalign{}
+\endlastfoot
+\textbf{Preimage object} & \textbf{Encoding} & \textbf{Limbs} \\
+\textbf{envelopeId} & u64 split little-endian into lo32, hi32 & 2 \\
+\textbf{timestamp} & u64 split lo32, hi32 & 2 \\
+\textbf{sha256Anchor} & 32 bytes, eight little-endian u32 words & 8 \\
+\textbf{lambdaM} & u64 split lo32, hi32 & 2 \\
+\textbf{drift} & u64 split lo32, hi32 & 2 \\
+\textbf{metadata} & u64 split lo32, hi32 & 2 \\
+\textbf{domain} & one field: integer code of PM-CRMF-P2-GL-t12 (byte
+string hashed is refused; use the constant 0x74313200) & 1 \\
+\textbf{Total} & & 19 \\
+\end{longtable}
+
+Rate 8: 19 limbs absorb as two full rate-blocks (16) plus a third block
+of 3 limbs + 5 pad. Pad is the repeating field element 0x50414431
+(``PAD1'' as u32) and is not data. Capacity lanes stay zero at start. Do
+not overwrite capacity with payload.
+
+\textbf{4. decide}
+
+Reject: missing hide, unbound draft wire, all-zero squeeze, any encoder
+that placed sha256Anchor in one lane, any encoder that absorbed
+ed25519Signature or poseidonCommitment, any limb ≥ 2\^{}32. Accept token
+remains program + nonce. Squeeze is not IKM. lambdaM still unused by
+decide.
+
+\textbf{5. Consequences}
+
+\begin{itemize}
+\item
+  Official t=12 KATs required before this ADR can be Accepted. Official
+  t=8 KATs still required for the helper permutation.
+\item
+  M61 path stays non-canonical on CRMF.
+\item
+  ADR-005 hide trailer unchanged.
+\item
+  Lean model may keep a coarse occupancy bit. Live pin is {[}u64; 4{]}
+  from the t=12 squeeze. No Poseidon2 security proof in Lean (L0-L).
+\item
+  This paper does not unblock shop copy. KATs first.
+\end{itemize}
+
+\textbf{6. Levers}
+
+\begin{longtable}[]{@{}
+  >{\raggedright\arraybackslash}p{(\columnwidth - 4\tabcolsep) * \real{0.2500}}
+  >{\raggedright\arraybackslash}p{(\columnwidth - 4\tabcolsep) * \real{0.5357}}
+  >{\raggedright\arraybackslash}p{(\columnwidth - 4\tabcolsep) * \real{0.2143}}@{}}
+\toprule\noalign{}
+\endhead
+\bottomrule\noalign{}
+\endlastfoot
+\textbf{Owner} & \textbf{Metric} & \textbf{Horizon} \\
+\textbf{Architect} & Counter-sign this limb table or publish a
+replacement table with the same radix. & 7 days \\
+\textbf{Second identity} & Accept or refuse. Drafter signature is not
+Accept. & 7 days \\
+\textbf{Crate steward} & t=12 Horizen/Plonky3 KATs green. CI red on
+one-lane sha256 and on sig-in-preimage. & 21 days \\
+\textbf{Auth pin} & PirtmAuthBoundary documents squeeze {[}u64;4{]} and
+the four reject cases in §4. & 21 days \\
+\textbf{Literary} & t=8 live-seal and 5087-constraint phrases absent
+from shop sheets. & 7 days \\
+\end{longtable}
+
+\textbf{7. Implementation outline after Accept only}
+
+\begin{itemize}
+\item
+  Wrap Horizen or p3-goldilocks t=12. Do not rewrite MDS.
+\item
+  Pack §3 in that order. No extra fields.
+\item
+  KAT: official t=12 permutation. KAT: flip envelopeId lo32 → squeeze
+  changes. KAT: include signature bytes → encoder refuse.
+\item
+  No Merkle crate. No M61 seal. No QKD. No FeMoco.
+\end{itemize}
+
+\textbf{8. Precision question remaining}
+
+Domain is pinned here as the constant 0x74313200. If the architect
+requires a different domain encoding, publish the integer before KATs.
+Do not hash the ASCII tag through SHA-256 and then absorb that hash ---
+that reintroduces a 256-bit object the radix was meant to flatten.
+
+\textbf{9. Close}
+
+Two persons. One field. Width t=12 on the live seal. Nineteen limbs.
+Signature after squeeze. Hide wire still ADR-005. The Phase Mirror named
+the flat t=8 absorb as the wrong machine and recorded the replacement.
+It did not Accept it.
+
+\emph{This paper is a governance pin, not a sponge implementation and
+not counsel.}

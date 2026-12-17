@@ -1,0 +1,17 @@
+{
+  "schema": "av/glossary-entry/v1",
+  "package": "lexlean.std.multiplicity",
+  "version": "1.0.0",
+  "entry": "hilbert_polya",
+  "tier": "conditional",
+  "glossary_class": "annotation_conditional",
+  "definition": "Hilbert–Pólya conjecture: non-trivial zeros ρ = 1/2 + i·λ_n of ζ(s) are eigenvalues of a self-adjoint operator H; analytic zero multiplicity m(ρ) coincides with geometric eigenvalue multiplicity.",
+  "claim_strength": "conditional",
+  "annotation": "conditional/statistical evidence; not a theorem",
+  "source": "primary",
+  "source_anchor": "contracts/Multiplicity Ontological Foundations.md §4 (Tier 3)",
+  "theorem_obligation": false,
+  "formalization": "ρ = 1/2 + i·λ_n; H ψ_n = λ_n ψ_n; m(ρ) = dim ker(H − λ_n I)",
+  "notes": "No proof; \\noaxioms / \\exactaxioms would either fail or force sorry. Tier 3 cannot generate theorem obligations.",
+  "status": "declared"
+}

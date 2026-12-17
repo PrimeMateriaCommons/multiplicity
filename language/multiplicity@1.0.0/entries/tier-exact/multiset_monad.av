@@ -1,0 +1,18 @@
+{
+  "schema": "av/glossary-entry/v1",
+  "package": "lexlean.std.multiplicity",
+  "version": "1.0.0",
+  "entry": "multiset_monad",
+  "tier": "exact",
+  "glossary_class": "definition_and_theorem",
+  "definition": "The free commutative monoid monad CM = (CM, η, μ) on Set: unit η_X(x) = δ_x (Dirac/indicator), multiplication μ_X flattens CM(CM(X)) → CM(X) by weighted summation μ_X(F)(x) = Σ_{g∈CM(X)} F(g)·g(x).",
+  "claim_strength": "exact",
+  "axiom_policy": "\\exactaxioms",
+  "forbidden_axioms_audited": ["propext", "Quot.sound", "Classical.choice", "sorryAx", "*.native_decide.ax_*"],
+  "source": "primary",
+  "source_anchor": "contracts/Multiplicity Ontological Foundations.md §1",
+  "theorem_obligation": true,
+  "formalization": "CM(X) := { f : X → ℕ | supp(f) finite }; η_X : X → CM(X); μ_X : CM(CM(X)) → CM(X)",
+  "notes": "Set^(CM) ≃ CMon (category of commutative monoids). Correct name: free commutative monoid monad (not free monoid monad).",
+  "status": "declared"
+}

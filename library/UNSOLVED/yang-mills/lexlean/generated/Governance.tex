@@ -1,0 +1,37 @@
+\documentclass[11pt]{article}
+\usepackage[T1]{fontenc}
+\usepackage{amsmath,amssymb}
+\begin{document}
+\section*{Semantic declarations}
+\subsection*{\texttt{EpistemicStatus}}
+\noindent Kind: \texttt{inductive}.\par
+\subsection*{\texttt{Boundary}}
+\noindent Kind: \texttt{inductive}.\par
+\subsection*{\texttt{defaultStatus}}
+\noindent Kind: \texttt{definition}.\par
+\noindent Type: \texttt{EpistemicStatus}.\par
+\noindent Definition: \texttt{EpistemicStatus.Unverified}.\par
+\noindent Axiom policy: \texttt{none}.\par
+\subsection*{\texttt{isAssertable}}
+\noindent Kind: \texttt{definition}.\par
+\noindent Type: \texttt{Bool}.\par
+\noindent Definition: \texttt{(match status with | EpistemicStatus.Fact => true | EpistemicStatus.Assumption => false | EpistemicStatus.Conjecture => false | EpistemicStatus.Heuristic => false | EpistemicStatus.NumericalObservation => false | EpistemicStatus.Unverified => false)}.\par
+\noindent Axiom policy: \texttt{none}.\par
+\subsection*{\texttt{boundaryCount}}
+\noindent Kind: \texttt{definition}.\par
+\noindent Type: \texttt{Nat}.\par
+\noindent Definition: \texttt{7}.\par
+\noindent Axiom policy: \texttt{none}.\par
+\subsection*{\texttt{factIsAssertable}}
+\noindent Kind: \texttt{theorem}.\par
+\noindent Statement: \texttt{(isAssertable (EpistemicStatus.Fact) = true)}.\par
+\noindent Axiom policy: \texttt{none}.\par
+\subsection*{\texttt{unverifiedNotAssertable}}
+\noindent Kind: \texttt{theorem}.\par
+\noindent Statement: \texttt{(isAssertable (EpistemicStatus.Unverified) = false)}.\par
+\noindent Axiom policy: \texttt{none}.\par
+\subsection*{\texttt{boundaryInventory}}
+\noindent Kind: \texttt{theorem}.\par
+\noindent Statement: \texttt{(boundaryCount = 7)}.\par
+\noindent Axiom policy: \texttt{none}.\par
+\end{document}

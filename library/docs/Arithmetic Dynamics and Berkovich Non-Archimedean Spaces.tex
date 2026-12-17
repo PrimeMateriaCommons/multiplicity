@@ -1,0 +1,90 @@
+Applied. The material is now split into a mathematical note with no application claims and a separate correction record containing the withdrawn mapping language, claim boundaries, decision gate, and closure criteria.
+
+## Mathematical note (revised)
+
+**Abstract.** This note concerns arithmetic dynamics over non-archimedean fields using Berkovich analytic spaces. The classical projective line over \(\mathbb C_p\) is totally disconnected; rational maps nevertheless act continuously on it. Berkovich analytification adds seminorm-valued points and yields a connected, uniquely arc-connected analytic space on which rational iteration extends continuously and on which potential-theoretic tools—Laplacians, harmonic functions, subharmonic functions—are available. The projective Berkovich line is compact and has a natural tree-like structure, but one must distinguish Berkovich topology from the canonical path-metric topology on its nonclassical locus. For a rational map \(\phi\) of degree \(d\ge 2\), the equilibrium measure \(\nu_\phi\) is a probability measure, and preimage measures
+\[
+\mu_{n,a}
+=\frac1{d^n}(\phi^n)^*\delta_a
+=\frac1{d^n}\sum_{\phi^n(x)=a}\deg_x(\phi^n)\,\delta_x
+\]
+converge weakly to \(\nu_\phi\) under the applicable preimage-equidistribution theorem, with exceptional targets qualified. This is a statement about distributions of inverse images counted with local degree, not about individual forward orbits. Bottiglione’s August 2026 preprint on non-attracting subtrees claims the counting identity
+\[
+\sum_{\Gamma\in\operatorname{NAS}(\phi)}\deg_\phi\Gamma=d,
+\qquad
+\deg_\phi\Gamma=1+\sum_{\zeta\in\Gamma}(\deg_\phi\zeta-1),
+\]
+and an associated measure \(\tau_\phi^\alpha\) of total mass \(d\), so iterated equidistribution requires normalization
+\[
+d^{-n}\tau_{\phi^n}^{\alpha}\Longrightarrow\nu_\phi.
+\]
+The preprint status should be retained. The scope is non-archimedean rational dynamics. No application to decentralized consensus, sharding, or protocol splits is asserted.
+
+### 1. Non-archimedean setting and Berkovich analytification
+
+The field \(\mathbb C_p\) is totally disconnected. Rational maps already act continuously on the classical projective line; Berkovich geometry supplies connectedness, compactness on the projective line, and potential-theoretic machinery. The projective Berkovich line is Hausdorff, locally compact, compact, and uniquely arc-connected between distinct points. Arbitrary continuous paths need not be unique because they may retrace segments.
+
+The projective Berkovich line has a natural topological/profinite tree structure. Its Berkovich topology must be distinguished from the canonical path-metric topology on the nonclassical locus
+\[
+\mathbb H_{\mathrm{Berk}}
+=\mathbb P^1_{\mathrm{Berk}}\setminus\mathbb P^1(K).
+\]
+The canonical path metric induces a topology strictly finer than the Berkovich subspace topology. Under the singular extension of that metric, classical points lie at infinite distance from nonclassical points.
+
+### 2. Equidistribution
+
+For \(\phi\) of degree \(d\ge 2\), the equilibrium measure \(\nu_\phi\) is a probability measure. The preimage measures \(\mu_{n,a}\) converge weakly to \(\nu_\phi\) under the applicable theorem, with exceptional targets qualified. This is weak convergence of weighted inverse-image distributions. It does not assert convergence or mutual approach of individual forward orbits.
+
+### 3. Non-attracting subtrees
+
+Bottiglione’s August 14, 2026 preprint, *Counting non-attracting subtrees and the equidistribution of repelling points*, claims the counting identity
+\[
+\sum_{\Gamma\in\operatorname{NAS}(\phi)}\deg_\phi\Gamma=d,
+\qquad
+\deg_\phi\Gamma=1+\sum_{\zeta\in\Gamma}(\deg_\phi\zeta-1).
+\]
+The associated measure \(\tau_\phi^\alpha\) has total mass \(d\), so iterated equidistribution requires normalization
+\[
+d^{-n}\tau_{\phi^n}^{\alpha}\Longrightarrow\nu_\phi.
+\]
+The preprint status should remain identified as a preprint. Repelling-point equidistribution is treated under specified conditions, including the polynomial case, and should not be compressed into an unrestricted theorem.
+
+### 4. Ultrametric correction
+
+The statement that Cauchy sequences eventually become constant is false. The sequence
+\[
+x_n=p^n,\qquad |x_n|_p=p^{-n}\longrightarrow0
+\]
+is bounded and Cauchy but never eventually constant. The correct distinction is precision-wise stabilization: for each \(k\), a Cauchy sequence in \(\mathbb Z_p\) is eventually constant modulo \(p^k\). Exact stabilization is a stronger condition. Ultrametric convergence does not imply eventual constancy. For Cauchy sequences in \(\mathbb Z_p\), stabilization holds separately modulo each \(p^k\); exact stabilization is a stronger condition.
+
+---
+
+## Correction record (separate)
+
+### Retraction language
+
+The earlier “Multiplicity Mapping” language is withdrawn. No mathematical connection between the Berkovich-dynamics results discussed here and decentralized consensus or sharding was established. Statements presenting branching, connectedness, local degree, or equidistribution as protocol guarantees are removed. Any future application must be presented independently, with explicit definitions, hypotheses, and a proved result.
+
+### Withdrawn claim boundaries
+
+| Proposed claim | Status unless a binding is supplied |
+|---|---|
+| Prime-indexed shard hierarchy | No mathematical definition of what the primes control beyond naming shards. |
+| Berkovich branching represents protocol forks | Analogy only; no encoding preserving protocol-safety distinctions. |
+| Geometric convergence implies replica agreement | No theorem relating geometric distance to replica outputs. |
+| Degree multiplicity represents voting weight | Local degree alone does not justify a weight correspondence. |
+| Connectedness prevents consensus failure | Must be replaced by an explicit safety/liveness property and proof obligation. |
+
+### Decision gate
+
+The “Multiplicity Mapping” label is removed from the mathematical note. If the alternative is pursued, the required deliverables are: one explicit dictionary—e.g. point \(\leftrightarrow\) shard, multiplicity \(\leftrightarrow\) local-degree bound—and one theorem that survives that dictionary. Absent that dictionary and theorem, the mapping is explicitly retracted rather than retained as a framework.
+
+### Closure criteria
+
+| Owner | Action | Completion criterion |
+|---|---|---|
+| Note author | Remove application language from the abstract and mathematical exposition. | No shard, replica, voting-weight, or finality interpretation remains. |
+| Correction-record owner | Record the withdrawal separately. | Withdrawn claims and replacement scope are explicit. |
+| Mathematical reviewer | Check theorem statements against their cited sources. | Exceptional targets, measure normalization, hypotheses, and preprint status are stated where needed. |
+
+The revised note stands independently of the abandoned mapping. A future application would be a separate contribution, not a qualification attached to this correction.

@@ -1,0 +1,7 @@
+{
+  "schema": "av/component/v1",
+  "name": "library-unsolved",
+  "type": "open-problem-register",
+  "source_path": "library/UNSOLVED",
+  "verdict": "NOT_EVALUATED"
+}

@@ -1,0 +1,14 @@
+\begin{lexlean}{Main}
+\useglossary{lexlean.std.bool@1.1.0}
+\useglossary{lexlean.std.nat@1.1.0}
+\useglossary{prism.arch@1.0.0}
+\useglossary{prism.qual@1.0.0}
+\useglossary{prism.sec@1.0.0}
+\importmodule{Governance}
+\importmodule{Plan}
+\importmodule{Adr}
+\title{Boolean}
+\begin{semanticmodule}
+\semanticdata{{"declarations":[{"body":{"arguments":[],"function":{"module":"Governance","name":"boundaryCount"},"kind":"call"},"kind":"definition","name":"governanceTotal","parameters":[],"result":{"kind":"nat"}},{"body":{"kind":"add","left":{"arguments":[],"function":{"module":"Plan","name":"phaseCount"},"kind":"call"},"right":{"arguments":[],"function":{"module":"Plan","name":"qualityGateCount"},"kind":"call"}},"kind":"definition","name":"planTotal","parameters":[],"result":{"kind":"nat"}},{"body":{"arguments":[],"function":{"module":"Adr","name":"decisionCount"},"kind":"call"},"kind":"definition","name":"adrTotal","parameters":[],"result":{"kind":"nat"}},{"body":{"kind":"add","left":{"kind":"add","left":{"arguments":[],"function":{"name":"governanceTotal"},"kind":"call"},"right":{"arguments":[],"function":{"name":"planTotal"},"kind":"call"}},"right":{"arguments":[],"function":{"name":"adrTotal"},"kind":"call"}},"kind":"definition","name":"compileManifest","parameters":[],"result":{"kind":"nat"}},{"kind":"theorem","name":"manifestTotal","parameters":[],"proof":{"kind":"decide"},"statement":{"kind":"eq","left":{"arguments":[],"function":{"name":"compileManifest"},"kind":"call"},"right":{"kind":"nat","value":"38"}}}],"spec":"lexlean/semantic-module/1"}}
+\end{semanticmodule}
+\end{lexlean}

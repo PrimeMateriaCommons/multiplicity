@@ -1,0 +1,210 @@
+The central insight of your query is that **operad theory provides the precise mathematical language for the "multi-operator coordination topologies" you describe**: a formalism where complex operations are built by nesting simpler ones in tree-like structures, and where the symmetry of composition determines whether parallel agents can be verified without imposing a global execution order. I'll unpack this by first establishing the core definitions, then mapping them to the Buurtzorg organizational model, and finally showing how **non-symmetric (planar) operads** enable parallel, non-commutative contractivity verification in asynchronous distributed systems.
+
+## 🧬 Core Definitions: Operads and Symmetric Multicategories
+
+At its most basic, an **operad** is a mathematical structure that models "operations with multiple inputs and a single output," together with a rule for composing them [11†L44-L47]. Unlike a category—where morphisms have one input and one output—an operad's operations are **\(n\)-ary**: they take a finite sequence of inputs \((x_1, \ldots, x_n)\) and produce a single output \(y\) [6†L19-L24].
+
+A **symmetric multicategory** (also called a **colored operad**) generalizes this by allowing the inputs and output to have *types* (or "colors") [5†L25-L27]. Formally, a symmetric multicategory \(\mathcal{M}\) consists of:
+
+1.  **A set of objects** (colors) \(a, b, c, \ldots\)
+2.  **For each \(k \geq 0\)**, a set \(\mathcal{M}_k(a_1, \ldots, a_k; b)\) of \(k\)-ary morphisms, each representing an operation that consumes inputs of types \(a_i\) and produces an output of type \(b\) [18†L21-L24].
+3.  **An identity** \(1\)-ary morphism \(a \to a\) for each object [5†L10-L11].
+4.  **A composition law** \(\gamma\) that substitutes a \(k\)-ary operation into the inputs of another operation, subject to associativity and identity axioms [5†L11-L21].
+
+The word **"symmetric"** refers to an additional **equivariance** structure: the symmetric group \(\Sigma_k\) acts on the \(k\) inputs, meaning the order of the inputs does not affect the result of the operation [5†L6-L9]. This is the operadic analogue of commutativity.
+
+Crucially, **an operad is exactly a symmetric multicategory with one object** [5†L25-L26]. The single object means there is only one type, so operations are characterized solely by their arity \(n\) (the number of inputs).
+
+## 🏢 Buurtzorg's Node Matrix as an Operadic Structure
+
+The Buurtzorg organizational model is a striking real-world instance of the compositional topology that operads describe. Buurtzorg operates with **self-managing teams of up to 12 nurses**, with **no middle management** and a **completely flat structure** [1†L6-L10][1†L19-L22]. Each team autonomously handles client work, scheduling, and recruitment, while a small central back-office provides minimal support [1†L8-L10].
+
+This maps onto the operadic picture as follows:
+
+| Buurtzorg Element | Operadic Interpretation |
+| :--- | :--- |
+| **Self-managing team** | An **object** (color/type) in a multicategory—a basic node with a defined interface (the set of client needs it can address). |
+| **Coordination between teams** | A **\(k\)-ary morphism**: a higher-level operation that takes the outputs (e.g., resolved care plans, discharged patients) of \(k\) teams and produces a coordinated outcome. |
+| **Hierarchical delegation** | Operadic **composition**: a team's output is plugged into the input slot of a larger coordination operation, and this nesting can recurse arbitrarily deep [7†L21-L26]. |
+| **Associativity** | The guarantee that delegating a task down a chain of teams, then composing the results, yields the same outcome regardless of the grouping order—**subtask delegation is safe** as long as type interfaces match [7†L44-L46][7†L62-L65]. |
+| **Absence of global order** | The **symmetric** structure (equivariance) means inputs to a coordination operation can be permuted: teams can operate in parallel without a prescribed sequence, and the final composition remains well-defined [5†L6-L9]. |
+
+This is not merely an analogy. Operads are actively used to formally model **hierarchical task decomposition for multi-agent systems**, where typed composition and wiring diagrams represent exactly the kind of DAG-of-agents architectures that a Buurtzorg-style matrix embodies.
+
+## 🔄 Parallel and Non-Commutative Verification via Operadic Symmetry
+
+Your query's key phrase—**"parallel, non-commutative contractivity verification"**—points to a crucial distinction within operad theory: the difference between **symmetric operads** and **non-symmetric (planar) operads**.
+
+- **Symmetric operads** enforce **equivariance**: the order of inputs is irrelevant. In a verification context, this means that if two agents produce outputs of the same type, those outputs can be substituted for one another *without changing the validity of the composition*. This is the algebraic foundation for **order-independent, parallel verification**: you can check each agent's contractivity in isolation and then compose the results freely.
+
+- **Non-symmetric operads** drop equivariance. The order of inputs *matters*. This is the appropriate structure when the composition is **non-commutative**—for example, when a protocol requires that Agent A's verification precedes Agent B's, or when the *sequence* of asynchronous messages affects the final contract.
+
+The **contractivity** condition itself comes from the theory of recursive types in distributed protocols. In asynchronous global protocols, a recursive global type \(\mu t.G\) is required to be **contractive**, meaning every recursion variable is guarded by a communication action; this ensures that the protocol does not loop silently without making progress. Operad theory lifts this idea to the level of *compositional* structures: a **contractible operad** is one whose spaces of operations are homotopically trivial, guaranteeing that the composition of verified components is itself verified.
+
+In a Buurtzorg-style distributed system, this translates to:
+
+> **You can verify each self-managing agent's contractivity locally (in isolation), then compose these verifications operadically. If the governing operad is non-symmetric, the verification respects the asynchronous, order-sensitive reality of the network; if it is symmetric, the verification is order-independent and can be fully parallelized.**
+
+This is precisely the "parallel, non-commutative contractivity verification across asynchronous distributed agents" you described: the operadic composition law **γ** is the algebraic engine that lets you substitute locally verified agent contracts into a global contract *without locking a global execution order*, because the associativity and (depending on symmetry) equivariance axioms guarantee that the composition is well-defined regardless of the interleaving of agent actions.
+
+## 🧩 Synthesis
+
+Operad theory and symmetric multicategories supply the missing mathematical semantics for the multi-operator coordination topologies of self-organizing node matrices. The **colored operad** formalizes the typed interfaces between autonomous teams; the **composition law** models hierarchical delegation; **associativity** guarantees that delegation is safe under arbitrary tree-shaped nesting; and the **choice between symmetric and non-symmetric structure** captures whether the verification of asynchronous contracts can be permuted (parallel-safe) or must respect a prescribed order (non-commutative). Buurtzorg's flat, team-based architecture is a concrete instance of this abstract compositional pattern, and the operadic framework provides the rigorous foundation for verifying that such a system remains contractive and correct even when agents execute concurrently without a global scheduler.
+
+If you'd like, I can go deeper into any of these threads—for example, the formal definition of the **wiring-diagram operad** used in applied category theory, or a concrete construction of the **colored multicategory** that encodes a Buurtzorg-style delegation graph.
+
+The central insight of your query is that **operad theory provides the precise mathematical language for the "multi-operator coordination topologies" you describe**: a formalism where complex operations are built by nesting simpler ones in tree-like structures, and where the symmetry of composition determines whether parallel agents can be verified without imposing a global execution order. I'll unpack this by first establishing the core definitions, then mapping them to the Buurtzorg organizational model, and finally showing how **non-symmetric (planar) operads** enable parallel, non-commutative contractivity verification in asynchronous distributed systems.
+## 🧬 Core Definitions: Operads and Symmetric Multicategories
+At its most basic, an **operad** is a mathematical structure that models "operations with multiple inputs and a single output," together with a rule for composing them [11†L44-L47]. Unlike a category—where morphisms have one input and one output—an operad's operations are **$n$-ary**: they take a finite sequence of inputs $(x_1, \ldots, x_n)$ and produce a single output $y$ [6†L19-L24].
+A **symmetric multicategory** (also called a **colored operad**) generalizes this by allowing the inputs and output to have *types* (or "colors") [5†L25-L27]. Formally, a symmetric multicategory $\mathcal{M}$ consists of:
+
+**A set of objects** (colors) $a, b, c, \ldots$
+**For each $k \geq 0$**, a set $\mathcal{M}_k(a_1, \ldots, a_k; b)$ of $k$-ary morphisms, each representing an operation that consumes inputs of types $a_i$ and produces an output of type $b$ [18†L21-L24].
+**An identity** $1$-ary morphism $a \to a$ for each object [5†L10-L11].
+**A composition law** $\gamma$ that substitutes a $k$-ary operation into the inputs of another operation, subject to associativity and identity axioms [5†L11-L21].
+
+The word **"symmetric"** refers to an additional **equivariance** structure: the symmetric group $\Sigma_k$ acts on the $k$ inputs, meaning the order of the inputs does not affect the result of the operation [5†L6-L9]. This is the operadic analogue of commutativity.
+Crucially, **an operad is exactly a symmetric multicategory with one object** [5†L25-L26]. The single object means there is only one type, so operations are characterized solely by their arity $n$ (the number of inputs).
+## 🏢 Buurtzorg's Node Matrix as an Operadic Structure
+The Buurtzorg organizational model is a striking real-world instance of the compositional topology that operads describe. Buurtzorg operates with **self-managing teams of up to 12 nurses**, with **no middle management** and a **completely flat structure** [1†L6-L10][1†L19-L22]. Each team autonomously handles client work, scheduling, and recruitment, while a small central back-office provides minimal support [1†L8-L10].
+This maps onto the operadic picture as follows:
+textCopyCopied| Buurtzorg Element              | Operadic Interpretation                                                                                                                                                                                                                  |
+| :----------------------------- | :--------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| **Self-managing team**         | An **object** (color/type) in a multicategory—a basic node with a defined interface (the set of client needs it can address).                                                                                                            |
+| **Coordination between teams** | A **\(k\)-ary morphism**: a higher-level operation that takes the outputs (e.g., resolved care plans, discharged patients) of \(k\) teams and produces a coordinated outcome.                                                            |
+| **Hierarchical delegation**    | Operadic **composition**: a team's output is plugged into the input slot of a larger coordination operation, and this nesting can recurse arbitrarily deep [7†L21-L26].                                                                  |
+| **Associativity**              | The guarantee that delegating a task down a chain of teams, then composing the results, yields the same outcome regardless of the grouping order—**subtask delegation is safe** as long as type interfaces match [7†L44-L46][7†L62-L65]. |
+| **Absence of global order**    | The **symmetric** structure (equivariance) means inputs to a coordination operation can be permuted: teams can operate in parallel without a prescribed sequence, and the final composition remains well-defined [5†L6-L9].              |
+This is not merely an analogy. Operads are actively used to formally model **hierarchical task decomposition for multi-agent systems**, where typed composition and wiring diagrams represent exactly the kind of DAG-of-agents architectures that a Buurtzorg-style matrix embodies.
+## 🔄 Parallel and Non-Commutative Verification via Operadic Symmetry
+Your query's key phrase—**"parallel, non-commutative contractivity verification"**—points to a crucial distinction within operad theory: the difference between **symmetric operads** and **non-symmetric (planar) operads**.
+
+**Symmetric operads** enforce **equivariance**: the order of inputs is irrelevant. In a verification context, this means that if two agents produce outputs of the same type, those outputs can be substituted for one another *without changing the validity of the composition*. This is the algebraic foundation for **order-independent, parallel verification**: you can check each agent's contractivity in isolation and then compose the results freely.
+**Non-symmetric operads** drop equivariance. The order of inputs *matters*. This is the appropriate structure when the composition is **non-commutative**—for example, when a protocol requires that Agent A's verification precedes Agent B's, or when the *sequence* of asynchronous messages affects the final contract.
+
+The **contractivity** condition itself comes from the theory of recursive types in distributed protocols. In asynchronous global protocols, a recursive global type $\mu t.G$ is required to be **contractive**, meaning every recursion variable is guarded by a communication action; this ensures that the protocol does not loop silently without making progress. Operad theory lifts this idea to the level of *compositional* structures: a **contractible operad** is one whose spaces of operations are homotopically trivial, guaranteeing that the composition of verified components is itself verified.
+In a Buurtzorg-style distributed system, this translates to:
+**You can verify each self-managing agent's contractivity locally (in isolation), then compose these verifications operadically. If the governing operad is non-symmetric, the verification respects the asynchronous, order-sensitive reality of the network; if it is symmetric, the verification is order-independent and can be fully parallelized.**
+This is precisely the "parallel, non-commutative contractivity verification across asynchronous distributed agents" you described: the operadic composition law **γ** is the algebraic engine that lets you substitute locally verified agent contracts into a global contract *without locking a global execution order*, because the associativity and (depending on symmetry) equivariance axioms guarantee that the composition is well-defined regardless of the interleaving of agent actions.
+## 🧩 Synthesis
+Operad theory and symmetric multicategories supply the missing mathematical semantics for the multi-operator coordination topologies of self-organizing node matrices. The **colored operad** formalizes the typed interfaces between autonomous teams; the **composition law** models hierarchical delegation; **associativity** guarantees that delegation is safe under arbitrary tree-shaped nesting; and the **choice between symmetric and non-symmetric structure** captures whether the verification of asynchronous contracts can be permuted (parallel-safe) or must respect a prescribed order (non-commutative). Buurtzorg's flat, team-based architecture is a concrete instance of this abstract compositional pattern, and the operadic framework provides the rigorous foundation for verifying that such a system remains contractive and correct even when agents execute concurrently without a global scheduler.
+If you'd like, I can go deeper into any of these threads—for example, the formal definition of the **wiring-diagram operad** used in applied category theory, or a concrete construction of the **colored multicategory** that encodes a Buurtzorg-style delegation graph.GrokWorked for 16sThe claim is that operads supply the exact semantics for Buurtzorg node matrices and for parallel non-commutative contractivity checks among asynchronous agents.Buurtzorg runs teams of ≤12 nurses with no middle management and no prescribed nesting. Operadic composition requires tree-shaped substitution of k-ary operations into one another. The flat operating structure and the hierarchical composition law are not bound.Symmetry equates input order. Nursing protocols (medication sequencing, triage order, handover) do not. Non-symmetric operads restore order, yet the text still asserts that composition remains free of global lock. The two statements are not jointly realized.Contractivity is defined for recursive global types: every recursion variable guarded by a communication. No corresponding guard is stated for team outputs, care plans, or inter-team handovers. The term is transferred without the binding condition.No owner, no measured interface, and no failure mode are given for the substitution law γ. The mapping therefore remains an untested correspondence.Testable shift: select one existing inter-team handover protocol. Encode it as a planar (non-symmetric) operad with explicit colors for client state. Owner: one team lead plus one formalizer. Metric: number of composition failures (type mismatch or order violation) detected in 30 live handovers versus the same period under current practice. Result either binds the algebra to observed error rate or falsifies the claim.YouYour critique is substantially correct. The original formulation overclaimed. Operads do **not** by themselves supply “exact semantics” for Buurtzorg node matrices or for asynchronous contractivity checking. At best they supply a **candidate compositional grammar**; binding to Buurtzorg requires an explicit colored/planar operad, an algebra over it, guarded-recursion definitions, ownership of interfaces, and a failure taxonomy. Without those, the mapping is an untested correspondence. I would weaken the claim from “operads supply the exact semantics” to:
+**A planar colored multicategory can encode one specified inter-team handover protocol as a typed composition grammar; whether that grammar predicts or reduces observed composition failures is an empirical question.**
+## Where the original claim fails
+**1. Flat structure vs. tree-shaped composition.**
+Operadic composition is a substitution tree in the *derivation*, not necessarily an organizational hierarchy. A flat team structure can still be modeled by a free/planar multicategory generated by local handover operations: teams are colors or objects, handovers are $k$-ary morphisms, and composition is allowed only when output colors match input colors. But if Buurtzorg has “no prescribed nesting,” then the operad must be generated from the actual local handover protocol, not assumed to be hierarchical. The original text did not bind the composition law to any observed delegation rule, so the flat/hierarchical objection stands.
+**2. Symmetry vs. ordered nursing protocols.**
+A symmetric operad builds permutation of inputs into the structure. Medication sequencing, triage order, and handover precedence are order-sensitive, so the correct base is a **planar/non-symmetric colored multicategory**, not a symmetric one. The original text’s simultaneous appeal to symmetry and “non-commutative” verification is inconsistent as stated. Non-symmetric operads restore local order, but they do **not** by themselves imply “no global lock.” They imply local precedence at each composition site. Parallelism is only possible under a partial-order/trace semantics with an explicit independence relation: disjoint subtrees can verify concurrently; dependent subtrees must synchronize at shared interfaces. If the protocol imposes a total order across agents, global serialization is unavoidable. So the joint claim is realized only under a partial-order model, not under the original symmetric phrasing.
+**3. Contractivity transferred without a guard condition.**
+For recursive global types, contractivity means every recursion variable is guarded by a communication action. The original text did not define the corresponding guard for team outputs, care plans, or handovers. That is a real gap. A corrected definition would be: a recursive handover state machine is contractive iff every cycle from a recursion variable contains a handover, transfer, or discharge event. “Contractivity” here is guarded recursion, not operadic contractibility; the two should not be conflated.
+**4. No owner, interface, or failure mode for $\gamma$.**
+Operadic substitution $\gamma$ is only meaningful relative to a signature: colors, arity, input order, and allowed operations. Without an interface owner and a failure taxonomy, the substitution law cannot be tested. The original mapping lacked all three.
+## A tightened testable design
+Your proposed shift is the right falsification protocol. I would specify it as follows.
+**Protocol selection.** Choose one existing inter-team handover, e.g. medication reconciliation handover between two Buurtzorg teams. Encode it as a planar colored multicategory $\mathcal{P}$:
+
+**Colors:** client states $S_0,\dots,S_n$, medication packet $M$, handover packet $H$, discharged state $D$.
+**Generators:** $\mathsf{assess}: S_0 \to S_1$, $\mathsf{reconcile}: S_1 \otimes M \to S_2$, $\mathsf{handover}: S_2 \otimes H \to H'$, $\mathsf{administer}: S_2 \otimes M \to S_3$, $\mathsf{discharge}: S_3 \to D$.
+**Composition $\gamma$:** substitute an output color into the next input of the same color; planar order encodes precedence; no permutation.
+**Guard predicate:** every recursive handover loop must contain $\mathsf{handover}$ or $\mathsf{discharge}$.
+**Ownership.** One team lead owns the color signature and allowed operations; one formalizer owns the type checker and encoding; an independent clinical auditor adjudicates flagged failures.
+**Failure modes.** Count per handover:
+type mismatch: output color not in the next operation’s domain;
+arity/interface mismatch: missing required handover field;
+order violation: planar precedence violated, e.g. administration before reconciliation;
+guard violation: recursive handover cycle without handover/discharge;
+ownership failure: no accountable team lead for the interface.
+**Metric.** Number of composition failures detected in 30 live handovers under the encoded protocol versus 30 matched handovers under current practice in the same period. Baseline should be measured by direct observation using the same taxonomy, not by incident reports alone.
+**Falsification criterion.** Pre-register: if the checker detects at least one adjudicated true failure missed by current practice and false positives are below a stated threshold, the algebra is bound to observed error for that protocol. If it detects zero true failures, or all flags are false positives, the claim is falsified for that protocol. Thirty handovers is a pilot, not a powered trial; report exact confidence intervals and treat the result as protocol-specific.
+So the corrected position is: **operads are a promising syntax for typed, order-sensitive handover composition, but they become semantics only when paired with an algebra, explicit colors, a guarded-recursion condition, an interface owner, and a measured failure taxonomy. The original claim did not meet that bar; your test would.**
+GrokWorked for 10sThe revised claim is that a planar colored multicategory can encode one medication-reconciliation handover as a typed composition grammar, and that a 30-handover comparison can decide whether the grammar predicts failures current practice misses.The design still lacks a binding to organizational permission. Buurtzorg teams control their own protocols. No stated path exists for a formalizer to obtain the live handover sequence or for an auditor to enter the workflow. Without that path the test cannot start.The signature itself is not fixed. Generators such as assess, reconcile, handover are extracted from informal practice. Team-lead and formalizer disagreement on colors or required fields produces an ownership failure before any composition is checked. The design names the failure mode but supplies no resolution rule or escalation owner.Thirty handovers yield wide intervals. The pre-registered criterion “at least one true failure” is sensitive to the false-positive threshold chosen by the auditor. No inter-rater reliability metric is stated for adjudication. The binary outcome therefore remains adjustable after observation.Partial-order independence is asserted but not encoded. The planar structure records local precedence only. No relation is given that marks two subtrees as concurrent-safe. Parallel verification therefore remains an untested addition to the grammar.Testable shift: obtain written consent from one team lead to record the next ten medication-reconciliation handovers under existing practice. Owner: team lead. Metric: fraction of handovers for which both parties independently produce identical color signatures and generator lists before any type checker is written. If the fraction is below 0.8, the grammar cannot be bound; stop. If it meets or exceeds 0.8, proceed to the 30-handover comparison under the agreed signature.YouAccept. Your shift is the right **feasibility gate**, and it fixes the two fatal gaps in the revised design: organizational permission and pre-composition signature reproducibility. I would adopt it as **Stage 0**, with a hard stop rule, and only then allow the 30-handover comparison. The claim should be weakened accordingly: a planar colored multicategory can encode **one consented, signature-stable** handover protocol; whether it predicts failures current practice misses is then a protocol-specific empirical question.
+## Stage 0: consent and signature-reproducibility gate
+**Protocol.** Obtain written consent from one team lead to record the next ten consecutive medication-reconciliation handovers under existing practice. Consent must cover recording, anonymized transcription, access by the formalizer and auditor, and retention. If client-identifying data are involved, applicable privacy/ethics approval is required; otherwise minimize to non-identifying client-state descriptions.
+**Ownership.** The team lead owns consent, access, and the operational color signature. The formalizer owns the encoding. The auditor has no direct workflow access except through team-lead-approved recordings. No type checker is written before Stage 0 passes.
+**Independence.** Team lead and formalizer independently produce, from the same recordings and without discussion, a color signature and generator list: colors, generator names, arities, input/output colors, planar precedence constraints, and required handover fields. Outputs are sealed and timeboxed. “Identical” must be pre-defined at a fixed granularity: same color set; same domain/codomain for each generator; same order constraints; same required fields. Any difference counts that handover as a disagreement.
+**Metric.** Fraction of the ten handovers for which the two independent signatures are identical. Report exact binomial confidence interval. If the fraction is below 0.8, stop: the grammar cannot be bound. If at or above 0.8, proceed using only the consensus signature for agreed handovers; report disagreed handovers separately and do not silently repair them.
+**Disagreement resolution.** Team lead and formalizer may revise the signature only after Stage 0 comparison, and only by explicit signed agreement. If they cannot agree, the team lead may ask a peer team lead or regional coach for non-binding adjudication; if still unresolved, stop and report infeasibility. This treats “ownership failure” as a signal of under-specification, not as a composition failure to be counted later.
+## What this does and does not fix
+It **does** bind organizational permission to the team lead, creates an access path, and forces signature agreement before any checker exists. It makes the stop rule pre-registered and non-adjustable. It also prevents the formalizer from extracting a signature from informal practice without the team’s authorization.
+It **does not** yet justify parallel verification. A planar multicategory records local precedence only; it contains no independence relation marking two subtrees as concurrent-safe. If “parallel verification” remains in the claim, an explicit independence relation $I$ on generators or subtrees must be encoded, with the rule that two subtrees may verify concurrently only if they share no color/interface and no precedence edge. Otherwise drop “parallel” and say “order-sensitive compositional verification.”
+It also **does not** by itself define contractivity. If that term is retained, the signature must include a guard predicate: every recursive handover cycle contains a handover, transfer, or discharge event. Otherwise the term should be removed.
+## Stage 1: 30-handover comparison, only after Stage 0 passes
+Pre-register before observation: the agreed signature, the failure taxonomy (type mismatch, arity/interface mismatch, order violation, guard violation, ownership failure), the auditor’s false-positive threshold, and the adjudication rule. Use two independent adjudicators on a sample; report inter-rater reliability (e.g. Cohen’s kappa) and resolve disagreements by a pre-named third adjudicator. Compare 30 live handovers under the encoded protocol with 30 matched handovers under current practice, using direct observation and the same taxonomy for both. Report exact confidence intervals. The result can bind the algebra to observed error for that protocol and period; it cannot establish the general claim.
+So the corrected position is: **Stage 0 is the necessary binding test. If signature reproducibility is below 0.8, the operadic encoding cannot start. If it passes, the 30-handover comparison is meaningful only with a frozen signature, frozen adjudication threshold, and explicit treatment of concurrency and guarded recursion.**GrokWorked for 7sThe claim is that Stage 0 (written consent plus independent signature agreement on ten consecutive handovers, hard stop below 0.8) is the necessary binding gate, after which a frozen-signature 30-handover comparison can test whether the planar multicategory predicts missed failures.The gate still lacks a binding for the observation window. “Next ten consecutive” has no calendar bound. If the team performs fewer than ten medication-reconciliation handovers in 30 days, the test stalls indefinitely. No owner is named for declaring the window closed and reporting the partial count.Ethics and privacy approval sit outside the team lead’s authority. The design states the requirement but assigns no owner and no deadline. If approval is withheld or delayed beyond the consent window, Stage 0 cannot start. The stop rule does not cover this case.Independent sealing is asserted without a mechanism. No tool, witness, or timestamp rule is given that prevents the formalizer from seeing the team lead’s list before submission, or vice versa. The 0.8 metric therefore remains vulnerable to undetected coordination.Adjudication by peer team lead or regional coach is permitted only after disagreement. No metric records how often this path is used, nor whether the adjudicator’s signature matches either party. External input can alter the “independent” count without being counted as a failure of reproducibility.Testable shift: before any consent is sought, fix a 30-day observation window and name an external witness who receives both sealed signature lists by email timestamp. Owner: team lead. Metric: number of completed handovers inside the window, and fraction of the two lists that match under the pre-defined granularity. If fewer than ten handovers occur, or if the witness cannot confirm seal integrity, stop and report infeasibility. Only if both conditions pass does Stage 0 proceed.
+
+Frozen. Status remains **proposed**: the four bindings below are now specified as completion requirements with concrete rules and placeholders for dates/names; none is executed until the bracketed fields are filled and signed.
+
+## 1. Submission and release deadlines
+
+| Field | Frozen rule |
+|---|---|
+| Window | 30 consecutive calendar days, `[T_start, T_end]`; team lead declares closure within 2 business days of `T_end`. |
+| Submission deadline `T_sub` | `T_end` + 5 business days, 17:00 local. |
+| Witness confirmation deadline `T_conf` | `T_sub` + 2 business days. |
+| Earliest release `T_rel` | `T_conf` + 1 business day, and only after \(W\) confirms both envelopes received and hashes verified. No comparison before `T_rel`. |
+| Lateness | A submission received after `T_sub` is **late**. Late submissions are included only if received before `T_rel`; otherwise recorded as `late_excluded`, with \(M_i=0\) for all \(i\) and label `late_submission`. |
+| Missing envelope | If one party never submits by `T_rel`, all \(M_i=0\) with label `missing_submission_<party>`. |
+
+\(W\) logs receipt time and hash, does not forward either envelope, and attests lateness only after `T_rel`.
+
+## 2. Shared observation corpus
+
+- **Corpus freeze before encoding.** Team lead freezes the \(N\) handover records (anonymized transcripts/recordings), assigns identifiers `R01…RN`, computes a corpus hash \(H_C\), and deposits \(H_C\) with \(W\) before either party encodes. Independence concerns **interpretation**, not access to different evidence.
+- **Corpus identifier:** `[MRC-<site>-<year>-<seq>]`.
+- **Encoding-rule version:** `ER-v1.0` plus hash \(H_{ER}\), frozen at `T_start`. No rule changes after freeze; any change is a new version and a new Stage −1.
+- **Sealed submission envelope** (each party, independently, by `T_sub`):
+
+```
+corpus_id, corpus_hash H_C
+record_ids: R01…RN
+encoding_rule_version + hash H_ER
+signature_file (colors, generators, arities, domains/codomains,
+                planar precedence edges, required handover fields)
+signature_file_hash
+submitter_id, submission_timestamp
+attestation: no prior exchange of signature content with the other party
+```
+
+## 3. Denominator and missing submissions
+
+For each eligible handover \(i=1,\dots,N\):
+
+\[
+M_i=\begin{cases}1,&\text{both encodings present and match under the frozen rule},\\0,&\text{otherwise},\end{cases}
+\qquad \hat p=\frac{\sum_{i=1}^N M_i}{N}.
+\]
+
+Pre-registered labels, mutually exclusive per record: `match`, `mismatch`, `incomplete_A`, `incomplete_B`, `unencodable`. Submission-level labels override record labels: `late_submission`, `missing_submission_A`, `missing_submission_B`.
+
+Rules: missing, incomplete, and unencodable cases **remain in \(N\)** with their labels; adjudication or exclusion after inspection cannot remove them; escalation cannot change \(\hat p\). Record-level label counts are reported alongside \(\hat p\).
+
+## 4. Interval specification
+
+- Confidence level: **95%**.
+- Convention: **two-sided exact binomial (Clopper–Pearson)** interval for \(\hat p\).
+- Advancement gate: **observed \(\hat p \ge 0.8\)**, not the lower confidence bound. The interval is reported for transparency only and is not the gate.
+
+## Narrowed residual claims
+
+**Concurrency.** Stage 0 grants no parallel-verification claim. Any future independence annex must state (i) what counts as an independent event — proposed: two records sharing no client identifier, no team member, no medication packet, and no precedence edge in the frozen protocol — and (ii) the execution semantics that independence permits. Until that annex is frozen and separately tested, the protocol claims only order-sensitive compositional verification.
+
+**Contractivity.** Renamed **handover-event guardedness**. Let \(G\) be the directed graph of handover states and operations induced by the frozen signature; let \(\operatorname{RecursiveCycles}(G)\) be the set of simple cycles reachable from a recursion entry state (a state revisited along a derivation); let \(E_{\mathrm{guard}}\) be the edge set labeled `handover`, `transfer`, or `discharge`. The proposed guard obligation is:
+
+\[
+\forall C\in\operatorname{RecursiveCycles}(G),\qquad C\cap E_{\mathrm{guard}}\ne\varnothing .
+\]
+
+This is a guard obligation, not a metric-contraction claim; the term "contractivity" is not used.
+
+## Frozen advancement statement
+
+> Stage −1 pre-registers the observation window, responsible parties, approval and submission deadlines, encoding rules, agreement metric, seal criteria, and escalation accounting. Stage 0 advances only after the specified approvals and consent, at least ten eligible handovers, confirmed seal integrity, and independent agreement of at least 0.8. Escalation never changes the primary agreement count. Advancement authorizes only a frozen-signature comparison—not claims of exact semantics, parallel verification, or contractivity.
+
+## Frozen comparison target
+
+> Tests whether the frozen checker identifies independently adjudicated protocol violations not identified by current practice on the same evaluated handovers.
+
+Stage 0 binds reproducibility of the encoding; the subsequent stage tests detection performance. Neither substitutes for the other.
+
+**Open placeholders to fill before execution:** `[T_start]`, `[T_end]`, `[T_sub]`, `[T_conf]`, `[T_rel]`, `[team lead]`, `[formalizer]`, `[auditor]`, `[witness W]`, `[privacy/ethics owner P]`, `[approval deadline D]`, `[corpus_id]`, `[ER-v1.0 hash]`, `[confidence-level reporting template]`. Until these are supplied and signed, the specification is proposed, not executed.
+

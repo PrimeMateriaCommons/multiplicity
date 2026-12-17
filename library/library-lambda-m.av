@@ -1,0 +1,7 @@
+{
+  "schema": "av/component/v1",
+  "name": "library-lambda-m",
+  "type": "formalization-shard",
+  "source_path": "library/lambda-m",
+  "verdict": "NOT_EVALUATED"
+}

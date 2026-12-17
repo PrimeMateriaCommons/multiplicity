@@ -1,0 +1,7 @@
+{
+  "schema": "av/component/v1",
+  "name": "library-docs",
+  "type": "reference-corpus",
+  "source_path": "library/docs",
+  "verdict": "NOT_EVALUATED"
+}

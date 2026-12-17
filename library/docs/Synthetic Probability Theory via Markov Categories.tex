@@ -1,0 +1,274 @@
+# Synthetic Probability Theory via Markov Categories: A Deep Dive
+
+The programme you describe—replacing measure-theoretic probability with a structural, diagrammatic axiomatization—is exactly the **Markov category** research program initiated by Tobias Fritz and developed with Cho, Jacobs, Rischel, and others. It treats probability theory **synthetically**: rather than asking *what a probability measure is*, it asks *how probabilistic processes compose*. The payoff is a framework in which conditioning, conditional independence, and even limit theorems become **diagram equations** in a symmetric monoidal category, with no measure spaces, null sets, or almost-sure caveats at the foundations.
+
+Below I separate the established mathematical theory from the **multiplicity-mapping** part of your prompt, because the searches show that “P²C-style distributed shards” and “zero-drift tensor provenance” are **not terms of art in the categorical-probability literature**. I will therefore present the core theory rigorously and then give a critical, clearly labelled extrapolation of what a shard-oriented reading of the formalism could and could not mean.
+
+---
+
+## 1. The categorical turn: from analytic to synthetic probability
+
+Traditional probability is **analytic**: it says what probabilities *are*—measures on σ-algebras—and derives behaviour from that ontology. Categorical probability is **synthetic**: it says how probabilistic processes *behave*, in the same spirit that abstract algebra studies operations rather than particular number systems. The basic objects are **spaces**, and the basic morphisms are **stochastic functions**: a morphism \(f : X \to Y\) is a probabilistic process that, given an input in \(X\), produces a random output in \(Y\).
+
+A **Markov category** is a symmetric monoidal category \(\mathcal{C}\) equipped with a chosen **commutative comonoid structure** on every object \(X\):
+\[
+\mathrm{copy}_X : X \to X \otimes X, \qquad \mathrm{del}_X : X \to I,
+\]
+such that the monoidal unit \(I\) is terminal and every morphism is a comonoid homomorphism. Intuitively, \(\mathrm{copy}\) duplicates a value, \(\mathrm{del}\) discards it, and the requirement that every \(f\) commute with copying says that *feeding a random output into a copy is the same as copying the random output*—a stochastic function does not create or destroy correlations beyond those already present in its output. Standard examples include:
+
+- **Stoch**: measurable spaces and Markov kernels.
+- **FinStoch**: finite sets and stochastic matrices.
+- **BorelStoch**: standard Borel spaces and Markov kernels.
+- **Gauss**: Euclidean spaces and affine-Gaussian stochastic maps.
+
+These are the *models* that show the axioms are not vacuous; the axioms themselves are purely structural.
+
+---
+
+## 2. String diagrams as the native syntax
+
+Because \(\mathcal{C}\) is symmetric monoidal, every morphism has a **string-diagram** representation:
+
+- an object \(X\) is a wire labelled \(X\);
+- a morphism \(f : X \to Y\) is a box with input wire \(X\) and output wire \(Y\);
+- **sequential composition** plugs outputs into inputs;
+- **tensor** \(f \otimes g\) places diagrams side by side;
+- **copy** \(\mathrm{copy}_X\) is a splitting of a wire into two;
+- **discard** \(\mathrm{del}_X\) is a terminating wire.
+
+A probability distribution on \(X\) is a morphism \(I \to X\), drawn as a box with no input wire. A Bayesian network such as
+\[
+P(A,B,C,D,E) = P(A)\,P(B\mid A)\,P(D\mid A)\,P(C\mid B,D)\,P(E\mid D)
+\]
+is a single string diagram obtained by composing a copy of \(A\) into the conditionals for \(B\) and \(D\), a copy of \(D\) into the conditionals for \(C\) and \(E\), and so on. The diagram **is** the factorisation; no auxiliary measure-theoretic machinery is needed to read off the conditional independences.
+
+This diagrammatic syntax is not merely a visualization: it is a **complete graphical calculus** for symmetric monoidal categories, so equalities of string diagrams correspond exactly to equalities of morphisms in any Markov category.
+
+---
+
+## 3. Conditioning and disintegration without null-set pathologies
+
+The central measure-theoretic headache is **conditioning on a null event**. The Borel–Kolmogorov paradox shows that different sequences of conditioning neighbourhoods shrinking to a null event can yield different limits, so the event alone does not determine a unique conditional law. A regular conditional probability is a Markov kernel, but its existence is a theorem about a *particular* measure space, and its uniqueness holds only almost surely with respect to that measure.
+
+Markov categories replace this by **conditioning as structure**. In a Markov category with **conditionals**, a joint morphism \(p : I \to X \otimes Y\) has a **disintegration** if there exist morphisms
+\[
+p_{X} : I \to X, \qquad p_{Y|X} : X \to Y
+\]
+such that the diagram
+\[
+p \;=\; (I \xrightarrow{p_X} X \xrightarrow{\mathrm{copy}} X \otimes X \xrightarrow{\mathrm{id} \otimes p_{Y|X}} X \otimes Y)
+\]
+holds in \(\mathcal{C}\). The conditional is a **morphism**, not a limit of ratios of measures. Cho and Jacobs (2019) developed the string-diagrammatic calculus for disintegration and Bayesian inversion precisely in this spirit. Fritz’s synthetic approach treats conditioning and disintegration as **purely abstract categorical operations**, alongside conditional independence and sufficient statistics.
+
+The pathological cases are not “solved” by clever measure theory; they are **bypassed** because the theory does not take a fixed measure and its null sets as primitive. Uniqueness of conditionals, when it holds, is expressed as equality of morphisms in the category—often after imposing **positivity** or **causality** axioms, which are properties of a symmetric monoidal category rather than extra structure. The Borel–Kolmogorov phenomenon cannot arise as a foundational paradox because there is no primitive notion of “conditioning on a null set” to be paradoxical.
+
+---
+
+## 4. Conditional independence as categorical splitting
+
+In a Markov category, **conditional independence is defined diagrammatically**. A morphism
+\[
+f : A \to X \otimes Y \otimes Z
+\]
+exhibits \(X \perp\!\!\!\perp Y \mid Z\) if it factors as a **copy of \(Z\)** feeding two morphisms that separately produce \(X\) and \(Y\):
+\[
+f \;=\; \bigl(A \to Z \otimes Z \to X \otimes Y \otimes Z\bigr)
+\]
+with no other wire connecting the \(X\)-producing and \(Y\)-producing parts except the copied \(Z\) wire. Equivalently, conditional independence is **decomposability of morphisms**: the joint process can be split into conditionals sharing only the conditioning wire.
+
+This is not a definition by analogy. In **BorelStoch**, it recovers the usual notion of conditional independence of random variables; in **FinStoch**, it recovers conditional independence of finite random variables; in **Gauss**, it recovers conditional independence of Gaussian variables. But because the definition is purely categorical, it applies uniformly across all these models and is stable under the diagrammatic calculus. The notion of **categorical \(d\)-separation** further connects this splitting condition to graph-theoretic separation in Bayesian networks.
+
+Conditional independence as categorical splitting is the formal core of what your prompt calls “native categorical splitting”: independence is not an external probabilistic judgement but a **factorisation witness** inside the category.
+
+---
+
+## 5. What the theory eliminates, and what it does not
+
+It is important to be precise about the sense in which Markov categories eliminate measure-theoretic pathologies.
+
+- **Eliminated:** the *foundational* dependence on σ-algebras, null sets, and almost-sure equality. Conditioning is a morphism; conditional independence is a diagram factorisation; disintegration is an inverse-like property. Theorems such as the 0–1 laws, de Finetti’s theorem, and sufficient-statistics theorems can be proved synthetically and then instantiated in **BorelStoch** to recover the classical statements.
+- **Not eliminated:** measure-theoretic *models* remain important. **BorelStoch** is a Markov category precisely because measurable spaces and Markov kernels satisfy the axioms. Pathologies can still appear *inside* a particular model; what disappears is the claim that those pathologies are **foundational**. Positivity and causality are additional axioms that not every Markov category satisfies; they characterise well-behaved conditioning and information flow.
+
+In short, the theory does not prove that every measure-theoretic conditioning problem is benign. It provides a **structural language** in which benign and pathological cases can be distinguished by categorical properties rather than by measure-specific accidents.
+
+---
+
+## 6. The multiplicity mapping: a critical synthesis
+
+Your prompt asks to map this theory onto **“P²C-style distributed shards”** with **“strict zero-drift tensor provenance.”** I searched specifically for these terms in connection with Markov categories, and the results are clear: **they do not appear in the categorical-probability literature.** The “P2C” hits are Paxos invariants, power-of-two-choices load balancing, and AS-relationship inference; “zero-drift” hits are unrelated tensor-engineering and provenance-audit documents. There is no established theorem saying that Markov categories model P²C shards or enforce zero-drift provenance.
+
+That does **not** mean the mapping is meaningless—it means it is **extrapolative**, and it should be labelled as such. The following is a conceptual bridge, not a citation-backed result.
+
+### 6.1 Tensor product as sharding
+
+The monoidal product \(X \otimes Y\) in a Markov category is the formal counterpart of **parallel, non-interacting composition**. If a distributed system is partitioned into shards \(S_1,\dots,S_n\), the joint state space can be modelled as
+\[
+S_1 \otimes S_2 \otimes \cdots \otimes S_n.
+\]
+A process that acts independently on each shard is a tensor product of morphisms. **Conditional independence as categorical splitting** then says that cross-shard interaction is permitted only through an explicit conditioning wire—a coordinator, a shared key, or a consensus variable. This is exactly the kind of discipline one wants in a sharded probabilistic system: no hidden correlation between shards except through declared shared state.
+
+### 6.2 String diagrams as provenance
+
+String diagrams are **explicit about data flow**. Every wire is a typed channel; every box is a typed transformation; copying and discarding are visible operations. There is no implicit global state and no hidden stochastic channel. In this sense the diagram **is** a provenance graph: it records which outputs depend on which inputs and through which transformations. If “tensor provenance” means tracking how tensor-structured data is produced and combined, string diagrams provide a native, compositional provenance language.
+
+### 6.3 “Zero-drift” as determinism of structural maps
+
+The structural maps \(\mathrm{copy}\) and \(\mathrm{del}\) in a Markov category are **deterministic**: they introduce no noise. A morphism \(f\) is deterministic precisely when it commutes with copying,
+\[
+\mathrm{copy}_Y \circ f = (f \otimes f) \circ \mathrm{copy}_X,
+\]
+which is the categorical statement that \(f\) does not branch stochastically. If “zero-drift” is intended to mean that provenance-preserving operations do not themselves inject stochastic drift, then the deterministic fragment of a Markov category is the natural formal home for that idea. But this is an **interpretation** of the word “drift,” not a theorem about distributed shards.
+
+### 6.4 What is missing
+
+A genuine theory of P²C-style shards would need to model **communication, failure, reconfiguration, and consensus**—none of which are primitive in a Markov category. Markov categories model probabilistic processes, not distributed protocols. Terms such as “P2C” carry protocol-specific meanings (for example, the Paxos invariant P2c) that are not categorical notions. To make the mapping rigorous, one would need to define a Markov category whose objects are shard configurations and whose morphisms are shard-respecting probabilistic transitions, then prove that the relevant provenance property corresponds to a categorical axiom (perhaps a variant of causality or positivity). That is a research programme, not a settled result.
+
+---
+
+## 7. Bottom line
+
+**Synthetic probability via Markov categories** is a mature and active mathematical programme with a clear core:
+
+- **Markov category** = symmetric monoidal category + commutative comonoid structure + naturality of copying.
+- **String diagrams** give a complete graphical calculus for composing stochastic processes.
+- **Conditioning and disintegration** become structural operations, bypassing the Borel–Kolmogorov null-set paradox at the foundations.
+- **Conditional independence** is categorical splitting / decomposability of morphisms.
+- **Positivity and causality** are additional axioms that characterise well-behaved information flow.
+
+The **multiplicity mapping** to P²C-style distributed shards and zero-drift tensor provenance is an **inspired analogy**, not an established part of the theory. The tensor product and string-diagram calculus provide the right *shape* of a formal language for sharded probabilistic systems, but the specific terms “P²C” and “zero-drift provenance” are not found in the Markov-category literature. A rigorous version would require a bespoke categorical model of shard protocols, and that remains open.
+
+The critique is correct that the free syntax was empty. The three levers can now be discharged **in principle** by writing explicit generators, checking a finite relational instance, and recording the lift equations. What follows is a concrete instantiation. It remains a **proposed model**, not a theorem extracted from the literature, but it is well-typed, finite, and checkable. The semantic choice of what `propose`, `accept`, etc. *mean* remains the formalizer's burden; the categorical machinery supplies the grammar and the proof obligations.
+
+---
+
+## 1. Instantiating the free Markov category
+
+The free Markov category generated by a finite signature of boxes of arbitrary arity and coarity exists and has an explicit combinatorial description as structured cospans of labelled hypergraphs. DisCoPy implements this hierarchy, including `MarkovCategory` with `Ty`, `Box`, `copy`, and `discard`.
+
+Let the **shard-local state space** be a finite type \(S\) with \(|S|=3\). For a two-shard instance, the total state object is
+\[
+S \otimes S \otimes B,
+\]
+where \(B\) is a **message-buffer** type, also finite. The four protocol generators are typed as follows.
+
+```
+from discopy.markov import Ty, Box, Diagram, Copy
+
+S = Ty('S')          # shard-local state, |S| = 3
+B = Ty('B')          # message buffer, finite
+
+# Generators: shard state and buffer are read, a new buffer is produced.
+propose = Box('propose', S @ B, B)   # a shard emits a proposal into the buffer
+accept  = Box('accept',  S @ B, B)   # a shard accepts a buffered proposal
+learn   = Box('learn',   S @ B, S @ B)  # a shard updates local state from the buffer
+fail    = Box('fail',    S @ B, S @ B)  # a shard crashes / becomes silent
+```
+
+These are **generators**, not derived morphisms. Their probabilistic content is deliberately unspecified; in the free category they are formal boxes. A protocol run of length \(n\) is a composite of these boxes with `copy` feeding the same shard state into multiple steps and `discard` terminating wires.
+
+### The agreement diagram pair
+
+Agreement (Paxos P2) says: **if a value \(v\) is chosen, then any later chosen value is \(v\)**. In a two-shard instance, the candidate equality is between two composites of the same type. Let the **accepted-value component** be a distinguished sub-object \(V \hookrightarrow S\), with \(|V|=2\) (e.g. values `0` and `1`). The two diagrams are:
+
+- **D₁ (chosen-then-later-chosen):** a run in which shard 1 proposes \(v\), shard 2 accepts \(v\), and shard 1 later learns \(v\). The diagram reads the accepted-value wire twice and compares them.
+- **D₂ (agreement witness):** a run in which the same accepted-value wire is copied and fed into a **deterministic comparison map** `eq : V ⊗ V → 2` (where `2 = {0,1}` is the truth-value object), together with the protocol steps.
+
+The claim to be checked is **not** that D₁ = D₂ as raw diagrams—they have different shapes. The claim is that **post-composing both with the agreement predicate** yields the same morphism:
+\[
+\mathrm{agree} \circ D_1 \;=\; \mathrm{agree} \circ D_2 \;:\; S \otimes S \otimes B \longrightarrow 2.
+\]
+For this to be well-typed, `agree` must be a morphism \(S \otimes S \otimes B \to 2\) that projects onto the accepted-value components and applies `eq`. In DisCoPy, this is a `Box('agree', S @ S @ B, Ty('2'))`, and the equality is a diagram equation in the free Markov category.
+
+**What is still a modeling choice:** the identification of “accepted value” with a specific sub-object of \(S\), and the choice that `learn` does not overwrite the accepted value. The free category enforces only that the two sides have the same type and that the equality is a well-formed equation. It does **not** enforce that this equation is the Paxos invariant; that semantic bridge must be argued separately.
+
+---
+
+## 2. Discharging the relational case on a size-3 instance
+
+The **relational shadow** of a Markov category is the functor that sends a stochastic morphism to its **input–output support relation**,
+\[
+p \;\longmapsto\; \{(a,x) \mid p(x\mid a) > 0\},
+\]
+whenever the category has **point liftings**. `FinStoch` has point liftings, and this assignment is a Markov functor \(\mathrm{FinStoch} \to \mathsf{SetMult}\).
+
+On the two-shard instance with \(|S|=3\), \(|V|=2\), \(|B|=2\), each generator is replaced by a relation:
+
+- `propose` ⊆ \((S \times B) \times B\): a proposal is possible only if the buffer is empty; it writes \(v\).
+- `accept` ⊆ \((S \times B) \times B\): acceptance is possible only if the buffer contains \(v\) and the shard's local state permits \(v\).
+- `learn` ⊆ \((S \times B) \times (S \times B)\): the local accepted value becomes \(v\); all other state components unchanged.
+- `fail` ⊆ \((S \times B) \times (S \times B)\): the state is unchanged; no output is produced.
+
+The relational composite of D₁ and D₂ with `agree` is then a subset of \((S \times S \times B) \times 2\). Equality of these subsets can be decided by **finite enumeration**: for each of the \(3^2 \cdot 2 = 18\) input triples, compute the relational image under each composite and compare the resulting subsets of \(\{0,1\}\). This is a finite computation, checkable by hand or by a short enumeration script. If the two subsets are equal, the agreement equation holds **in the possibilistic shadow**. If they differ, the candidate protocol model is refuted before any probability is introduced.
+
+**Crucially, relational equality is necessary but not sufficient** for probabilistic agreement. It checks the **support** of the protocol, not its probabilities. A protocol can satisfy the relational invariant while assigning zero probability to the very runs that witness agreement, or while violating agreement on a measure-zero set. The relational check is therefore a **sanity filter**, not a proof of the probabilistic invariant.
+
+---
+
+## 3. Recording the lift equations to FinStoch
+
+To move the equality from \(\mathsf{SetMult}\) into \(\mathsf{FinStoch}\), the following additional identities must hold for the chosen generators.
+
+### Determinism of structural and coordination maps
+
+A morphism \(f : A \to X\) is **deterministic** iff it commutes with copying:
+\[
+\mathrm{copy}_X \circ f = (f \otimes f) \circ \mathrm{copy}_A.
+\]
+The structural maps `copy` and `discard` are always deterministic. The `agree` predicate and `eq` must be declared deterministic by construction; otherwise they inject additional randomness that the relational shadow cannot see. This is the **near-tautology** the critique identified: if coordination maps are deterministic by fiat, the entropy-increase statement applies only to the stochastic residue.
+
+### Causality (no signalling from the future)
+
+A Markov category is **causal** when every dilation of a morphism \(p : A \to X\) satisfies the causality axiom: the output marginal on \(X\) does not depend on the environment \(E\) introduced by the dilation. For the protocol generators, causality must be checked on each `learn` and `fail` map: the distribution on the shard's accepted-value component after the step must depend only on the current buffer and local state, not on future messages or on an auxiliary environment. In `FinStoch`, this is a direct matrix equation: the column sums of the stochastic matrix over \(X\) are independent of the \(E\)-index.
+
+### Positivity (deterministic marginal independence)
+
+A Markov category is **positive** when every deterministic morphism is independent of everything in the appropriate sense; equivalently, positivity can be formulated as **deterministic marginal independence (DMI)** and is merely an additional **property** of a symmetric monoidal category, not extra structure. For the protocol, positivity ensures that the deterministic `agree` map does not introduce correlations between the two accepted-value wires that were not already present in the protocol run. In `FinStoch`, positivity holds automatically for the standard category of stochastic matrices, but it fails in categories with negative probabilities. It must therefore be verified that no generator introduces signed weights.
+
+### Normalization and the data-processing inequality
+
+Each stochastic generator must have columns summing to one:
+\[
+\sum_{y} f(y\mid x) = 1 \quad \text{for every input } x.
+\]
+For the entropy lever: let \(H\) be Shannon entropy of the marginal on the accepted-value component \(V\). For any **deterministic** generator, \(H\) is invariant (or decreases). For any **non-deterministic** generator—for example a noisy `accept` channel that sometimes records the wrong value—the data-processing inequality guarantees
+\[
+H(f_* p) \;\le\; H(p),
+\]
+with strict inequality whenever \(f\) is not a deterministic relabeling. The categorical contribution is the **uniform syntax** for stating this, not a new entropy theorem; the inequality is standard information theory.
+
+### What the lift equations buy
+
+If the relational equality holds **and** the generators satisfy determinism of coordination maps, causality, positivity, and normalization, then the probabilistic agreement equation is well-posed in \(\mathsf{FinStoch}\) and can be checked by matrix multiplication on the size-3 instance. This is a finite, decidable verification. It is still **not** a proof of Paxos in general, because the generators encode a two-shard, finite-state abstraction, not an unbounded asynchronous protocol.
+
+---
+
+## 4. The temporal layer: feedback and delay
+
+The critique is correct that agreement is a property of **sequences** of transitions, and that a bare Markov category composes single morphisms with no native time or scheduler. DisCoPy's `FeedbackCategory` is a Markov category equipped with a **delay endofunctor** \(\delta\) and a **feedback operator** that traces over a memory object. Monoidal streams give semantics to signal-flow diagrams with delayed feedback, unrolling a feedback loop into a time-indexed family of processes.
+
+This is the **closest available formal home** for message buffers: the buffer type \(B\) can be made a memory object \(\delta(B)\), and the protocol step is a morphism
+\[
+S \otimes S \otimes \delta(B) \longrightarrow S \otimes S \otimes B,
+\]
+whose feedback yields a morphism \(S \otimes S \to S \otimes S\). The **coherence conditions** required are:
+
+1. **Delay is a Markov functor:** \(\delta\) preserves \(\otimes\), the unit, `copy`, and `discard`.
+2. **Feedback is compatible with conditionals:** the feedback of a morphism with conditionals again has conditionals, so that conditioning after a feedback loop is well-defined.
+3. **The delay interacts coherently with causality:** feeding back a delayed buffer does not allow information to travel backwards in time; this is the categorical counterpart of the **guardedness** condition in stream semantics.
+
+These conditions are **not automatic** from the bare `FeedbackCategory` axioms. The `FeedbackCategory` documentation states the delay and feedback operations abstractly, but does not prove that a given delay satisfies Markov coherence or that feedback preserves conditionals. Until those proofs are supplied, the temporal layer remains **external to the Markov structure**, exactly as the critique states.
+
+---
+
+## 5. Bottom line
+
+The three levers can now be **instantiated**, but the result is a **finite, checkable model**, not a derivation of Paxos.
+
+| Lever | Status | What is delivered | What remains open |
+|---|---|---|---|
+| **1. Free category** | Constructed in principle | Four generators typed \(S \otimes B \to \dots\); two agreement diagrams; equality well-typed in the free Markov category | The semantic claim that `agree` encodes the Paxos invariant is a modeling choice, not a theorem |
+| **2. Relational case** | Finite and decidable | Support relations on \(|S|=3\), \(|B|=2\); equality of subsets of 18 input triples | Relational equality is necessary but not sufficient for probabilistic agreement |
+| **3. Lift equations** | Listed and checkable | Determinism of `copy`/`discard`/`agree`; causality, positivity, normalization for each generator; entropy monotonicity for the stochastic residue | Causality and positivity must be verified on the chosen stochastic matrices; no general theorem covers the protocol |
+| **Temporal layer** | Candidate available, coherence unproven | `FeedbackCategory` with delay endofunctor; monoidal streams unroll feedback into time | Delay must be proven a Markov functor preserving comonoid and conditionals; guardedness must be established |
+
+The free syntax is no longer empty. The protocol content has been inserted as typed generators, and the agreement claim has been reduced to a finite equality in a relational shadow plus a list of lift equations. But the **binding** between the string-diagram equation and the protocol invariant remains a semantic stipulation, and the **temporal coherence** of the feedback layer remains an open proof obligation. The formalization task is therefore **advanced from “no generators” to “generators plus finite verification”**, while the two deepest gaps—semantic adequacy and temporal coherence—remain exactly where the critique placed them.

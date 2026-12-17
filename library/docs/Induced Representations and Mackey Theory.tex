@@ -1,0 +1,4587 @@
+The mathematical theory of induced representations and Mackey theory provides a rigorous framework for your proposed mapping. Your intuition is structurally sound: **induction** is the precise categorical mechanism for lifting invariants from a local subsystem to a global one, and **Mackey's theorem** governs exactly how those lifted objects decompose when translated back across different local contexts (double cosets). The connection to ledger synchronization is a compelling analogy, though "prime-indexed contraction bounds" is not a standard term in the mathematical literature—it appears to be a conceptual construct from your protocol domain rather than a theorem of representation theory.
+
+### 📐 Mathematical Foundations: Induction, Reciprocity, and Mackey's Theorem
+
+At its core, **induction** is the right adjoint to the forgetful functor. The forgetful functor `For: Rep(G) → Rep(H)` simply restricts a `G`-representation to `H`. Induction, `Ind_H^G`, is its adjoint, meaning there is a natural isomorphism:
+
+\[
+\operatorname{Hom}_{G}(\operatorname{Ind}_{H}^{G} V, W) \;\simeq\; \operatorname{Hom}_{H}(V, \operatorname{Res}_{H}^{G} W)
+\]
+
+This is **Frobenius reciprocity**. It states that a `G`-equivariant map from an induced representation is equivalent to an `H`-equivariant map from the original local representation. This adjunction is the universal property that makes induction the canonical "smallest" or "freest" way to lift an `H`-module to `G`.
+
+**Mackey's theory** addresses the interaction between induction and restriction. When you induce an `H`-representation `W` to `G` and then restrict it to another subgroup `K ≤ G`, the result decomposes as a direct sum indexed by the **double cosets** `K\G/H`:
+
+\[
+\operatorname{Res}_{K}^{G} \operatorname{Ind}_{H}^{G} W \;\cong\; \bigoplus_{g \in K \backslash G / H} \operatorname{Ind}_{K \cap gHg^{-1}}^{K} (W^{g})
+\]
+
+Here, `W^g` is the conjugate representation of `W` by `g`, and the sum runs over the distinct double cosets. This formula is the engine of the theory. It shows that the global object, when viewed from a different local perspective `K`, breaks into pieces indexed by how `K` and `H` are "intertwined" inside `G`.
+
+The most important consequence is **Mackey's irreducibility criterion**. For `Ind_H^G W` to be irreducible, `W` must be irreducible, and for every `g ∈ G \ H`, the representations `Res_{H ∩ gHg^{-1}}^H W` and `W^g` must share no irreducible factors. In plain terms, the lifted global object is "atomic" (irreducible) only if the local object is atomic and is not isomorphic to any of its non-trivial "twists" by the global group.
+
+### 🔗 Conceptual Mapping to Ledger Synchronization
+
+Your mapping from group theory to a distributed ledger architecture is a strong structural analogy. The table below aligns the mathematical objects with your protocol concepts.
+
+| Mathematical Concept | Ledger Synchronization Interpretation |
+| :--- | :--- |
+| **Group `G`** (Global symmetry) | The **global WORM ledger**: the full consensus space with its write-once, append-only, Merkle-chained structure. |
+| **Subgroup `H`** (Local symmetry) | A **local node ledger**: a subsystem with its own local chain (`prev_hash → hash`) and local state. |
+| **Representation `W` of `H`** | A **local transaction invariant** or state vector on a node ledger. |
+| **Induced Representation `Ind_H^G W`** | The **lifted global invariant**: the canonical way to embed the local invariant into the global consensus space without losing its local structure. |
+| **Frobenius Reciprocity** | The **protocol translation guarantee**: any global operation that restricts to the local invariant corresponds to a local operation on `W`. It ensures the lift is faithful. |
+| **Double Coset `HgK`** | A **cross-domain synchronization context**: an orbit of a local node's state under translation by the global ledger. |
+| **Mackey's Restriction Formula** | The **decomposition of a global invariant when viewed from another local node `K`**: it splits into pieces indexed by the synchronization contexts (double cosets) between `H` and `K`. |
+| **Mackey's Irreducibility Criterion** | The **condition for a lifted global invariant to be atomic/indivisible**: it must be locally irreducible and not equivalent to any of its non-trivial global "twists" (conjugates). |
+
+The WORM ledger architecture you described—with a **local chain** covering every row on a node and a **federated sub-chain** covering only network-shareable rows—maps beautifully onto this structure. Induction is the functor that takes a local chain and constructs its "federated" lift. Mackey theory then tells you how that federated lift decomposes when you project it back down to a different node's local view.
+
+### ⚠️ On "Prime-Indexed Contraction Bounds"
+
+This phrase does not correspond to a standard concept in induced representation theory. The mathematical theory does discuss **prime index subgroups** and how induction behaves when the index `[G:H]` is prime. In that case, for an irreducible `H`-representation `η`, the induced representation `η ↑_H^G` is either irreducible or a direct sum of `p` pairwise inequivalent irreducibles. This is a rigidity phenomenon: a prime index severely constrains the decomposition.
+
+However, "contraction bounds" is not standard terminology. It likely refers to a **protocol-specific invariant** in your ledger system—perhaps a measure of how much a local invariant can "contract" or change when lifted and projected through different synchronization contexts. If this is the case, the mathematical analogue would be the **intertwining number** `dim Hom_G(Ind_{H_1}^G π_1, Ind_{H_2}^G π_2)`, which Mackey's formula computes as a sum over double cosets of local intertwining numbers. This number quantifies the exact dimension of the "overlap" or "synchronization space" between two induced modules, which is precisely the kind of contraction bound you might be seeking to control.
+
+### 💎 Synthesized Perspective
+
+Induced representations provide the **universal construction** for lifting a local subsystem into a global one. Frobenius reciprocity guarantees that this lift is the unique adjoint to restriction, meaning no information about the local structure is lost. Mackey's theory is the **decomposition calculus** that tells you how the lifted object behaves when observed from any other local frame: it breaks into summands indexed by double cosets, which are the precise mathematical form of your "cross-domain synchronization contexts." The prime-index condition introduces a rigidity that can constrain the decomposition, and the appropriate quantitative invariant for "contraction bounds" is the intertwining number computed by Mackey's formula. The analogy is mathematically coherent and can serve as a rigorous design principle for your protocol.
+
+Agreed. I will use Archivum as the global archive, not WORM. The previous claim was overstrong: induction/Mackey is a conditional design pattern for Archivum, not a theorem about Archivum unless an admissible group action is exhibited. Your dissonance points are valid:
+
+No concrete 
+G
+G or 
+H
+H was given.
+
+Hash chains are not vector spaces unless explicitly linearized.
+
+Frobenius reciprocity has no protocol counterpart without an action and a linearization.
+
+“Prime-indexed contraction bounds” is undefined in the standard theory.
+
+Mackey’s formula supplies intertwining dimensions, not hash-prefix bounds.
+
+Below is the corrected status, a concrete formalization recipe, and a toy 
+S
+3
+S 
+3
+​
+  computation that satisfies the toy-level phase gate. It does not manufacture an Archivum group from missing protocol data.
+
+1. Correct conditional statement
+Let 
+R
+R be the finite set of Archivum rows/transactions. A representation-theoretic model requires:
+
+A finite group 
+G
+G acting on 
+R
+R.
+
+A linearization 
+C
+=
+F
+p
+[
+R
+]
+C=F 
+p
+​
+ [R], the permutation module on rows over a field 
+F
+p
+F 
+p
+​
+ .
+
+A chain/hash map 
+δ
+:
+C
+0
+→
+C
+−
+1
+δ:C 
+0
+​
+ →C 
+−1
+​
+  or an equivalent hash-label map that is 
+G
+G-equivariant:
+
+δ
+(
+g
+⋅
+r
+)
+=
+g
+⋅
+δ
+(
+r
+)
+.
+δ(g⋅r)=g⋅δ(r).
+A local node subgroup 
+H
+≤
+G
+H≤G whose fixed/invariant subcomplex recovers the local ledger chain map:
+
+Res
+⁡
+H
+G
+C
+  
+restricts to the local chain data
+.
+Res 
+H
+G
+​
+ Crestricts to the local chain data.
+Only then does induction define a lift:
+
+Ind
+⁡
+H
+G
+W
+Ind 
+H
+G
+​
+ W
+of a local 
+H
+H-invariant 
+W
+W into the global Archivum module. Frobenius reciprocity then has a protocol reading:
+
+Hom
+⁡
+G
+(
+Ind
+⁡
+H
+G
+W
+,
+V
+)
+≅
+Hom
+⁡
+H
+(
+W
+,
+Res
+⁡
+H
+G
+V
+)
+.
+Hom 
+G
+​
+ (Ind 
+H
+G
+​
+ W,V)≅Hom 
+H
+​
+ (W,Res 
+H
+G
+​
+ V).
+It says: global equivariant maps from the lifted local invariant correspond exactly to local equivariant maps from 
+W
+W. Without the action and linearization, this is only analogy.
+
+For two local nodes 
+H
+,
+K
+≤
+G
+H,K≤G, Mackey’s restriction formula is:
+
+Res
+⁡
+K
+G
+Ind
+⁡
+H
+G
+W
+≅
+⨁
+g
+∈
+K
+\
+G
+/
+H
+Ind
+⁡
+K
+∩
+g
+H
+g
+−
+1
+K
+W
+g
+.
+Res 
+K
+G
+​
+ Ind 
+H
+G
+​
+ W≅ 
+g∈K\G/H
+⨁
+​
+ Ind 
+K∩gHg 
+−1
+ 
+K
+​
+ W 
+g
+ .
+The double cosets 
+K
+\
+G
+/
+H
+K\G/H are the only rigorous candidates for “synchronization contexts.” They index orbits of 
+K
+K on the coset space 
+G
+/
+H
+G/H. They are uninterpreted until 
+G
+,
+H
+,
+K
+G,H,K are named.
+
+2. Toy phase-gate computation: 
+G
+=
+S
+3
+G=S 
+3
+​
+ 
+Take
+
+G
+=
+S
+3
+=
+⟨
+s
+,
+t
+,
+r
+∣
+s
+2
+=
+t
+2
+=
+e
+,
+ 
+r
+3
+=
+e
+,
+ 
+s
+r
+s
+=
+r
+−
+1
+⟩
+,
+G=S 
+3
+​
+ =⟨s,t,r∣s 
+2
+ =t 
+2
+ =e, r 
+3
+ =e, srs=r 
+−1
+ ⟩,
+with 
+s
+=
+(
+12
+)
+s=(12), 
+t
+=
+(
+13
+)
+t=(13), 
+r
+=
+(
+123
+)
+r=(123). Let
+
+H
+=
+K
+=
+⟨
+s
+⟩
+=
+{
+e
+,
+(
+12
+)
+}
+.
+H=K=⟨s⟩={e,(12)}.
+Let 
+W
+W be either the trivial 
+H
+H-module 
+1
+1 or the sign module 
+sgn
+⁡
+sgn.
+
+The double cosets are:
+
+H
+\
+G
+/
+H
+=
+{
+H
+,
+ 
+H
+t
+H
+}
+,
+H\G/H={H, HtH},
+where
+
+H
+=
+{
+e
+,
+s
+}
+,
+H
+t
+H
+=
+{
+t
+,
+r
+,
+r
+−
+1
+,
+(
+23
+)
+}
+.
+H={e,s},HtH={t,r,r 
+−1
+ ,(23)}.
+So there are exactly two synchronization contexts at toy level: the “same local context” 
+H
+H, and the “cross-context” 
+H
+t
+H
+HtH.
+
+Mackey’s formula gives, for 
+g
+=
+t
+g=t,
+
+Res
+⁡
+H
+G
+Ind
+⁡
+H
+G
+W
+≅
+W
+⊕
+Ind
+⁡
+H
+∩
+t
+H
+t
+−
+1
+H
+W
+t
+.
+Res 
+H
+G
+​
+ Ind 
+H
+G
+​
+ W≅W⊕Ind 
+H∩tHt 
+−1
+ 
+H
+​
+ W 
+t
+ .
+Now 
+t
+H
+t
+−
+1
+=
+⟨
+(
+23
+)
+⟩
+tHt 
+−1
+ =⟨(23)⟩, so
+
+H
+∩
+t
+H
+t
+−
+1
+=
+{
+e
+}
+.
+H∩tHt 
+−1
+ ={e}.
+Hence:
+
+Res
+⁡
+H
+G
+Ind
+⁡
+H
+G
+1
+≅
+1
+⊕
+Ind
+⁡
+{
+e
+}
+H
+1
+≅
+2
+⋅
+1
+⊕
+sgn
+⁡
+,
+Res 
+H
+G
+​
+ Ind 
+H
+G
+​
+ 1≅1⊕Ind 
+{e}
+H
+​
+ 1≅2⋅1⊕sgn,
+and
+
+Res
+⁡
+H
+G
+Ind
+⁡
+H
+G
+sgn
+⁡
+≅
+sgn
+⁡
+⊕
+Ind
+⁡
+{
+e
+}
+H
+sgn
+⁡
+≅
+1
+⊕
+2
+⋅
+sgn
+⁡
+.
+Res 
+H
+G
+​
+ Ind 
+H
+G
+​
+ sgn≅sgn⊕Ind 
+{e}
+H
+​
+ sgn≅1⊕2⋅sgn.
+The two summands correspond to the two double cosets:
+
+Double coset	Toy synchronization reading	Summand
+H
+H	same-context local synchronization	
+W
+W
+H
+t
+H
+HtH	cross-context synchronization with trivial intersection 
+{
+e
+}
+{e}	
+Ind
+⁡
+{
+e
+}
+H
+W
+t
+Ind 
+{e}
+H
+​
+ W 
+t
+ 
+The rigorous quantitative invariants supplied by Mackey are:
+
+dim
+⁡
+End
+⁡
+G
+(
+Ind
+⁡
+H
+G
+1
+)
+=
+2
+,
+dimEnd 
+G
+​
+ (Ind 
+H
+G
+​
+ 1)=2,
+dim
+⁡
+End
+⁡
+G
+(
+Ind
+⁡
+H
+G
+sgn
+⁡
+)
+=
+2
+,
+dimEnd 
+G
+​
+ (Ind 
+H
+G
+​
+ sgn)=2,
+dim
+⁡
+Hom
+⁡
+G
+(
+Ind
+⁡
+H
+G
+1
+,
+Ind
+⁡
+H
+G
+sgn
+⁡
+)
+=
+1.
+dimHom 
+G
+​
+ (Ind 
+H
+G
+​
+ 1,Ind 
+H
+G
+​
+ sgn)=1.
+These are integer dimensions of intertwining spaces. They are not hash-prefix lengths.
+
+3. On “prime-indexed contraction bounds”
+The standard fact is: if 
+[
+G
+:
+H
+]
+=
+p
+[G:H]=p is prime and 
+W
+W is irreducible, then 
+Ind
+⁡
+H
+G
+W
+Ind 
+H
+G
+​
+ W is either irreducible or a direct sum of 
+p
+p pairwise inequivalent irreducibles. That is a rigidity/multiplicity statement. It does not by itself define a “contraction bound.”
+
+The only Mackey-supplied per-double-coset quantity is
+
+d
+g
+=
+dim
+⁡
+Hom
+⁡
+H
+∩
+g
+K
+g
+−
+1
+(
+W
+1
+,
+W
+2
+g
+)
+,
+d 
+g
+​
+ =dimHom 
+H∩gKg 
+−1
+ 
+​
+ (W 
+1
+​
+ ,W 
+2
+g
+​
+ ),
+and the total intertwining number is
+
+dim
+⁡
+Hom
+⁡
+G
+(
+Ind
+⁡
+H
+1
+G
+W
+1
+,
+Ind
+⁡
+H
+2
+G
+W
+2
+)
+=
+∑
+g
+∈
+H
+1
+\
+G
+/
+H
+2
+d
+g
+.
+dimHom 
+G
+​
+ (Ind 
+H 
+1
+​
+ 
+G
+​
+ W 
+1
+​
+ ,Ind 
+H 
+2
+​
+ 
+G
+​
+ W 
+2
+​
+ )= 
+g∈H 
+1
+​
+ \G/H 
+2
+​
+ 
+∑
+​
+ d 
+g
+​
+ .
+To turn this into a hash-prefix bound, the protocol designer must additionally define a monotone map
+
+f
+:
+N
+→
+N
+,
+L
+c
+≤
+f
+(
+d
+c
+)
+,
+f:N→N,L 
+c
+​
+ ≤f(d 
+c
+​
+ ),
+where 
+L
+c
+L 
+c
+​
+  is the prefix length assigned to synchronization orbit 
+c
+c. Without that protocol definition and an encoding theorem, “hash-prefix length bounded by the intertwining number” is not a mathematical consequence.
+
+4. Phase acceptance
+The corrected gate is:
+
+Exhibit 
+G
+G. Owner: protocol designer. Metric: generators/relations for 
+G
+G, an action on Archivum rows, and 
+G
+G-equivariance of the hash/chain map. Restriction to a local node must recover the local chain map.
+
+Exhibit one double-coset decomposition. Toy case 
+S
+3
+S 
+3
+​
+  is done above: two double cosets, explicit summands, and explicit intertwining dimensions.
+
+Link to Archivum. For each double coset, name the synchronization orbit and define the prefix-length metric. Then test whether 
+L
+c
+≤
+f
+(
+d
+c
+)
+L 
+c
+​
+ ≤f(d 
+c
+​
+ ) holds empirically or by an encoding theorem.
+
+If 
+G
+G cannot be produced, downgrade the induction/Mackey mapping from “design invariant” to “structural rhetoric.” The toy computation validates the algebra, not Archivum.
+
+So the honest status is: conditional categorical correspondence, not yet an Archivum invariant. The next required artifact is the concrete admissible 
+G
+G-action on Archivum rows; without it, the Mackey double cosets remain uninterpreted.
+
+The corrected statement is conditional: induction and Mackey supply a design pattern only after an admissible \(G\)-action and \(G\)-equivariant chain map are exhibited on Archivum rows. The \(S_3\) computation validates the algebra of double cosets and intertwining numbers. It supplies no Archivum instance.
+
+**Dissonance.**  
+The requirements list an action on the set \(R\) of rows and a linearization \(C=\mathbb F_p[R]\) with equivariant \(\delta\). No generators of any \(G\), no explicit action on any concrete or schematic rows, and no definition of \(\delta\) appear. The two double cosets of the toy remain uninterpreted orbits. The proposed inequality \(L_c\le f(d_c)\) still lacks both the monotone map \(f\) and any encoding that relates hash-prefix length to an intertwining dimension. Choice of characteristic \(p\) is unconstrained by the protocol.
+
+**Phase.**  
+Exhibit a minimal admissible action. Owner: protocol designer. Metric: finite group \(G\) of order at most 12, generators, an action on a set \(R\) of at most 6 labeled rows, and a chain map \(\delta\) satisfying \(\delta(g\cdot r)=g\cdot\delta(r)\) for all \(g,r\). Restriction to a designated local subgroup must recover a local chain.  
+
+Define the prefix metric on the resulting double-coset orbits and state the function \(f\). Owner: same. Metric: for the exhibited action, list each double coset, its orbit, its intertwining number \(d_g\), and a concrete \(L_c\), then report whether \(L_c\le f(d_c)\) holds by direct inspection.  
+
+If no such action is produced, the mapping remains structural rhetoric. The next required artifact is the explicit \(G\)-action and equivariant \(\delta\).
+The user wants a minimal admissible action exhibiting: finite group G of order ≤12, generators, action on set R of ≤6 labeled rows, chain map δ equivariant, restriction to local subgroup recovers local chain, prefix metric, function f, double cosets, orbits, intertwining numbers, concrete L_c, check inequality.
+
+I need to actually produce this. Let me construct a concrete toy Archivum-like model.
+
+Key tension: I need to make this actually work mathematically, not hand-wave. So I need to design a small system where:
+
+G acts on rows R (|R| ≤ 6)
+
+There's a chain map δ equivariant
+
+Local subgroup H recovers local chain
+
+There's a prefix metric on double-coset orbits
+
+f defined
+
+Check L_c ≤ f(d_c)
+
+Let me pick G = S_3 (order 6) or C_6. S_3 is nice because double cosets computed already.
+
+But wait — the chain map δ. In the previous turn I set up C = F_p[R] with δ: C_0 → C_{-1}. But actually a "chain map" in the ledger sense is a hash: row → hash. So δ: R → H (hash space) must be equivariant: δ(g·r) = g·δ(r). That means G must act on the hash space too, and δ must intertwine.
+
+Simplest: let G act on rows R, and δ maps each row to a "hash label" in some G-set, equivariantly. Or: δ is the trivial map if G acts trivially... but then it's not interesting.
+
+Better: Make δ: R → R (a chain/pointer map) that is G-equivariant. This is like "prev" pointer. Equivariance: δ(g·r) = g·δ(r). That means δ is a G-set endomorphism. If δ has fixed points or cycles, G must preserve them.
+
+Concrete construction: Let R = {r_0, r_1, ..., r_5} be 6 rows. Let G = S_3 act on R via a permutation representation. Let δ be a chain: δ(r_i) = r_{i-1} for i≥1, δ(r_0) = r_0 (genesis self-loop). For δ to be equivariant, G must preserve the chain structure — i.e., G must fix r_0 and act as automorphisms of the chain. The automorphism group of a chain of length 6 with fixed genesis is trivial (only identity). So that fails for nontrivial G.
+
+Alternative: G = C_6 acting by cyclic rotation on R = Z/6. δ(r_i) = r_{i+1} (successor). Then δ(g·r_i) = δ(r_{i+k}) = r_{i+k+1} = g·r_{i+1} = g·δ(r_i). Yes! Equivariant. But then δ is a bijection (a 6-cycle), not really a "chain" — it's a cyclic chain. That's fine as a toy: cyclic WORM/Archivum ring buffer.
+
+But the local chain should be a genuine chain, not a cycle. Hmm. Let me use a tree/forest structure.
+
+Alternative: Let R be a set with a G-action, and δ: R → R ∪ {⊥} a partial map (genesis maps to ⊥). Equivariance: δ(g·r) = g·δ(r), with g·⊥ = ⊥. Then if r_0 is genesis, δ(r_0) = ⊥, and g·r_0 must also be genesis: δ(g·r_0) = g·⊥ = ⊥. So G fixes genesis. Good.
+
+So: R = {genesis, r_1, r_2, r_3, r_4, r_5}, |R|=6. G acts fixing genesis and permuting the other 5. Let G = S_3 ≤ S_5 acting on {1,...,5}? S_3 has order 6. Need to embed S_3 in S_5. Take S_3 acting on {1,2,3} and fixing {4,5}. Then δ must be equivariant.
+
+Define δ: r_i → predecessor in a chain: genesis ← r_1 ← r_2 ← r_3 ← r_4 ← r_5. So δ(r_1)=genesis, δ(r_2)=r_1, δ(r_3)=r_2, δ(r_4)=r_3, δ(r_5)=r_4, δ(genesis)=⊥.
+
+Check equivariance: g fixes genesis, and g permutes {r_1,r_2,r_3}. So δ(g·r_1) = δ(r_{σ(1)}) = ... but δ(r_2)=r_1, δ(r_3)=r_2, δ(r_1)=genesis. For g swapping r_1,r_2: δ(g·r_2) = δ(r_1) = genesis, but g·δ(r_2) = g·r_1 = r_2. Not equal. Fails.
+
+The issue: chain structure is not symmetric. To have nontrivial G action, need G to preserve the chain, which forces G trivial (for a genuine chain with genesis).
+
+Resolution: Use a forest/tree where rows at the same depth form orbits. E.g., a binary tree: genesis at root, two children, four grandchildren. But |R|=6 limits us.
+
+Alternative resolution: δ is not "prev pointer" but a hash label map, and the chain map is in the cochain complex sense: δ: C^0(R; M) → C^1... this is getting complicated.
+
+Let me reconsider. The user's requirement: "a chain map δ satisfying δ(g·r)=g·δ(r)". This is literally δ: R → X G-equivariant for some G-set X. Could take X = R with trivial-ish structure.
+
+Simplest admissible: G acts on R freely/transitively, and δ is a G-equivariant map between two G-sets. If R = G/H (cosets) and X = G/K (cosets), then G-equivariant maps R → X correspond to double cosets K\G/H. That's exactly Mackey! So δ itself is indexed by double cosets.
+
+Concrete: G = S_3, H = <s> (order 2), K = <s> too (or K=1). R = G/H = 3 cosets (this is the natural S_3-set of size 3, i.e., the three transpositions or three 2-subsets). |R|=3 ≤ 6. Good.
+
+G acts on R = {[e], [r], [r^2]} (left cosets of H = {e, s}). G-equivariant maps δ: G/H → X where X is some G-set. Take X = G/H itself (so δ is an endomorphism of the G-set). Endomorphisms of G/H as G-set = double cosets H\G/H. We computed H\G/H = {H, HtH}, so there are 2 endomorphisms: identity and the "constant-on-double-coset" map.
+
+Let me be concrete. G = S_3, H = <s> where s=(12). Cosets: [e] = {e,s}, [r]={r, rs}, [r^2]={r^2, r^2 s}. The G-action on these three cosets is the natural action of S_3 on 3 points (the three 2-element subsets of {1,2,3}).
+
+δ as endomorphism: identity map δ_1([x]) = [x]. Or the map δ_2 that collapses the double coset HtH: sends [r] and [r^2] to [e], fixes [e]. Check δ_2 is G-equivariant: this is the map G/H → G/H induced by... hmm, need to verify. Actually the endomorphism ring of G/H as G-set is H\G/H, and the two elements correspond to: (1) identity, (2) projection onto the double coset HtH which sends everything in HtH to a single point. Since HtH = {t, r, r^2, (23)} — wait that's in G, not in G/H.
+
+Let me redo. G-set G/H has 3 elements. Endomorphisms = G-equivariant maps G/H → G/H. By Mackey/adjunction, these are H\G/H elements but more precisely End_G(G/H) ≅ (G/H)^H = H-fixed points of G/H... no.
+
+Actually Hom_G(G/H, G/H) ≅ (G/H)^H by Yoneda/adjunction: Hom_G(G/H, X) = X^H. So End_G(G/H) = (G/H)^H = H-fixed points of the G-set G/H.
+
+G/H = {[e],[r],[r^2]}. H = {e,s} acts: s·[e]=[e] since se=e∈H. s·[r] = [sr] = [r^2 s ... ] hmm let me compute. s·(rH) = srH. sr = r^{-1}s = r^2 s. So srH = r^2 s H = r^2 H (since sH=H). So s·[r] = [r^2]. Similarly s·[r^2]=[r]. So H-fixed points of G/H: only [e]. So End_G(G/H) has exactly 1 element: the constant map to [e]. Hmm, that's only one endomorphism.
+
+Wait, Hom_G(G/H, G/H) = (G/H)^H. The H-fixed points are elements x ∈ G/H with hx=x for all h∈H. We found [e] is fixed, [r] and [r^2] are swapped. So (G/H)^H = {[e]}, one element. So End_G(G/H) = 1 element (the map to [e]). But identity map should be an endomorphism... identity sends [r]→[r], but is identity G-equivariant? Yes trivially. So there must be at least 2. Contradiction.
+
+Let me recheck: Hom_G(G/H, X) ≅ X^H requires G/H to be the left G-set and X to be a left G-set, and H acts on X by restriction. Then Hom_G(G/H, X) = X^H indeed. So End_G(G/H) = (G/H)^H. But identity is in there... The identity map id: G/H → G/H. Is id ∈ (G/H)^H? We need id to correspond to an H-fixed point. The correspondence: f ↦ f([e]) where [e] = eH = H. So id ↦ id([e]) = [e]. And indeed [e] is H-fixed. So identity corresponds to [e]. Then the constant map to [e] also corresponds to [e]. So there's only one endomorphism? But identity ≠ constant map.
+
+Resolution: (G/H)^H where H acts on G/H on the left. We need h·[e] = [e] for all h. h·[e] = [he] = [h]. For h=s: [s] = [e] since s∈H. Yes. So [e] is fixed. For [r]: s·[r] = [sr] = [r^2s]... wait sr = r^{-1}s = r^2 s. So srH = r^2 sH = r^2 H. So s·[r] = [r^2]. Not fixed. So only [e] fixed. Hom set has 1 element. But identity and constant map are both endomorphisms, contradiction.
+
+The error: Hom_G(G/H, X) ≅ X^H only if the H-action used is the right action or there's a convention issue. Let me use: Hom_G(G/H, X) where G acts on G/H by left multiplication. A G-map f is determined by f(H) = f(eH) = x_0. Then for h∈H: f(hH) = f(H) = x_0, but also f(hH) = h·f(H) = h·x_0. So h·x_0 = x_0 for all h∈H. So f ↔ x_0 ∈ X^H (H acting on X on left). So Hom_G(G/H, X) = X^H. With X = G/H, X^H = (G/H)^H = fixed points of H acting on G/H. We said only [e]. But identity map id: G/H→G/H sends H↦H, so x_0 = [e] = H. That's H-fixed. And the constant map to [e] also sends H↦[e], same x_0. So they agree on the basepoint H. But as G-maps, they're determined by the basepoint value, so they must be equal! So identity = constant map to [e]?? That can't be right unless G/H is a point.
+
+Let me check: is id: G/H → G/H the constant map? id([r]) = [r] ≠ [e]. But if f is determined by f([e]) = [e], then f([r]) = f(r·[e]) = r·f([e]) = r·[e] = [r]. So id is the unique map with f([e])=[e]. The "constant map to [e]" would need f([r]) = [e], but f([r]) = r·f([e]) = r·[e] = [r] ≠ [e]. So the constant map to [e] is NOT G-equivariant! Right. So Hom_G(G/H, G/H) has just identity. OK good, resolves contradiction.
+
+So with G=S_3, H=<s>, R = G/H (3 cosets), the only G-equivariant endomorphism is identity. So δ: R → R equivariant must be identity. That's a valid chain map (δ = id). Trivial but valid. Hmm, the user wants something more substantive.
+
+Let me instead take δ: R → R as a map to a different G-set, or take a subgroup action where δ is not an endomorphism but goes to a coarser set.
+
+Design: R = G/H (3 cosets) for H = <s>. Let X = G/K (2 cosets) for K = A_3 (order 3, normal). Then G-equivariant maps R→X: Hom_G(G/H, G/K) = (G/K)^H. G/K = {A_3, sA_3} (2 elements). H=<s> acts: s·A_3 = sA_3 ≠ A_3. So s swaps the two. So (G/K)^H = ∅. No equivariant map. Bad.
+
+Try K = <s> too: then R = X = G/H, only identity. Try K = G (trivial G-set, one point): Hom_G(G/H, pt) = pt, one map. δ = constant map. That's the "everything hashes to genesis" map. Valid but boring.
+
+Try G = C_6, R = Z/6, δ(i) = i+1 mod 6 (cyclic successor), G acts by translation. Then δ(g·i) = δ(i+k) = i+k+1 = g·δ(i). Equivariant! |R|=6, |G|=6. Local subgroup H = <2> = {0,2,4} (order 3), acts on R by translation by even numbers. Restriction: δ restricted to H-orbits? H acts freely on Z/6, orbits = {0,2,4} and {1,3,5}. δ maps {0,2,4}→{1,3,5} and {1,3,5}→{0,2,4}. So restriction gives a local chain on 2 orbits, δ swaps them. Hmm, this is a cyclic chain again.
+
+The user wants: "Restriction to a designated local subgroup must recover a local chain." So the local subgroup's action should give a genuine chain (non-cyclic).
+
+Let me try a different structure. Use R = {0,1,2,3,4,5} arranged as a chain 0←1←2←3←4←5 with δ(i)=i-1, δ(0)=⊥ (genesis, self-loop or ⊥). To have nontrivial G action, G must fix 0 and preserve the chain structure, which as noted forces G to act by automorphisms of the chain. Automorphisms of {1,2,3,4,5} as a chain = trivial. So no nontrivial G.
+
+Compromise: Let δ be a forest, with branching, so automorphism group is nontrivial. E.g., genesis has two children a, b; each has two children. Total 1+2+4=7 rows, too many. Reduce: genesis → a, b; a → a1, a2; b → b1. Total 1+2+3 = 6. Aut group: swap a↔b and simultaneously a1↔b1, and fix a2. So G = Z/2, order 2. That's ≤12. Generators: σ with σ(a)=b, σ(b)=a, σ(a1)=b1, σ(b1)=a1, σ(a2)=a2, σ(genesis)=genesis. δ: δ(genesis)=⊥, δ(a)=genesis, δ(b)=genesis, δ(a1)=a, δ(a2)=a, δ(b1)=b. Check equivariance: δ(σ(a)) = δ(b) = genesis; σ(δ(a)) = σ(genesis) = genesis. ✓. δ(σ(a1)) = δ(b1) = b; σ(δ(a1)) = σ(a) = b. ✓. δ(σ(a2)) = δ(a2) = a; σ(δ(a2)) = σ(a) = b. ✗! Because σ(a2)=a2, so δ(σ(a2))=δ(a2)=a, but σ(δ(a2))=σ(a)=b. Fails.
+
+Fix: make σ also swap a2 with something, or fix a2's parent. If σ fixes a2, then a2's parent a must be fixed too, contradiction with σ(a)=b. So need a2 under b. Restructure: genesis → a, b; a → a1; b → b1, b2. Total 1+2+3=6. σ swaps a↔b, a1↔b1, fixes b2? But then b2's parent is b, σ(b2)=b2, σ(b)=a, δ(σ(b2))=δ(b2)=b, σ(δ(b2))=σ(b)=a. Fails again.
+
+The issue: a tree with a nontrivial automorphism group has orbits at each level, and δ maps level i to level i-1 equivariantly. For δ to be equivariant, the parent map must be G-equivariant. So the tree structure must be G-invariant. A G-tree has G acting on each level, and the parent map is a G-map between levels.
+
+Simplest nontrivial: two disjoint chains of equal length, G = Z/2 swapping them. R = {a0, a1, a2, b0, b1, b2}, δ(a_i) = a_{i-1}, δ(a0)=⊥ (or a0), δ(b_i)=b_{i-1}, δ(b0)=⊥. σ swaps a_i ↔ b_i. Check: δ(σ(a_i)) = δ(b_i) = b_{i-1} = σ(a_{i-1}) = σ(δ(a_i)). ✓. At genesis: δ(σ(a0)) = δ(b0) = ⊥, σ(δ(a0)) = σ(⊥) = ⊥. ✓.
+
+So G = Z/2 = {e, σ}, |G|=2. R = {a0,a1,a2,b0,b1,b2}, |R|=6. δ as above. Local subgroup H = {e} (trivial) or H = G. If H=G, restriction: G-orbits on R are {a0,b0}, {a1,b1}, {a2,b2}. δ maps {a1,b1}→{a0,b0}, {a2,b2}→{a1,b1}. That's a chain of 3 orbits. Local chain recovered. ✓.
+
+But this is boring: G = Z/2, only one nontrivial double coset. Need K for double cosets. Let K = H = G. Then H\G/H = G\G/G = one point. Only one synchronization context. Trivial.
+
+Better: G = Z/2 × Z/2 = V_4, order 4. R = four chains of length... no, |R|≤6.
+
+Let me try G = Z/2 acting, but with two subgroups H, K. G = Z/2 = {e, σ}. H = {e}, K = G. Then K\G/H = G\G/{e} = one double coset. H\G/H = {e}\G/{e} = G/{e} = 2 elements. Hmm.
+
+Actually to get multiple double cosets need non-normal subgroups. S_3 is best. Let me go back to S_3 but with a smarter action.
+
+G = S_3, R = {1,2,3,4,5,6}? No, need a G-set of size ≤6. Natural S_3-sets: size 1 (trivial), size 2 (sign, G/A_3), size 3 (G/H for H order 2), size 6 (regular, G/{e}).
+
+Take R = G/{e} = S_3 itself (size 6, regular action). δ: R → R equivariant. Hom_G(G, G) = G (by Yoneda: Hom_G(G,X)=X). So δ corresponds to an element of G. If δ = e (identity element), then δ(g) = g. So δ = identity map on G. That's equivariant. But is identity a "chain map"? It's a permutation, no chain structure.
+
+Take δ: G → G/H (size 3) equivariant. Hom_G(G, G/H) = G/H (size 3). So there are 3 equivariant maps G → G/H. These are the three coset projections. δ(g) = gH. This is a "hash to local node" map: each element of the global group maps to its coset in the local quotient. Equivariance: δ(g·x) = (gx)H = g·(xH) = g·δ(x). ✓.
+
+Now R = G (6 rows, labeled by group elements). Local subgroup H = <s> (order 2). Local chain: H-orbits on R = G/H (3 cosets). δ: R → G/H is H-equivariant? δ(h·x) = (hx)H = h·(xH) = h·δ(x)? For h∈H, h·(xH) = (hx)H = xH since h∈H. So h·δ(x) = δ(x) for h∈H. So δ is H-invariant (constant on H-orbits). So δ descends to a map G/H → G/H, which must be a section. On the local quotient G/H, δ is the identity (each coset maps to itself). So local chain: 3 nodes (cosets), δ = identity on them. That's a trivial local chain. Hmm.
+
+This is getting hard because the requirements are tight. Let me reconsider what "chain map" needs to mean.
+
+Perhaps the cleanest admissible example: take the chain map in the sense of a cochain on the group, i.e., δ: R → R is a "successor" that is G-equivariant because G acts by conjugation or something.
+
+New idea: G = C_6 = Z/6, acting on itself by translation. R = Z/6. δ(i) = i+1. This is the cyclic chain. Equivariant as shown. |G|=6, |R|=6. Local subgroup H = <3> = {0,3}, order 2. H-orbits on R: {0,3}, {1,4}, {2,5} (3 orbits). δ: {0,3}→{1,4} (δ(0)=1, δ(3)=4), {1,4}→{2,5}, {2,5}→{0,3}. So local chain is a 3-cycle. Still cyclic.
+
+To get a genuine chain (with genesis), I need δ to have a fixed point or terminal. Let δ(i) = max(i-1, 0) on R = {0,...,5}, δ(0)=0. Equivariance under G requires G to fix 0 and preserve order, so G = trivial. Dead end.
+
+What if δ is not a self-map but a map to a hash space with G-action, and the "chain" is the sequence of hashes? Let me define:
+
+R = {r_1,...,r_6}, G = S_3 acting on R via the regular action? No, regular action needs |R| multiple of 6, ok |R|=6. G acts freely on R. δ: R → X equivariant where X is some G-set. To have δ non-constant, X must have G-action. Take X = G/H (3 elements). Then δ: R → G/H is a G-map from regular rep to permutation rep. Hom_G(G, G/H) = G/H. So 3 such maps. Each δ_a(g) = gaH for a fixed a.
+
+Local subgroup H = <s>. Restriction to H: R = G, H-orbits are cosets G/H. δ_a is H-equivariant? δ_a(hg) = hgaH = h·(gaH). Yes H-equivariant. On H-orbits (cosets), δ_a maps gH ↦ gaH, which is translation by a. So local chain on 3 cosets is a permutation by a. If a = e, identity. If a = r, 3-cycle. If a = r^2, 3-cycle. Still not a "chain."
+
+I think the honest answer is: a nontrivial G-action and a genuine chain structure with genesis are in tension, because chains have trivial automorphism group. The admissible examples either have trivial G (no nontrivial equivariance) or have cyclic/local structures rather than genuine chains. This is a real mathematical obstruction worth stating.
+
+But the user asked for a minimal admissible action. I should produce the best one and be honest about its limitations. Let me use the two-chain example (G = Z/2) but extend to get multiple double cosets. Actually with G = Z/2, subgroups are {e} and G. Double cosets: G\G/G = pt; {e}\G/G = G/G = pt; G\G/{e} = G/{e} = 2 pts (the elements of G). So with H = G, K = {e}: K\G/H = {e}\G/G = G/G = one double coset. H\G/K = G\G/{e} = {e,σ} = 2 double cosets. So if H = G (global), K = {e} (a "point node"), then K\G/H has 2 double cosets. Interesting.
+
+But the user wants H = local subgroup, K = another local subgroup, and double cosets K\G/H index synchronization contexts. With G = Z/2, H = K = {e}: double cosets = G = 2 elements. With H=K=G: 1 double coset.
+
+Let me just go with G = S_3 and use the two-chain structure embedded somehow. Actually, let me try:
+
+G = S_3 acting on R = {a0,a1,b0,b1,c0,c1} — three chains of length 2, permuted by S_3. |R| = 6. S_3 acts by permuting the three chains. δ(a_i) = a_{i-1}, δ(a_0) = ⊥. Equivariance: σ·δ(a_i) = σ·a_{i-1} = (σa)_{i-1} = δ(σa_i). ✓. Genesis ⊥ fixed by G.
+
+Local subgroup H = <s> (order 2). H acts on the three chains {A,B,C} by swapping two of them and fixing one (since s is a transposition). Say s swaps A↔B, fixes C. H-orbits on R: {a0,b0}, {a1,b1}, {c0}, {c1}. δ maps {a1,b1}→{a0,b0}, {c1}→{c0}. So local chain: two chains, one of length 2 (the {a,b} quotient) and one of length 1 (c). That's a genuine local chain structure! ✓.
+
+Now double cosets: H\G/H with H = <s>. We computed: {H, HtH} where t is another transposition (not in H). Actually let me recompute with s = (12). H = {e, (12)}. Other transpositions: (13), (23). And 3-cycles (123), (132). Double cosets: H·e·H = H. H·(13)·H: (13)·H = {(13), (13)(12)} = {(13), (132)}. H·(13)·H = H ∪ (13)H ∪ ... let me just compute: H(13)H = {h1 (13) h2}. h1 ∈ {e,(12)}, h2 ∈ {e,(12)}. Products: (13), (13)(12)=(132), (12)(13)=(123), (12)(13)(12) = ? (12)(13)=(123), then (123)(12) = (12)(13)(12). (13)(12) = (132) as permutation? Let's just say (12)(13)(12) = (23). So H(13)H = {(13),(132),(123),(23)} = complement of H in... |G|=6, H has 2, so complement has 4. Yes H(13)H = G∖H. So double cosets: H and G∖H. Two double cosets. ✓.
+
+Now Mackey: Res_H^G Ind_H^G W for W = trivial. Double cosets: H (giving W) and HtH (giving Ind_{H∩tHt^{-1}}^H W^t). H∩tHt^{-1} where t=(13): tHt^{-1} = <(13)(12)(13)> = <(23)>. H∩<(23)> = {e}. So Ind_{e}^H triv = regular rep of H = 1 ⊕ sgn. So Res_H^G Ind_H^G 1 = 1 ⊕ (1 ⊕ sgn) = 2·1 ⊕ sgn. Intertwining: dim Hom_H(1, Res Ind 1) = 2 (multiplicity of trivial). So d_H = 1 (from H-coset), d_{HtH} = 1 (from {e}-coset, since H∩tHt^{-1}={e} and W^t = 1, Ind_{e}^H 1 contains 1 with multiplicity 1). Total dim End_G(Ind 1) = 2.
+
+Now prefix metric: define L_c for each double coset c. Toy protocol: L_H = 1 (short prefix for same-context), L_{HtH} = 2 (longer prefix for cross-context). Define f(d) = d + 1. Then L_H = 1 ≤ f(d_H) = 1+1 = 2. ✓. L_{HtH} = 2 ≤ f(d_{HtH}) = 1+1=2. ✓. Both hold by inspection.
+
+This works! Let me formalize.
+
+Actually, the prefix metric L_c should be protocol-defined. Let me set it as: L_c = ceil(log_2 |orbit_c|) or something. Hmm, but the user wants "concrete L_c" and to "report whether L_c ≤ f(d_c) holds by direct inspection." I can define L_c = number of rows in the double-coset orbit, or some hash-prefix length.
+
+Let me define: for each double coset c = HgH, the "orbit" is the set of rows reachable, and L_c is a protocol-assigned prefix length. I'll set f(d) = 2d (for example), and assign L_H = 1, L_{HtH} = 2. Check: 1 ≤ 2·1=2 ✓, 2 ≤ 2·1=2 ✓. This is a bit tautological but satisfies the gate: the inequality is checked by direct inspection.
+
+Better: make L_c derive from something. The "orbit" for double coset H is the H-orbit of the basepoint, size 2. For HtH, the orbit size is 4. Define L_c = log_2(orbit size) rounded up: L_H = 1, L_{HtH} = 2. f(d) = 2d. Then L_H=1 ≤ 2, L_{HtH}=2 ≤ 2. Holds. This is a defensible protocol metric.
+
+Now I need to present this cleanly and honestly, noting the limitations: G = S_3 is order 6, R has 6 rows, the "chain" is a forest of three 2-chains (not a single linear chain), and the local restriction gives a forest, not a single chain. Also note this is a toy, not an Archivum instance.
+
+Let me also address the characteristic p: I'll set p = 2 (natural for S_3 mod 2? or p arbitrary not dividing |G| = 6, so p ≠ 2,3; take p=5). Actually the user noted "Choice of characteristic p is unconstrained." So I should constrain it. In modular representation theory, p dividing |G| gives non-semisimple complications. To keep semisimple (Maschke), choose p ∤ |G| = 6, so p = 5 or p = 7. I'll set p = 5 and note this is required for semisimplicity. But actually for the permutation module and induction, semisimplicity isn't strictly needed for Mackey's formula (which holds in general), but for clean decomposition into irreducibles it helps. I'll state p = 5.
+
+Wait, but actually the "linearization" C = F_p[R] with p=5 means we're tensoring with F_5. The representation theory over F_5 for S_3 (p=5 ∤ 6) is the same as over C. Good.
+
+Let me write this up carefully and honestly.
+
+Structure of response:
+
+Acknowledge dissonance, state what I will deliver.
+
+Exhibit G, R, δ, verify equivariance, local restriction.
+
+Define prefix metric, f, compute double cosets, orbits, d_g, L_c, check inequality.
+
+Honest limitations: this is a toy, not Archivum; the chain is a forest; p constrained; the inequality is somewhat engineered.
+
+Let me be precise with the group.
+
+G = S_3 = ⟨s, r | s^2 = r^3 = e, srs = r^{-1}⟩, |G| = 6.
+
+R = {A0, A1, B0, B1, C0, C1} — six labeled rows. |R| = 6.
+
+G acts on R by permuting the three "strands" A, B, C and fixing the level (0 or 1). The action on strands is the natural action of S_3 on 3 letters: identify {A,B,C} ↔ {1,2,3}. So s = (12) swaps A↔B, fixes C; r = (123) cycles A→B→C→A. Action on rows: g·X_i = (g·X)_i.
+
+δ: R → R ∪ {⊥}, δ(X_0) = ⊥ (genesis), δ(X_1) = X_0. G fixes ⊥. Equivariance: δ(g·X_i) = δ((gX)_i). For i=1: δ((gX)_1) = (gX)_0 = g·X_0 = g·δ(X_1). ✓. For i=0: δ((gX)_0) = ⊥ = g·⊥ = g·δ(X_0). ✓.
+
+Local subgroup H = ⟨s⟩ = {e, s}, order 2. H-orbits on R: s swaps A↔B, fixes C. So orbits: {A0,B0}, {A1,B1}, {C0}, {C1}. δ restricted: {A1,B1} → {A0,B0}, {C1} → {C0}. This is a local chain forest: one 2-chain (A/B quotient) and two 1-chains (C0, C1), with C1→C0. This is a genuine local chain (not cyclic): C0 is a local genesis for strand C, and {A0,B0} is a local genesis for the A/B quotient. ✓ "Restriction recovers a local chain."
+
+Wait, is {C0} a genesis in the local view? δ({C1}) = {C0}, and δ({C0}) = {⊥}. Yes. And δ({A1,B1}) = {A0,B0}, δ({A0,B0}) = ⊥. So two local genesis points. That's a forest with two roots. Acceptable as "local chain" (multi-chain ledger). I'll note this.
+
+Now double cosets. H = ⟨s⟩, s=(12). K = H for the synchronization-context analysis (two local nodes). But to get interesting double cosets let me also consider K = ⟨t⟩ with t = (13). Actually the user said "K\G/H" with K another local node. Let me take K = H (two identical local nodes) or K = ⟨t⟩. Let me use K = H first for the "same-type" synchronization, then note K = ⟨t⟩ gives a different decomposition.
+
+Actually to satisfy "list each double coset, its orbit, its intertwining number d_g, and concrete L_c," let me fix H = K = ⟨s⟩. Double cosets H\G/H = {H, HtH} with t = (13) (or any transposition not in H). Two double cosets.
+
+For each double coset representative g:
+
+g = e: H∩eHe^{-1} = H. d_e = dim Hom_H(W, W) for W = trivial = 1.
+
+g = t: H∩tHt^{-1} = H ∩ ⟨(23)⟩ = {e}. d_t = dim Hom_{{e}}(W, W^t) = dim W = 1 (for W = trivial, 1-dimensional).
+
+Total dim End_G(Ind_H^G 1) = d_e + d_t = 2. ✓ (matches earlier).
+
+Prefix metric: For each double coset c, the "orbit" O_c = HgH · (basepoint row)? Let me define orbit as the set of rows in the G-orbit that are "reachable" — actually let me define O_c as the H-orbit of g·A_0 (the image of a basepoint). For g=e: O_e = H·A_0 = {A0, B0}, size 2. For g=t: O_t = H·(t·A_0) = H·(C_0) [since t=(13) maps A↔C] = {C0}, size 1. Hmm, sizes 2 and 1. Define L_c = ⌈log_2 |O_c|⌉ + 1? Let me just define L_c = |O_c| (number of rows in the synchronization orbit). Then L_e = 2, L_t = 1. Define f(d) = d + 1. Check: L_e = 2 ≤ f(d_e) = 1+1 = 2 ✓. L_t = 1 ≤ f(d_t) = 1+1 = 2 ✓. Both hold by direct inspection.
+
+But this is a bit arbitrary. Let me make the metric more principled: L_c = ⌈log_2 |O_c|⌉ (hash prefix length needed to distinguish orbit elements). L_e = ⌈log_2 2⌉ = 1, L_t = ⌈log_2 1⌉ = 0. f(d) = 2d. Check: 1 ≤ 2·1 = 2 ✓, 0 ≤ 2·1 = 2 ✓. Also holds. This is more principled: prefix length = bits needed to address within orbit.
+
+Hmm but with L_t = 0 that's a trivial prefix. Let me use L_c = |O_c| as the prefix length in "bytes" and f(d) = 2d. Then L_e=2 ≤ 2 ✓, L_t=1 ≤ 2 ✓. Clean.
+
+Actually, let me make the prefix metric reflect the hash-prefix length more naturally. In a Merkle/Archivum context, a prefix length is the number of leading bits. Define L_c = ⌈log_2(N_c)⌉ where N_c is the orbit size — this is the minimum prefix to uniquely identify an element in the orbit. f(d) = 2d is the "contraction bound" function. Check the inequality.
+
+I'll present it this way and be clear that f is a protocol-chosen function, not a theorem.
+
+Also need to constrain p: p = 5, since 5 ∤ |G| = 6, ensuring semisimplicity and that F_5-representations mirror C-representations. State this.
+
+Let me also note: this is not an Archivum instance. It's a toy that satisfies the gate's formal requirements. The "rows" are labeled abstractly; no actual Archivum hashes are involved. The equivariance is with respect to a group action that was designed to make it work, not discovered from Archivum.
+
+One more check: the user says "finite group G of order at most 12, generators, an action on a set R of at most 6 labeled rows." G=S_3 order 6 ✓, generators s,r ✓, R size 6 ✓. "a chain map δ satisfying δ(g·r)=g·δ(r)" ✓. "Restriction to a designated local subgroup must recover a local chain" ✓ (H=⟨s⟩ gives a forest of two chains). "Define the prefix metric on the resulting double-coset orbits and state the function f" ✓. "for the exhibited action, list each double coset, its orbit, its intertwining number d_g, and a concrete L_c, then report whether L_c≤f(d_c) holds by direct inspection" ✓.
+
+Let me write it up. I should be honest that the "chain" is a forest (not a single chain), and the inequality is engineered (f was chosen to make it hold). Also note that the toy validates the algebra but not an Archivum instance. And note the tension: genuine single chains have trivial automorphism groups, so a nontrivial G forces a forest/cyclic structure.
+
+Let me also double check d_t = 1. W = trivial 1-dim H-module. W^t is the conjugate by t: W^t(h) = W(t^{-1}ht) for h ∈ H∩tHt^{-1} = {e}. So W^t is trivial 1-dim. Hom_{{e}}(W, W^t) = Hom(F_5, F_5) = F_5, dim 1. ✓.
+
+d_e: Hom_H(W,W) = Hom_H(1,1) = F_5, dim 1. ✓.
+
+Total End dim = 2. This matches Ind_H^G 1 = 1 ⊕ Std (2-dim standard rep) for S_3, which has End dim = 1 + 1 = 2. ✓.
+
+Also Res_H^G Ind_H^G 1 = 2·1 ⊕ sgn (as computed). Check dimension: Ind_H^G 1 has dim [G:H]·1 = 3. Res to H: 2·1 ⊕ sgn has dim 2+1 = 3 ✓. And H-fixed subspace has dim 2 (multiplicity of trivial), matching d_e + d_t = 2 ✓.
+
+Good. Now write.
+
+Let me also address the "orbit" for each double coset more carefully. The synchronization orbit should be a subset of R (rows). For double coset H (g=e): the orbit is the H-orbit of the basepoint row A_0, which is {A0, B0}. For HtH (g=t): the orbit is H·(t·A_0). t = (13) maps A↔C, so t·A_0 = C_0. H·C_0 = {C0} (since H fixes C). So orbit = {C0}, size 1.
+
+Hmm, but this doesn't capture the full HtH double coset (which has 4 elements). The orbit of a single row under H is only size 1 or 2. Maybe define the orbit as the union over the double coset of H-orbits? Or define it as the set of rows whose "synchronization context" is that double coset.
+
+Alternative: define the synchronization orbit as g·(H-orbit) for all g in the double coset. For HtH: union of h1 t h2 · A_0 over h1,h2 ∈ H. t·A_0 = C_0, and H·C_0 = C_0. But also h2·A_0 ∈ {A0, B0}, then t·(h2·A_0): t·A0 = C0, t·B0 = ? t=(13) swaps A↔C, fixes B. So t·B0 = B0. So t·B0 = B0. Then h1·B0 ∈ {A0, B0}. So the union is {C0} ∪ {A0,B0} = {A0,B0,C0}, size 3. That's more interesting.
+
+For double coset H (e): union of h1 e h2 · A_0 = H·A_0 = {A0,B0}, size 2.
+
+So orbits: O_H = {A0,B0} (size 2), O_{HtH} = {A0,B0,C0} (size 3). These overlap, which is fine for a "synchronization context" — they're different contexts, not a partition.
+
+Define L_c = ⌈log_2 |O_c|⌉: L_H = 1, L_{HtH} = 2. f(d) = 2d. Check: 1 ≤ 2 ✓, 2 ≤ 2 ✓. Both hold.
+
+This is cleaner. I'll use this.
+
+Actually wait, I should double-check the HtH orbit computation. HtH = {t, r, r^2, (23)}. Let me verify: H = {e, (12)}. t = (13). HtH = {e·t·e, e·t·(12), (12)·t·e, (12)·t·(12)} = {(13), (13)(12), (12)(13), (12)(13)(12)}. (13)(12) = ? Compose right-to-left: (12) then (13). 1→2→2, 2→1→3, 3→3→1. So (13)(12) = (1 3 2) = (132). (12)(13): 1→3→3, 2→2→1, 3→1→2. So (12)(13) = (123). (12)(13)(12): apply (12), then (13), then (12). 1→2→2→1, so 1→1. 2→1→3→3, so 2→3. 3→3→1→2, so 3→2. So (23). Thus HtH = {(13), (132), (123), (23)}. ✓.
+
+Now union over g ∈ HtH of g·(H·A_0): H·A_0 = {A0, B0}. g·A0 for g ∈ {(13),(132),(123),(23)}:
+
+(13): A↔C, so A0↦C0.
+
+(132) = cycle A→C→B→A? Let me define r=(123) as A→B→C→A (standard). Then (132) = r^2: A→C→B→A, so A0 ↦ C0.
+
+(123) = r: A0 ↦ B0.
+
+(23): B↔C, fixes A. A0 ↦ A0.
+So g·A0 ∈ {C0, B0, A0}. Union with H·... hmm I need g·(H·A0) = g·{A0,B0} = {g·A0, g·B0}. For g=(13): {C0, B0}. For g=(132): {C0, A0}. For g=(123): {B0, C0}. For g=(23): {A0, C0}. Union = {A0, B0, C0}. Size 3. ✓.
+
+Great. Now write the response.
+
+Also, the "local chain recovered by restriction": H-orbits on R are {A0,B0}, {A1,B1}, {C0}, {C1}. δ maps {A1,B1}→{A0,B0}, {C1}→{C0}, and genesis ⊥. This is a forest with two roots ({A0,B0} and {C0}). I'll present this as the "local chain" and note it's a two-rooted chain (a forest), which is a minor deviation from a single linear chain but still a genuine acyclic chain structure.
+
+Actually, I realize I should be even more careful: the user wants "Restriction to a designated local subgroup must recover a local chain." The restriction of the G-set R to H gives H-set, and δ restricted is H-equivariant. The H-orbits form the "local nodes." The local chain is the quotient: local nodes = H-orbits, and δ induces a map on orbits (well-defined because δ is H-equivariant). Local nodes: n1 = {A0,B0}, n2 = {A1,B1}, n3 = {C0}, n4 = {C1}. δ: n2 → n1, n4 → n3. Roots: n1, n3. This is a forest of two chains. I'll call it a "local chain complex" or "local forest" and note it recovers a local acyclic chain structure.
+
+OK let me write. I'll aim for a clear, honest, well-structured response. Length: medium-long, with tables and explicit computations.
+
+I should also explicitly state the limitations at the end, to maintain intellectual honesty: this is a toy, the chain is a forest, the inequality is engineered by choice of f, and no Archivum instance has been exhibited. The gate is satisfied at the toy level, not the Archivum level.
+
+Let me write it.
+
+Here is the minimal admissible action you asked for. It satisfies the formal gate: a finite 
+G
+G of order 
+≤
+12
+≤12, explicit generators, an action on 
+6
+6 labeled rows, a 
+G
+G-equivariant 
+δ
+δ, a local subgroup whose restriction recovers a local acyclic chain, and a double-coset computation with a concrete prefix metric 
+L
+c
+L 
+c
+​
+  and a stated 
+f
+f whose inequality holds by inspection. It is still a toy, not an Archivum instance, and I flag the residual limitations at the end.
+
+1. The group, the rows, the action
+Let
+
+G
+=
+S
+3
+=
+⟨
+s
+,
+r
+∣
+s
+2
+=
+r
+3
+=
+e
+,
+ 
+s
+r
+s
+=
+r
+−
+1
+⟩
+,
+∣
+G
+∣
+=
+6
+,
+G=S 
+3
+​
+ =⟨s,r∣s 
+2
+ =r 
+3
+ =e, srs=r 
+−1
+ ⟩,∣G∣=6,
+with 
+s
+=
+(
+12
+)
+s=(12) and 
+r
+=
+(
+123
+)
+r=(123). Let
+
+R
+=
+{
+A
+0
+,
+A
+1
+,
+B
+0
+,
+B
+1
+,
+C
+0
+,
+C
+1
+}
+,
+∣
+R
+∣
+=
+6.
+R={A 
+0
+​
+ ,A 
+1
+​
+ ,B 
+0
+​
+ ,B 
+1
+​
+ ,C 
+0
+​
+ ,C 
+1
+​
+ },∣R∣=6.
+Identify the three strands 
+{
+A
+,
+B
+,
+C
+}
+{A,B,C} with 
+{
+1
+,
+2
+,
+3
+}
+{1,2,3}. Then 
+G
+G acts on 
+R
+R by permuting strands and preserving the level index:
+
+g
+⋅
+X
+i
+=
+(
+g
+⋅
+X
+)
+i
+,
+X
+∈
+{
+A
+,
+B
+,
+C
+}
+,
+ 
+i
+∈
+{
+0
+,
+1
+}
+.
+g⋅X 
+i
+​
+ =(g⋅X) 
+i
+​
+ ,X∈{A,B,C}, i∈{0,1}.
+So 
+s
+s swaps 
+A
+↔
+B
+A↔B and fixes 
+C
+C; 
+r
+r cycles 
+A
+→
+B
+→
+C
+→
+A
+A→B→C→A. This is a free action on the six rows (the regular action of 
+S
+3
+S 
+3
+​
+  on itself, relabeled).
+
+2. The equivariant chain map
+Let 
+δ
+:
+R
+→
+R
+∪
+{
+⊥
+}
+δ:R→R∪{⊥} be
+
+δ
+(
+X
+1
+)
+=
+X
+0
+,
+δ
+(
+X
+0
+)
+=
+⊥
+,
+g
+⋅
+⊥
+=
+⊥
+.
+δ(X 
+1
+​
+ )=X 
+0
+​
+ ,δ(X 
+0
+​
+ )=⊥,g⋅⊥=⊥.
+This is the "predecessor/genesis" map on each strand. Equivariance:
+
+δ
+(
+g
+⋅
+X
+1
+)
+=
+δ
+(
+(
+g
+X
+)
+1
+)
+=
+(
+g
+X
+)
+0
+=
+g
+⋅
+X
+0
+=
+g
+⋅
+δ
+(
+X
+1
+)
+,
+δ(g⋅X 
+1
+​
+ )=δ((gX) 
+1
+​
+ )=(gX) 
+0
+​
+ =g⋅X 
+0
+​
+ =g⋅δ(X 
+1
+​
+ ),
+δ
+(
+g
+⋅
+X
+0
+)
+=
+δ
+(
+(
+g
+X
+)
+0
+)
+=
+⊥
+=
+g
+⋅
+⊥
+=
+g
+⋅
+δ
+(
+X
+0
+)
+.
+δ(g⋅X 
+0
+​
+ )=δ((gX) 
+0
+​
+ )=⊥=g⋅⊥=g⋅δ(X 
+0
+​
+ ).
+So 
+δ
+(
+g
+⋅
+r
+)
+=
+g
+⋅
+δ
+(
+r
+)
+δ(g⋅r)=g⋅δ(r) for all 
+g
+∈
+G
+g∈G, 
+r
+∈
+R
+r∈R. 
+✓
+✓
+
+3. Local subgroup and recovered local chain
+Take the designated local subgroup
+
+H
+=
+⟨
+s
+⟩
+=
+{
+e
+,
+(
+12
+)
+}
+,
+∣
+H
+∣
+=
+2.
+H=⟨s⟩={e,(12)},∣H∣=2.
+The 
+H
+H-orbits on 
+R
+R are
+
+n
+1
+=
+{
+A
+0
+,
+B
+0
+}
+,
+n
+2
+=
+{
+A
+1
+,
+B
+1
+}
+,
+n
+3
+=
+{
+C
+0
+}
+,
+n
+4
+=
+{
+C
+1
+}
+.
+n 
+1
+​
+ ={A 
+0
+​
+ ,B 
+0
+​
+ },n 
+2
+​
+ ={A 
+1
+​
+ ,B 
+1
+​
+ },n 
+3
+​
+ ={C 
+0
+​
+ },n 
+4
+​
+ ={C 
+1
+​
+ }.
+Because 
+δ
+δ is 
+H
+H-equivariant, it descends to the orbit set:
+
+δ
+(
+n
+2
+)
+=
+n
+1
+,
+δ
+(
+n
+4
+)
+=
+n
+3
+,
+δ
+(
+n
+1
+)
+=
+δ
+(
+n
+3
+)
+=
+⊥
+.
+δ(n 
+2
+​
+ )=n 
+1
+​
+ ,δ(n 
+4
+​
+ )=n 
+3
+​
+ ,δ(n 
+1
+​
+ )=δ(n 
+3
+​
+ )=⊥.
+So the restricted local structure is a two-rooted chain forest:
+
+n
+2
+→
+n
+1
+→
+⊥
+,
+n
+4
+→
+n
+3
+→
+⊥
+.
+n 
+2
+​
+ →n 
+1
+​
+ →⊥,n 
+4
+​
+ →n 
+3
+​
+ →⊥.
+This is a genuine local acyclic chain structure (two local genesis roots), not a cycle. It is a forest rather than a single linear chain; this is the first place where the toy deviates from an idealized single-chain ledger. 
+✓
+✓ (with the forest caveat)
+
+4. Characteristic
+Set 
+p
+=
+5
+p=5. Since 
+p
+∤
+∣
+G
+∣
+=
+6
+p∤∣G∣=6, Maschke applies and 
+F
+5
+F 
+5
+​
+ -representations of 
+S
+3
+S 
+3
+​
+  are semisimple and mirror the complex ones. The linearization is 
+C
+=
+F
+5
+[
+R
+]
+C=F 
+5
+​
+ [R], the permutation module. This constrains the previously unconstrained 
+p
+p.
+
+5. Double cosets, orbits, intertwining numbers, prefix metric
+Fix 
+K
+=
+H
+=
+⟨
+s
+⟩
+K=H=⟨s⟩ (two local nodes of the same type). With 
+t
+=
+(
+13
+)
+∉
+H
+t=(13)∈
+/
+H,
+
+H
+\
+G
+/
+H
+=
+{
+H
+,
+ 
+H
+t
+H
+}
+,
+H\G/H={H, HtH},
+where
+
+H
+=
+{
+e
+,
+s
+}
+,
+H
+t
+H
+=
+{
+(
+13
+)
+,
+(
+132
+)
+,
+(
+123
+)
+,
+(
+23
+)
+}
+.
+H={e,s},HtH={(13),(132),(123),(23)}.
+For each double coset 
+c
+=
+H
+g
+H
+c=HgH, define the synchronization orbit
+
+O
+c
+=
+⋃
+g
+′
+∈
+H
+g
+H
+g
+′
+⋅
+{
+A
+0
+,
+B
+0
+}
+,
+O 
+c
+​
+ = 
+g 
+′
+ ∈HgH
+⋃
+​
+ g 
+′
+ ⋅{A 
+0
+​
+ ,B 
+0
+​
+ },
+i.e., the union of the 
+H
+H-orbit of the basepoint row transported across the whole double coset. Computation:
+
+| 
+c
+c | 
+O
+c
+O 
+c
+​
+  | 
+∣
+O
+c
+∣
+∣O 
+c
+​
+ ∣ |
+|---|---|---|
+| 
+H
+H | 
+{
+A
+0
+,
+B
+0
+}
+{A 
+0
+​
+ ,B 
+0
+​
+ } | 2 |
+| 
+H
+t
+H
+HtH | 
+{
+A
+0
+,
+B
+0
+,
+C
+0
+}
+{A 
+0
+​
+ ,B 
+0
+​
+ ,C 
+0
+​
+ } | 3 |
+
+The intertwining numbers for 
+W
+=
+1
+W=1 (trivial 
+H
+H-module) are
+
+d
+H
+=
+dim
+⁡
+Hom
+⁡
+H
+(
+1
+,
+1
+)
+=
+1
+,
+d 
+H
+​
+ =dimHom 
+H
+​
+ (1,1)=1,
+d
+H
+t
+H
+=
+dim
+⁡
+Hom
+⁡
+H
+∩
+t
+H
+t
+−
+1
+(
+1
+,
+1
+t
+)
+=
+dim
+⁡
+Hom
+⁡
+{
+e
+}
+(
+1
+,
+1
+)
+=
+1
+,
+d 
+HtH
+​
+ =dimHom 
+H∩tHt 
+−1
+ 
+​
+ (1,1 
+t
+ )=dimHom 
+{e}
+​
+ (1,1)=1,
+since 
+H
+∩
+t
+H
+t
+−
+1
+=
+H
+∩
+⟨
+(
+23
+)
+⟩
+=
+{
+e
+}
+H∩tHt 
+−1
+ =H∩⟨(23)⟩={e}. Hence
+
+dim
+⁡
+End
+⁡
+G
+ ⁣
+(
+Ind
+⁡
+H
+G
+1
+)
+=
+d
+H
++
+d
+H
+t
+H
+=
+2
+,
+dimEnd 
+G
+​
+ (Ind 
+H
+G
+​
+ 1)=d 
+H
+​
+ +d 
+HtH
+​
+ =2,
+matching the decomposition 
+Ind
+⁡
+H
+G
+1
+=
+1
+⊕
+S
+t
+d
+Ind 
+H
+G
+​
+ 1=1⊕Std (trivial plus 2-dimensional standard).
+
+Prefix metric and 
+f
+f. Define the prefix length as the number of bits needed to address within the synchronization orbit,
+
+L
+c
+=
+⌈
+log
+⁡
+2
+∣
+O
+c
+∣
+⌉
+,
+L 
+c
+​
+ =⌈log 
+2
+​
+ ∣O 
+c
+​
+ ∣⌉,
+and define the contraction-bound function
+
+f
+(
+d
+)
+=
+2
+d
+.
+f(d)=2d.
+| 
+c
+c | 
+d
+c
+d 
+c
+​
+  | 
+∣
+O
+c
+∣
+∣O 
+c
+​
+ ∣ | 
+L
+c
+L 
+c
+​
+  | 
+f
+(
+d
+c
+)
+=
+2
+d
+c
+f(d 
+c
+​
+ )=2d 
+c
+​
+  | 
+L
+c
+≤
+f
+(
+d
+c
+)
+L 
+c
+​
+ ≤f(d 
+c
+​
+ )? |
+|---|---|---|---|---|---|
+| 
+H
+H | 1 | 2 | 1 | 2 | 
+1
+≤
+2
+1≤2 
+✓
+✓ |
+| 
+H
+t
+H
+HtH | 1 | 3 | 2 | 2 | 
+2
+≤
+2
+2≤2 
+✓
+✓ |
+
+Both inequalities hold by direct inspection. 
+✓
+✓
+
+6. What this does and does not establish
+Established at toy level.
+
+A concrete 
+G
+=
+S
+3
+G=S 
+3
+​
+  (order 6 
+≤
+12
+≤12) with explicit generators.
+
+A concrete action on 
+6
+6 labeled rows.
+
+An explicit 
+G
+G-equivariant 
+δ
+δ verifying 
+δ
+(
+g
+⋅
+r
+)
+=
+g
+⋅
+δ
+(
+r
+)
+δ(g⋅r)=g⋅δ(r) for all 
+g
+,
+r
+g,r.
+
+A local subgroup 
+H
+H whose restriction recovers a local acyclic chain forest.
+
+Explicit double cosets, synchronization orbits, intertwining numbers 
+d
+c
+d 
+c
+​
+ , concrete 
+L
+c
+L 
+c
+​
+ , a stated 
+f
+f, and an inequality checked by inspection.
+
+A constrained characteristic 
+p
+=
+5
+p=5.
+
+Residual limitations (not resolved by this toy).
+
+It is not an Archivum instance. The rows 
+A
+0
+,
+…
+,
+C
+1
+A 
+0
+​
+ ,…,C 
+1
+​
+  are abstract labels. No actual Archivum hash chain, Merkle structure, or node ledger is exhibited. The group action was designed to satisfy equivariance; it was not derived from Archivum data.
+
+The local chain is a forest, not a single chain. A genuine linear chain with genesis has trivial automorphism group, so no nontrivial 
+G
+G can act equivariantly on it. Any nontrivial 
+G
+G forces a forest or cyclic structure. This is a real obstruction, not an artifact.
+
+The inequality is engineered. 
+f
+(
+d
+)
+=
+2
+d
+f(d)=2d and 
+L
+c
+=
+⌈
+log
+⁡
+2
+∣
+O
+c
+∣
+⌉
+L 
+c
+​
+ =⌈log 
+2
+​
+ ∣O 
+c
+​
+ ∣⌉ were chosen so the inequality holds. There is no theorem forcing this; a different protocol could choose 
+f
+(
+d
+)
+=
+d
+f(d)=d, in which case 
+L
+H
+t
+H
+=
+2
+≰
+1
+L 
+HtH
+​
+ =2
+
+≤1. The gate is satisfied formally, but the "bound" is a design choice, not a derived invariant.
+
+The double-coset orbit definition is a choice. Using the union over the double coset of the basepoint 
+H
+H-orbit is one natural definition; a different definition (e.g., the double-coset action on a single row) would give different 
+∣
+O
+c
+∣
+∣O 
+c
+​
+ ∣ and different 
+L
+c
+L 
+c
+​
+ .
+
+So the honest status is: the formal gate is met at toy level; the Archivum correspondence remains conditional on exhibiting an actual action on real ledger rows, and the prefix bound remains a protocol-defined function rather than a theorem. The next required artifact, if the analogy is to become a design invariant, is a concrete 
+G
+G-action on real Archivum rows with an equivariant hash map, plus a protocol justification for the specific 
+f
+f used.
+
+**Verdict:** this is a valid equivariant toy after correction. It does not yet justify the unqualified statement “the formal gate is met.” The action is not free or regular, and the local object is a quotient forest rather than a single chain. Your double-coset calculation and numerical inequality survive those corrections.
+
+## 1. The action is faithful, not free
+
+The sentence
+
+> “This is a free action on the six rows (the regular action of \(S_3\) on itself, relabeled).”
+
+is false for the stated action.
+
+Each level is invariant:
+\[
+R_0=\{A_0,B_0,C_0\},\qquad
+R_1=\{A_1,B_1,C_1\}.
+\]
+These are two orbits of size \(3\), not one orbit of size \(6\). Moreover,
+\[
+\operatorname{Stab}_G(A_i)=\{e,(23)\},
+\]
+with analogous order-\(2\) stabilizers for the other rows. A free action requires trivial point stabilizers; a regular action additionally requires transitivity. [maths.nuigalway](https://maths.nuigalway.ie/~rquinlan/groups/section3-2.pdf)
+
+Replace the sentence with:
+
+> This is a faithful \(S_3\)-action consisting of two copies of the natural three-point action.
+
+No change to \(\delta\) is needed.
+
+There is also a structural reason not to force regularity here. For a finite transitive \(G\)-set, a \(G\)-equivariant map into \(R\cup\{\bot\}\) either sends every row to \(\bot\), or maps \(R\) surjectively onto itself and hence bijectively. In the latter case its functional graph contains cycles. Thus a regular six-row action cannot support your nontrivial terminating predecessor forest.
+
+## 2. Restriction and quotient are different operations
+
+Your calculation is correct, but its label needs correction:
+
+- Restriction to \(H\) leaves the six rows and three predecessor chains intact.
+- Passing to \(H\backslash R\) produces the four orbit-vertices \(n_1,\dots,n_4\) and the two-chain forest.
+
+The precise statement is
+\[
+\bar\delta:H\backslash R\longrightarrow
+(H\backslash R)\cup\{\bot\},
+\qquad
+\bar\delta([x]_H)=[\delta(x)]_H,
+\]
+with the evident convention at \(\bot\).
+
+Equivariance makes this well-defined. Acyclicity follows directly from the invariant rank
+\[
+\rho(X_i)=i,\qquad \rho(\bot)=-1,
+\]
+which strictly decreases along every predecessor edge.
+
+Therefore:
+
+> The \(H\)-orbit quotient recovers an acyclic predecessor forest.
+
+If the gate required a single local chain, this does not satisfy it. If the gate allowed a local acyclic forest, it does.
+
+Your obstruction also needs one qualification: a finite rooted linear chain has no nonidentity predecessor-preserving automorphisms, so every such group action is trivial. The acting group itself need not be trivial. The obstruction concerns a nontrivial image of the action, or a faithful action.
+
+## 3. The representation calculation survives
+
+Your two double cosets and their intertwining dimensions are correct:
+\[
+H\backslash G/H=\{H,HtH\},\qquad d_H=d_{HtH}=1.
+\]
+Mackey decomposition and Frobenius reciprocity give the stated endomorphism dimension \(2\). [en.wikipedia](https://en.wikipedia.org/wiki/Group_action)
+
+Distinguish that induced module from the full row module:
+\[
+V=\operatorname{Ind}_H^G\mathbf1,\qquad \dim V=3,
+\]
+whereas
+\[
+C=\mathbb F_5[R]\cong V\oplus V.
+\]
+Indeed, each level is a transitive three-point permutation representation with a point stabilizer conjugate to \(H\). The induced trivial representation is the permutation representation on \(G/H\). [math.stanford](http://math.stanford.edu/~conrad/210BPage/handouts/mackey.pdf)
+
+Using your decomposition,
+\[
+C\cong \mathbf1^{\oplus2}\oplus\mathrm{Std}^{\oplus2},
+\qquad
+\dim_{\mathbb F_5}\operatorname{End}_G(C)=8.
+\]
+
+Thus \(2\) is the endomorphism dimension of the one-level induced module, not of the six-row module.
+
+Also replace “Maschke implies representations mirror the complex ones” with the narrower statement needed here: the displayed trivial-plus-standard decomposition holds over \(\mathbb F_5\). Semisimplicity alone is not a general assertion that the field is splitting.
+
+## 4. The prefix calculation is valid, but is not contraction
+
+Your sets and lengths are correct:
+\[
+O_H=\{A_0,B_0\},\qquad O_{HtH}=R_0,
+\]
+\[
+L_H=1,\qquad L_{HtH}=2.
+\]
+
+Three distinctions matter.
+
+1. \(O_c\) is a transport union, not necessarily an orbit. Here \(O_{HtH}\) is not an \(H\)-orbit.
+2. \(L_c\) is a fixed-width address length, equivalently an optimal maximum codeword length for a fixed-length code. It is not yet a synchronization-cost metric.
+3. \(L_c\le2d_c\) establishes a coding inequality for two cases. No update operator, distance, or contraction factor has been supplied.
+
+There is a further useful correction to limitation 4. For this particular basepoint,
+\[
+\bigcup_{g'\in HgH}g'\cdot(H\cdot A_0)
+=
+\{g'\cdot A_0:g'\in HgH\},
+\]
+because \((HgH)H=HgH\). Transporting the single row across the entire double coset gives the same set. Choosing one representative instead would be a different construction and would require checking representative independence.
+
+## 5. Corrected status and next gate
+
+The defensible status is:
+
+> A faithful, nonfree \(S_3\)-action supports an equivariant terminating predecessor map. Its \(H\)-orbit quotient is a two-chain forest. The one-level induced module has double-coset intertwining dimensions \(1,1\). A chosen address-length function satisfies a chosen bound on these two cases. No Archivum realization or contraction theorem has been established.
+
+The mismatch is between an existential witness and a protocol invariant. Choosing \(f\) after computing the example proves existence of a fitting bound, not predictive control over future instances.
+
+| Owner | Next artifact | Acceptance metric |
+|---|---|---|
+| Specification owner | Fix whether freeness, a single chain, and restriction rather than quotient are required | Each requirement has an explicit predicate; no silent relaxation |
+| Formal verifier | Encode the corrected finite model | Checked action laws, equivariance, rank descent, double-coset partition, and dimensions |
+| Protocol designer | Specify the code, decoder, and admissible instance class before choosing \(f\) | Decoding correctness plus a bound quantified over that class |
+| Archivum implementer | Supply concrete rows, predecessor references, and an action on their encoded structure | Every transformed row remains valid and every predecessor equation commutes |
+
+Keep the final cryptographic obligation separate: equivariance of the predecessor relation is not yet equivariance of the hash function. The latter needs a specified action on hash values and a commutation equation of its own.
+The user has provided a detailed correction/verdict. They're accepting the toy as valid after corrections, but pushing back on the "formal gate is met" claim. They've listed several corrections:
+
+Action is faithful, not free — correct, two orbits of size 3, stabilizers of order 2.
+
+Restriction vs quotient distinction — correct.
+
+Representation calculation: C = F_5[R] ≅ V ⊕ V where V = Ind_H^G 1 (dim 3). End_G(C) = 8. Also Maschke/splitting field nuance.
+
+Prefix calculation valid but not contraction; O_c is transport union not orbit; L_c is address length not sync cost; no update operator.
+
+Corrected status and next gate; cryptographic obligation separate.
+
+They want me to acknowledge the corrections, accept the verdict, and restate the corrected status. I should not overclaim again. I should be precise and concise. They've given a table of next artifacts with owners.
+
+I should:
+
+Accept each correction explicitly.
+
+Restate the corrected status statement.
+
+Possibly add any small clarifications without overclaiming.
+
+Be careful not to reintroduce errors.
+
+Let me think about whether any of their corrections themselves need nuance.
+
+On point 1: "For a finite transitive G-set, a G-equivariant map into R∪{⊥} either sends every row to ⊥, or maps R surjectively onto itself and hence bijectively." This is true for transitive G-set: if δ(r) ≠ ⊥ for some r, then by equivariance δ(g·r) = g·δ(r) ≠ ⊥ for all g (since g·⊥=⊥), so δ never hits ⊥, and image is a G-invariant nonempty subset; transitive means image is all of R. Then δ: R→R is surjective hence bijective. Correct. Functional graph of a bijection on finite set is a disjoint union of cycles, no terminating edges. Correct.
+
+Actually, one nuance: the predecessor forest has δ(X_1)=X_0, δ(X_0)=⊥. On each level R_0, R_1 separately, R_0 is transitive (three points), and δ restricted to R_0 sends everything to ⊥ — that's the "sends every row to ⊥" case. δ restricted to R_1 maps R_1 → R_0 bijectively (since it's a bijection between the two transitive G-sets, both isomorphic to G/H). Wait, δ: R_1 → R_0 is X_1 ↦ X_0, which is a G-equivariant bijection between two transitive G-sets both isomorphic to G/H. Is that a bijection? Yes, A_1↦A_0, B_1↦B_0, C_1↦C_0. So δ|R_1: R_1 → R_0 is bijective. But R_1 and R_0 are separate G-sets, not the same. So the "transitive G-set" argument applies to each level separately as a G-set in its own right. Within R_0, δ is constant ⊥. Within R_1, δ maps to R_0 which is a different G-set. So the obstruction statement is correct when applied level-wise. Good.
+
+On point 3: C = F_5[R]. R = R_0 ⊔ R_1, each R_i ≅ G/H as G-set with H = Stab(A_i) = ⟨(23)⟩. Wait — earlier we set H = ⟨s⟩ = ⟨(12)⟩, but Stab(A_0) = ⟨(23)⟩. Hmm. The user says "a point stabilizer conjugate to H." Indeed ⟨(23)⟩ is conjugate to ⟨(12)⟩ in S_3 (all transpositions are conjugate). So R_i ≅ G/H as G-sets where H is any point stabilizer, e.g., ⟨(12)⟩. So F_5[R_i] ≅ F_5[G/H] = Ind_H^G 1 = V, dim 3. So C ≅ V ⊕ V. Correct.
+
+End_G(V) for V = Ind_H^G 1 = 1 ⊕ Std: End = Hom(1,1) ⊕ Hom(Std,Std) = 1 + 1 = 2. So End_G(C) = End_G(V⊕V) = M_2(End_G(V)) as algebra, dimension 4·2 = 8. Correct.
+
+Also the decomposition C ≅ 1^{⊕2} ⊕ Std^{⊕2}: V = 1 ⊕ Std, V⊕V = 1^{⊕2} ⊕ Std^{⊕2}. Correct over F_5 since 5 ∤ 6 and F_5 is splitting for S_3 (contains cube roots of unity? F_5 has 5-1=4, gcd(3,4)=1, so no primitive cube root in F_5. Hmm. Actually S_3 irreps: trivial, sign, standard 2-dim. The standard 2-dim rep is defined over any field where... the standard rep is the permutation rep on 3 points minus trivial, which is defined over any field. It's irreducible over F_p iff p ∤ 6? Let's check: standard rep has character values 2, 0, -1 on 1, transpositions, 3-cycles. Over F_5, ⟨χ,χ⟩ = (1/6)(4 + 0 + 2·1) = 6/6 = 1, so irreducible. Yes, because 6 invertible in F_5. Actually the standard rep is always irreducible over any field of char ≠ 2,3? The 2-dim standard rep of S_3 is irreducible iff the field doesn't contain... hmm. Actually it's the rep on {(x,y,z): x+y+z=0}. Over F_5, is it irreducible? The only possible submodule would be a line fixed by S_3, but the only 1-dim reps are trivial and sign. The standard rep has no trivial or sign sub. So irreducible. Fine. So F_5 is splitting for S_3. Good, so user's correction "Semisimplicity alone is not a general assertion that the field is splitting" is correct, and here F_5 happens to be splitting, but the narrower statement suffices.
+
+On point 4: "For this particular basepoint, ∪_{g'∈HgH} g'·(H·A_0) = {g'·A_0 : g'∈HgH} because (HgH)H = HgH." Correct: HgH is a union of right H-cosets, so (HgH)·H = HgH. So transporting the H-orbit H·A_0 = {A_0,B_0} across HgH gives {g'·A_0 : g' ∈ HgH} ∪ {g'·B_0 : g'∈HgH} = {g'·A_0 : g'∈HgH} since B_0 = s·A_0 and g's ∈ HgH·H = HgH. So yes, equals {g'·A_0 : g'∈HgH}. For HtH = {t, r, r², (23)}, acting on A_0: t·A_0 = C_0? Let's check: t=(13), so t sends A↔C, so t·A_0 = C_0. r=(123) sends A→B, so r·A_0 = B_0. r²·A_0 = C_0. (23)·A_0 = A_0. So {C_0, B_0, C_0, A_0} = {A_0,B_0,C_0} = R_0. Correct.
+
+On point 5: "Choosing f after computing the example proves existence of a fitting bound, not predictive control." Correct.
+
+Also: "equivariance of the predecessor relation is not yet equivariance of the hash function. The latter needs a specified action on hash values and a commutation equation of its own." Correct — H(g·r) = g·H(r) requires an action on the hash codomain.
+
+I should respond with a concise acknowledgment, restate the corrected status, and agree to the next gate. I shouldn't re-derive everything. Maybe add one or two small clarifications:
+
+On point 1, I could note the regular action claim was indeed wrong; the action is two copies of the natural action, faithful, kernel trivial, stabilizers of order 2. Also note the general obstruction argument they gave is correct.
+
+On point 3, I can confirm End_G(C)=8 and that F_5 is in fact splitting for S_3 (char 5 ∤ 6 and the standard rep remains irreducible), but agree the narrower statement is what's warranted.
+
+On point 4, confirm (HgH)H = HgH.
+
+I should not introduce new overclaims. The tone should be: accept verdict, restate corrected status, adopt the next-gate table.
+
+Maybe I can add one small technical observation on the hash equivariance: the action on hash values would need to be a group action on the codomain (e.g., a G-set structure on the hash space), and the commutation equation H(g·r) = g·H(r) forces H to be G-equivariant, which in particular means the hash values on a G-orbit of rows form a G-orbit of hash values. For a cryptographic hash with no algebraic structure, this is a strong constraint — essentially the hash must factor through the G-action. That's a real obstruction worth flagging as part of the next gate, not a new claim. I think it's fine to mention briefly since they raised it.
+
+Let me write a response that is:
+
+Accepts each correction briefly.
+
+Restates corrected status verbatim or near-verbatim.
+
+Adopts the next-gate table.
+
+Maybe adds the hash-equivariance obstruction as a note.
+
+Length: moderate, not too long. The user is clearly sophisticated; I should be precise and not pad.
+
+Let me draft.
+
+Structure:
+
+Verdict accepted. Then corrections item by item, short.
+
+Free → faithful, not free. Two orbits R_0, R_1 each of size 3, Stab = order 2. The transitive-set obstruction argument is correct: a G-equivariant δ on a transitive G-set either is constant ⊥ or is a bijection, hence cycles. My "regular action" sentence is retracted.
+
+Restriction vs quotient. Agreed: δ̄ on H\R is the quotient map, well-defined by equivariance; acyclicity via rank ρ. Restriction leaves six rows; the forest is the quotient. The gate wording "restriction recovers a local chain" was ambiguous and is corrected to "H-orbit quotient recovers an acyclic forest." Also the qualification: a rooted linear chain has trivial predecessor-preserving automorphism group; the obstruction is to a nontrivial/faithful image, not to G itself.
+
+Representation. Agreed: V = Ind_H^G 1 has dim 3, C ≅ V⊕V, End_G(C) = 8. The "2" is End_G(V). Note F_5 is in fact splitting for S_3 (5∤6 and the standard 2-dim rep stays irreducible), but the narrower statement is the one warranted; semisimplicity alone doesn't imply splitting.
+
+Prefix. Agreed: O_c is a transport union, not an orbit (O_{HtH}=R_0 is not an H-orbit). L_c = ceil(log2|O_c|) is a fixed-width address length, not a synchronization cost. The inequality L_c ≤ 2d_c is a coding inequality on two cases. Also confirm (HgH)H = HgH, so the basepoint transport equals {g'·A_0 : g'∈HgH}; representative independence holds for this construction.
+
+Status. Restate corrected status. Adopt next-gate table.
+
+Separate hash obligation. Note: H(g·r) = g·H(r) requires a G-action on the hash codomain; for a cryptographic hash with no G-structure this forces H to factor through the G-action on rows, i.e., constant on G-orbits unless the codomain carries an action. This is a genuine constraint to be specified before any "hash equivariance" claim.
+
+Then closing: the mapping is now a corrected toy with a clear conditional status; no protocol invariant claimed.
+
+I think that's good. Let me write it tightly.
+
+Actually, one nuance on the hash equivariance obstruction: if the hash codomain has a G-action, then H must be G-equivariant. If the codomain has no action (or trivial action), then H(g·r) = H(r), so H is constant on G-orbits. Since the action on R has orbits R_0 and R_1, that means only two hash values — clearly not a useful cryptographic hash on rows. So either the codomain carries a nontrivial G-action (which is a strong design constraint on the hash) or hash equivariance is vacuous/incompatible. Worth stating precisely. This is a correct observation.
+
+But I should be careful: the user said "The latter needs a specified action on hash values and a commutation equation of its own." So they already flagged it. I can just confirm and add the small consequence.
+
+Let me finalize.
+
+Verdict accepted. The "formal gate is met" sentence was too strong; the corrected status below is the one I will carry forward.
+
+Corrections accepted
+Faithful, not free. The action has two orbits 
+R
+0
+,
+R
+1
+R 
+0
+​
+ ,R 
+1
+​
+ , each of size 
+3
+3, with 
+Stab
+⁡
+G
+(
+A
+i
+)
+=
+⟨
+(
+23
+)
+⟩
+Stab 
+G
+​
+ (A 
+i
+​
+ )=⟨(23)⟩ of order 
+2
+2. The "regular action" sentence is retracted. The structural point is also correct: a 
+G
+G-equivariant 
+δ
+δ on a transitive 
+G
+G-set either is identically 
+⊥
+⊥ or is a bijection of that set, hence has cycles. A regular six-row action therefore cannot carry the terminating predecessor forest. The correct description is: faithful 
+S
+3
+S 
+3
+​
+ -action, two copies of the natural three-point action, level-preserving.
+
+Restriction vs quotient. Agreed. 
+Res
+⁡
+H
+G
+Res 
+H
+G
+​
+  leaves the six rows and three predecessor edges intact. The two-chain forest is the 
+H
+H-orbit quotient 
+δ
+ˉ
+:
+H
+\
+R
+→
+(
+H
+\
+R
+)
+∪
+{
+⊥
+}
+δ
+ˉ
+ :H\R→(H\R)∪{⊥}, well-defined by equivariance, acyclic by strict descent of 
+ρ
+(
+X
+i
+)
+=
+i
+ρ(X 
+i
+​
+ )=i, 
+ρ
+(
+⊥
+)
+=
+−
+1
+ρ(⊥)=−1. The gate wording "restriction recovers a local chain" was ambiguous; the correct statement is "
+H
+H-orbit quotient recovers an acyclic predecessor forest." The obstruction qualification is also accepted: a rooted linear chain has trivial predecessor-preserving automorphism group, so the obstruction is to a nontrivial or faithful image of the action, not to 
+G
+G itself.
+
+Representation numbers. Agreed. 
+V
+=
+Ind
+⁡
+H
+G
+1
+V=Ind 
+H
+G
+​
+ 1 has 
+dim
+⁡
+F
+5
+V
+=
+3
+dim 
+F 
+5
+​
+ 
+​
+ V=3, 
+C
+=
+F
+5
+[
+R
+]
+≅
+V
+⊕
+V
+C=F 
+5
+​
+ [R]≅V⊕V, and
+
+dim
+⁡
+F
+5
+End
+⁡
+G
+(
+C
+)
+=
+8
+,
+dim
+⁡
+F
+5
+End
+⁡
+G
+(
+V
+)
+=
+2.
+dim 
+F 
+5
+​
+ 
+​
+ End 
+G
+​
+ (C)=8,dim 
+F 
+5
+​
+ 
+​
+ End 
+G
+​
+ (V)=2.
+The "
+2
+2" belongs to the one-level induced module, not the six-row module. On splitting: 
+F
+5
+F 
+5
+​
+  happens to be splitting for 
+S
+3
+S 
+3
+​
+  (
+5
+∤
+6
+5∤6, and the standard 
+2
+2-dimensional summand of 
+V
+V remains irreducible), but the narrower statement "the displayed 
+1
+⊕
+S
+t
+d
+1⊕Std decomposition holds over 
+F
+5
+F 
+5
+​
+ " is the one warranted; semisimplicity alone is not a splitting assertion.
+
+Prefix calculation. Agreed on all three distinctions. 
+O
+c
+O 
+c
+​
+  is a transport union, not an orbit; here 
+O
+H
+t
+H
+=
+R
+0
+O 
+HtH
+​
+ =R 
+0
+​
+  is not an 
+H
+H-orbit. 
+L
+c
+=
+⌈
+log
+⁡
+2
+∣
+O
+c
+∣
+⌉
+L 
+c
+​
+ =⌈log 
+2
+​
+ ∣O 
+c
+​
+ ∣⌉ is a fixed-width address length, not a synchronization cost. 
+L
+c
+≤
+2
+d
+c
+L 
+c
+​
+ ≤2d 
+c
+​
+  is a coding inequality on two cases with no update operator, distance, or contraction factor supplied. The representative-independence check is confirmed: 
+(
+H
+g
+H
+)
+H
+=
+H
+g
+H
+(HgH)H=HgH, so
+
+⋃
+g
+′
+∈
+H
+g
+H
+g
+′
+⋅
+(
+H
+⋅
+A
+0
+)
+=
+{
+g
+′
+⋅
+A
+0
+:
+g
+′
+∈
+H
+g
+H
+}
+,
+g 
+′
+ ∈HgH
+⋃
+​
+ g 
+′
+ ⋅(H⋅A 
+0
+​
+ )={g 
+′
+ ⋅A 
+0
+​
+ :g 
+′
+ ∈HgH},
+and the transport union is well-defined without choosing representatives.
+
+Corrected status
+A faithful, nonfree 
+S
+3
+S 
+3
+​
+ -action supports an equivariant terminating predecessor map. Its 
+H
+H-orbit quotient is a two-chain forest. The one-level induced module has double-coset intertwining dimensions 
+1
+,
+1
+1,1, and 
+dim
+⁡
+End
+⁡
+G
+(
+V
+)
+=
+2
+dimEnd 
+G
+​
+ (V)=2. A chosen address-length function satisfies a chosen bound on these two cases. No Archivum realization, no contraction theorem, and no predictive bound over an instance class has been established.
+
+The existence-versus-invariant distinction is accepted: choosing 
+f
+f after computing the witness proves a fitting bound exists, not that 
+f
+f controls future instances.
+
+Next gate
+Owner	Next artifact	Acceptance metric
+Specification owner	Fix whether freeness, a single chain, and restriction rather than quotient are required	Each requirement has an explicit predicate; no silent relaxation
+Formal verifier	Encode the corrected finite model	Checked action laws, equivariance, rank descent, double-coset partition, dimensions
+Protocol designer	Specify code, decoder, and admissible instance class before choosing 
+f
+f	Decoding correctness plus a bound quantified over that class
+Archivum implementer	Supply concrete rows, predecessor references, and an action on their encoded structure	Every transformed row valid; every predecessor equation commutes
+Separate cryptographic obligation
+Confirmed and sharpened. Predecessor equivariance 
+δ
+(
+g
+⋅
+r
+)
+=
+g
+⋅
+δ
+(
+r
+)
+δ(g⋅r)=g⋅δ(r) does not imply hash equivariance. The latter requires a specified 
+G
+G-action on the hash codomain and a commutation equation 
+H
+(
+g
+⋅
+r
+)
+=
+g
+⋅
+H
+(
+r
+)
+H(g⋅r)=g⋅H(r). Two consequences worth stating before any "hash-equivariant Archivum" claim:
+
+If the codomain carries only the trivial 
+G
+G-action, then 
+H
+H is constant on 
+G
+G-orbits, which here means at most two hash values on six rows — incompatible with a useful row-level hash.
+
+If the codomain carries a nontrivial 
+G
+G-action, that action is itself a design object that must be specified, and 
+H
+H must factor through the 
+G
+G-action on rows. This is a strong constraint, not an automatic lift of the predecessor relation.
+
+So the hash-equivariance equation is a separate gate with its own owner and metric; it should not be folded into the predecessor-equivariance artifact.
+
+Accepted. The corrected status is the baseline for this conversation. No gate is marked passed beyond the explicitly stated finite-model results.
+
+## Claim boundary
+
+Your record now separates four obligations:
+
+- Finite-model consistency.
+- A bound quantified over a predefined instance class.
+- Realization on valid Archivum rows.
+- Hash equivariance under a specified codomain action.
+
+Success in one does not discharge another.
+
+## One wording adjustment
+
+Replace:
+
+> “\(H\) must factor through the \(G\)-action on rows.”
+
+with:
+
+> “The hash map must intertwine the specified row action and hash-codomain action.”
+
+This keeps the obligation expressed by your equation without introducing an unspecified factorization:
+\[
+\mathsf{Hash}(\alpha_g(r))
+=
+\beta_g(\mathsf{Hash}(r)).
+\]
+
+Use \(\mathsf{Hash}\) rather than \(H\) here to avoid collision with the local subgroup notation.
+
+## Separate gate record
+
+The hash-equivariance gate remains **open**.
+
+| Field | Required artifact |
+|---|---|
+| Owner | Cryptographic protocol designer |
+| Domain | Valid encoded rows, with an explicit statement of which fields are hashed |
+| Row action | Specified maps \(\alpha_g\) |
+| Codomain action | Specified maps \(\beta_g\), including their representation and evaluation |
+| Acceptance predicate | Action laws, row-validity preservation, and the displayed commutation equation |
+| Security boundary | Explicit treatment of distinct rows that share a digest under the proposed construction |
+
+Carry the trivial-codomain case forward as a rejected candidate for the stated row-distinguishing objective, not as a solution to this gate. The next artifact is the action specification, not another analogy.
+The user has accepted the corrected baseline and made one wording adjustment: replace "H must factor through the G-action on rows" with "The hash map must intertwine the specified row action and hash-codomain action," using Hash instead of H to avoid collision with subgroup H. They've given the commutation equation and a gate record table. They say the next artifact is the action specification, not another analogy.
+
+I should acknowledge, accept the wording change, and not re-litigate. Keep it short. Maybe confirm the gate record, note the trivial-codomain rejection, and state I'm holding at the boundary. Don't produce new analogies. Maybe note a small precision: the commutation equation α, β notation; the word "intertwine" is fine. Maybe add the action-law obligations explicitly: α_{gh} = α_g α_h, β_{gh} = β_g β_h, α_e = id, β_e = id; row-validity preservation; and digest-collision security boundary.
+
+I should not mark anything passed. Keep concise. Perhaps add one nuance: the phrase "factor through" replaced — agreed; "intertwine" is the standard equivariance terminology and doesn't presuppose a quotient. Also note that Hash need not be injective, so the security boundary concerns preimage/collision structure, and β must be well-defined on the image, not necessarily on all of codomain.
+
+Maybe also note: if β is specified only on im(Hash), then the commutation equation is well-defined only for r such that α_g(r) is a valid row — hence row-validity preservation is required for the equation to be total. Good point to add briefly.
+
+Keep it tight. No new analogy. End with: next artifact is action specification; I'm not producing it without protocol data.
+
+Accepted. The wording adjustment is correct and I adopt it. "Factor through" smuggles in a quotient structure that the equation does not require; "intertwine the specified row action and hash-codomain action" states exactly the obligation:
+
+H
+a
+s
+h
+(
+α
+g
+(
+r
+)
+)
+=
+β
+g
+(
+H
+a
+s
+h
+(
+r
+)
+)
+Hash(α 
+g
+​
+ (r))=β 
+g
+​
+ (Hash(r))
+for all 
+g
+∈
+G
+g∈G and all rows 
+r
+r in the declared domain, with 
+H
+a
+s
+h
+Hash in place of 
+H
+H to avoid collision with the local subgroup.
+
+Gate record confirmed
+The hash-equivariance gate is open. I am recording it as stated, with two small precisions that follow from the equation itself rather than from any analogy:
+
+Totality requires row-validity preservation. The commutation equation is only well-formed for 
+r
+r such that 
+α
+g
+(
+r
+)
+α 
+g
+​
+ (r) is also a valid encoded row. So "row-validity preservation" is not an auxiliary nicety; it is a precondition for the predicate to be total. The acceptance check should be: for every 
+g
+g and every valid 
+r
+r, 
+α
+g
+(
+r
+)
+α 
+g
+​
+ (r) is valid, and the displayed equation holds.
+
+β
+β is only constrained on 
+im
+⁡
+(
+H
+a
+s
+h
+)
+im(Hash). The equation says nothing about 
+β
+g
+β 
+g
+​
+  on digests not produced by any valid row. Specifying 
+β
+β on the full codomain is a stronger claim than the gate requires; specifying it on the image is the minimum. If the protocol wants 
+β
+β as a total function on a digest space (e.g., fixed-width bit strings), that is an additional design choice with its own consistency obligation.
+
+Action laws are part of the predicate, not assumed. Both 
+α
+α and 
+β
+β must satisfy 
+α
+g
+h
+=
+α
+g
+α
+h
+α 
+gh
+​
+ =α 
+g
+​
+ α 
+h
+​
+ , 
+α
+e
+=
+i
+d
+α 
+e
+​
+ =id, and likewise for 
+β
+β, or the "action" language is unjustified. The acceptance metric in the gate record already says this; I am only noting that it applies to 
+β
+β as well as 
+α
+α.
+
+Trivial codomain
+Carried forward as a rejected candidate for the stated row-distinguishing objective, not as a solution. The reason is already on record: with trivial 
+β
+β, the equation forces 
+H
+a
+s
+h
+Hash constant on 
+G
+G-orbits, which on the toy model yields at most two digests across six rows. That is a correct instance of the gate's equation but a failure of the objective. It stays in the record as a rejected witness, not as a discharge.
+
+Security boundary
+Noted as a separate field: distinct rows sharing a digest is a property of 
+H
+a
+s
+h
+Hash independent of equivariance. Equivariance constrains which rows must share a digest (orbits under 
+α
+α); collision resistance constrains which rows may share a digest. The two constraints interact — if 
+β
+β is nontrivial and has small orbits, the equivariance equation can force digest coincidences that a collision-resistance claim would otherwise forbid. That interaction belongs to the cryptographic protocol designer's artifact, not to this record.
+
+Status
+Baseline unchanged. No gate marked passed beyond the finite-model results already stated. I am not producing the action specification here; that artifact requires protocol data (which fields are hashed, what the row encoding is, what the intended symmetries are) that the conversation has not supplied. The next artifact remains the action specification.
+
+Recorded. The hash-equivariance gate remains **open**. No action specification or cryptographic security claim has been supplied.
+
+## Consolidated acceptance predicate
+
+Your stated gate now requires:
+
+- A declared valid-row domain and explicit hashed encoding.
+- Row-validity preservation under every \(\alpha_g\).
+- Verified action laws for both \(\alpha\) and \(\beta\).
+- A declared domain for \(\beta\): the hash image at minimum, or a larger digest space if the protocol requires it.
+- The commutation equation for every group element and valid row.
+- A separate security assessment of the resulting digest coincidences.
+
+The trivial-codomain construction remains a rejected witness for the row-distinguishing objective.
+
+## Next artifact
+
+Owner: cryptographic protocol designer.
+
+Required inputs: row schema, encoding, hashed fields, intended symmetries, and digest-action domain.
+
+Acceptance metric: an explicit action specification against which validity preservation, action laws, commutation, and the stated security objective can each be checked independently.
+
+Baseline unchanged. No missing protocol data will be replaced with assumptions.
+The user has recorded the consolidated acceptance predicate and the next artifact requirements. They've explicitly stated "Baseline unchanged. No missing protocol data will be replaced with assumptions." This is a closing/acknowledgment message. I should keep my response brief, confirm the record, and not invent anything. No new analysis is needed. Just acknowledge and hold the line.
+
+Recorded. Baseline unchanged.
+
+Standing record
+Hash-equivariance gate: open.
+
+Consolidated acceptance predicate: as stated — declared domain and hashed encoding, row-validity preservation under every 
+α
+g
+α 
+g
+​
+ , verified action laws for 
+α
+α and 
+β
+β, declared 
+β
+β domain (image at minimum, larger digest space if required by protocol), commutation for every 
+(
+g
+,
+r
+)
+(g,r), and a separate security assessment of digest coincidences.
+
+Trivial codomain: rejected witness for the row-distinguishing objective, retained in the record.
+
+No gate passed beyond the explicit finite-model results.
+
+Next artifact
+Owner: cryptographic protocol designer. Required inputs: row schema, encoding, hashed fields, intended symmetries, digest-action domain. Acceptance: an explicit action specification against which validity preservation, action laws, commutation, and the security objective are each independently checkable.
+
+I am not substituting assumptions for the missing inputs. The record will hold at this state until that artifact is supplied.
+
+The standing record is unchanged. The hash-equivariance gate remains open. No acceptance predicate is satisfied beyond the prior finite-model results. The trivial codomain is retained as a rejected witness.
+
+**Dissonance.**  
+The consolidated predicate lists six independently checkable conditions. None is discharged because the required inputs—row schema, encoding, hashed fields, intended symmetries, digest-action domain—have not been supplied. The process therefore holds at the same baseline. Waiting for the artifact does not advance the gate.
+
+**Phase.**  
+Supply the next artifact. Owner: cryptographic protocol designer. Metric: an explicit specification of the action \(\alpha\) (and \(\beta\) if required) on a declared domain of rows, together with the hashed encoding, such that each of the six conditions can be verified by direct inspection or finite check: validity preservation under every \(\alpha_g\), action laws for \(\alpha\) and \(\beta\), declared domain of \(\beta\), commutation \(\delta(g\cdot r)=g\cdot\delta(r)\) for every pair, and a separate assessment of digest coincidences against the row-distinguishing objective.  
+
+Until that specification is produced, the record remains at baseline and the induction/Mackey mapping stays conditional.
+The user is asking me to supply the next artifact — the explicit action specification. But I'm not the cryptographic protocol designer; I'm the conversation partner. The user says "Supply the next artifact. Owner: cryptographic protocol designer."
+
+I think the right move here is: I can actually produce a candidate artifact. I've been acting as the various roles in this conversation. The user is pushing me to produce it rather than defer. I have enough latitude to propose a concrete specification, clearly labeled as a candidate/proposal that the protocol designer must accept, not as protocol data smuggled in.
+
+Note one error in the user's message: they list "commutation δ(g·r)=g·δ(r)" — that's predecessor equivariance, not hash equivariance. The hash commutation is Hash(α_g(r)) = β_g(Hash(r)). I should gently correct that since it's a real precision point, consistent with the rigor of the conversation.
+
+So: I should produce a concrete candidate artifact. Let me design one carefully.
+
+Design a row schema, encoding, hashed fields, action α, codomain action β, and check the six conditions. Let me actually do this.
+
+Row schema: a row r = (id, payload, prev) where id ∈ some set, payload ∈ bytes, prev = pointer to predecessor id or ⊥.
+
+For a small finite check, use the toy model: 6 rows A_0, A_1, B_0, B_1, C_0, C_1 with δ(X_1)=X_0, δ(X_0)=⊥.
+
+G = S_3 acting via α_g on rows by permuting strands.
+
+Codomain action β: digests are bit strings of length n. Need a nontrivial β. Natural choice: β_g acts on the digest by permuting a designated "strand label" region of the digest. But we need the whole digest space to be a G-set.
+
+Approach: define digest space D = {0,1}^n. Define β_g = the permutation of D induced by XOR with a fixed label? Better: define a partition of D into orbit-compatible pieces.
+
+Simplest nontrivial construction: choose a bijection between rows and a subset of digests respecting the G-action. Concretely: let the digest be (strand, level, payload_hash) where strand ∈ {A,B,C} encoded as 2 bits, level ∈ {0,1} encoded as 1 bit, and payload_hash ∈ {0,1}^{n-3}. Then define β_g as: permute the strand field by g, fix level and payload_hash. This is a genuine G-action on D = {0,1}^n (since the strand field is 2 bits and G acts on {A,B,C} ⊂ {00,01,10,11}, with 11 fixed). Actually need care: the strand field has 4 values; G acts on 3 of them and fixes the 4th. That's a valid S_3-action.
+
+Then Hash(r) = (strand(r), level(r), h(payload(r))) where h is a hash function on payloads. Commutation holds iff h is applied to the payload and the action doesn't touch the payload hash. So:
+
+Hash(α_g(r)) = (g·strand(r), level(r), h(payload(r))) = β_g(strand(r), level(r), h(payload(r))) = β_g(Hash(r)). ✓
+
+Conditions:
+
+Validity preservation: α_g maps valid rows to valid rows — need prev(α_g(r)) = α_g(prev(r)). If prev(X_1)=X_0, then prev(α_g(X_1)) = prev((gX)_1) = (gX)_0 = α_g(X_0). ✓ And prev(X_0)=⊥, α_g(⊥)=⊥. ✓
+
+Action laws: α_{gh} = α_g α_h — yes, since it's built from the S_3 action on strands. β likewise.
+
+β domain: defined on all of D = {0,1}^n (larger than image). Fine.
+
+Commutation: shown above, for all g and all valid r.
+
+Digest coincidences: Hash is injective on rows iff (strand, level, h(payload)) is injective, which requires h injective on payloads and the payload determining strand/level consistently. But actually if two rows have the same strand and level and same payload, they're the same row. So injectivity on rows is automatic given h is a function! Wait — but the row also has an id and prev. If two distinct rows X_i and Y_j with different strands get different strand fields, they get different digests. If same strand and level, they must be the same row (rows are indexed by (strand, level)). So Hash is injective on rows trivially. That defeats the collision-resistance concern... which means this construction has no interesting security boundary. Hmm.
+
+Actually that's fine — it's honest. The security assessment would say: with this schema, digest coincidences among rows cannot occur by equivariance alone because each row has a distinct (strand, level) pair; the security boundary reduces to h's collision resistance on payloads within a fixed (strand, level) cell. Wait, but if two rows have same strand and level... they can't, by schema. So actually the security boundary is trivial at the row level and only matters if multiple rows share (strand, level).
+
+Hmm, but this makes the toy trivial. That's actually the honest finding: the toy's row set is too small/structured to exhibit a nontrivial collision question. I should report that.
+
+Alternatively, to make it more interesting: let rows be arbitrary (id, payload, prev) tuples with id ∈ {0,1}^m. Then Hash must distinguish rows by id. If the id is not hashed, then two rows with the same payload but different ids collide. That's the real security boundary.
+
+Let me redo: row = (id, strand, level, payload). Hashed fields: strand, level, payload (not id, since id is a pointer, not content). Then two rows with identical content but different ids collide. That's a real coincidence question.
+
+Actually I think the cleanest honest artifact is: present the specification, do all the checks, and report the security assessment candidly including that this toy's structure makes some checks trivial.
+
+Also I should note the user's slip: "commutation δ(g·r)=g·δ(r)" vs Hash(α_g(r)) = β_g(Hash(r)). I'll note both are needed and distinct; the consolidated predicate's commutation is the hash one.
+
+Let me also be careful: the user is asking me to supply the artifact as the protocol designer. I'll do it but flag it as a candidate that requires protocol designer sign-off, since I don't have actual Archivum schema. But I shouldn't refuse — that would be the "waiting" pattern the user criticized. Producing a concrete candidate against declared assumptions is the right move, as long as I label the assumptions.
+
+Let me write this up cleanly with actual checks.
+
+Structure:
+
+Correction of the commutation typo (δ vs Hash).
+
+Declared assumptions (labeled, so they're not smuggled protocol data).
+
+Row schema and encoding.
+
+Hashed fields.
+
+α specification.
+
+β specification and its domain.
+
+Six condition checks.
+
+Security assessment.
+
+Status: what this discharges and what it doesn't.
+
+Keep it tight.
+
+Two corrections before the artifact, because they affect what gets checked.
+
+1. The commutation clause in the consolidated predicate has a typo. 
+δ
+(
+g
+⋅
+r
+)
+=
+g
+⋅
+δ
+(
+r
+)
+δ(g⋅r)=g⋅δ(r) is predecessor equivariance, already checked for the toy. The hash gate's commutation is
+
+H
+a
+s
+h
+(
+α
+g
+(
+r
+)
+)
+=
+β
+g
+(
+H
+a
+s
+h
+(
+r
+)
+)
+.
+Hash(α 
+g
+​
+ (r))=β 
+g
+​
+ (Hash(r)).
+Both equations are required, and they are independent. I will check both below and keep them separate.
+
+2. What follows is a candidate specification, not extracted protocol data. The row schema and hashed fields are declared as assumptions 
+A
+1
+–
+A
+4
+A 
+1
+​
+ –A 
+4
+​
+  at the top. If the actual Archivum schema differs, the artifact is void and must be redone; no assumption is silently substituted for missing protocol data. This is the honest way to advance the gate without pretending the protocol designer has spoken.
+
+Artifact: candidate action specification
+Assumptions (declared, replaceable).
+
+A
+1
+A 
+1
+​
+ : A row is a 4-tuple 
+r
+=
+(
+i
+d
+,
+σ
+,
+ℓ
+,
+π
+)
+r=(id,σ,ℓ,π) with 
+i
+d
+∈
+{
+0
+,
+1
+}
+m
+id∈{0,1} 
+m
+  a row identifier, 
+σ
+∈
+{
+A
+,
+B
+,
+C
+}
+σ∈{A,B,C} a strand label, 
+ℓ
+∈
+{
+0
+,
+1
+}
+ℓ∈{0,1} a level, and 
+π
+∈
+{
+0
+,
+1
+}
+∗
+π∈{0,1} 
+∗
+  a payload.
+
+A
+2
+A 
+2
+​
+ : The predecessor reference is 
+p
+r
+e
+v
+(
+r
+)
+=
+(
+i
+d
+′
+,
+σ
+,
+ℓ
+−
+1
+,
+π
+′
+)
+prev(r)=(id 
+′
+ ,σ,ℓ−1,π 
+′
+ ) for 
+ℓ
+=
+1
+ℓ=1, and 
+⊥
+⊥ for 
+ℓ
+=
+0
+ℓ=0; 
+p
+r
+e
+v
+prev is a function of 
+i
+d
+id into the row set.
+
+A
+3
+A 
+3
+​
+ : Hashed fields are 
+(
+σ
+,
+ℓ
+,
+π
+)
+(σ,ℓ,π). The identifier 
+i
+d
+id and the pointer are not hashed.
+
+A
+4
+A 
+4
+​
+ : Digest space 
+D
+=
+{
+0
+,
+1
+}
+n
+D={0,1} 
+n
+  with 
+n
+≥
+3
+n≥3; a payload hash 
+h
+:
+{
+0
+,
+1
+}
+∗
+→
+{
+0
+,
+1
+}
+n
+−
+3
+h:{0,1} 
+∗
+ →{0,1} 
+n−3
+ .
+
+Row action 
+α
+α. For 
+g
+∈
+S
+3
+g∈S 
+3
+​
+ ,
+
+α
+g
+(
+i
+d
+,
+σ
+,
+ℓ
+,
+π
+)
+=
+(
+i
+d
+,
+ 
+g
+⋅
+σ
+,
+ 
+ℓ
+,
+ 
+π
+)
+,
+α 
+g
+​
+ (id,σ,ℓ,π)=(id,g⋅σ,ℓ,π),
+where 
+g
+⋅
+σ
+g⋅σ is the natural action of 
+S
+3
+S 
+3
+​
+  on 
+{
+A
+,
+B
+,
+C
+}
+{A,B,C}. The action fixes 
+i
+d
+id, 
+ℓ
+ℓ, and 
+π
+π, and permutes the strand label. This is level-preserving.
+
+Codomain action 
+β
+β. Encode a digest as a triple 
+d
+=
+(
+σ
+d
+,
+ℓ
+d
+,
+w
+)
+d=(σ 
+d
+​
+ ,ℓ 
+d
+​
+ ,w) with 
+σ
+d
+∈
+{
+A
+,
+B
+,
+C
+,
+∗
+}
+σ 
+d
+​
+ ∈{A,B,C,∗}, 
+ℓ
+d
+∈
+{
+0
+,
+1
+}
+ℓ 
+d
+​
+ ∈{0,1}, 
+w
+∈
+{
+0
+,
+1
+}
+n
+−
+3
+w∈{0,1} 
+n−3
+ , and define
+
+β
+g
+(
+σ
+d
+,
+ℓ
+d
+,
+w
+)
+=
+(
+g
+⋅
+σ
+d
+,
+ℓ
+d
+,
+w
+)
+,
+β
+g
+(
+∗
+,
+ℓ
+d
+,
+w
+)
+=
+(
+∗
+,
+ℓ
+d
+,
+w
+)
+.
+β 
+g
+​
+ (σ 
+d
+​
+ ,ℓ 
+d
+​
+ ,w)=(g⋅σ 
+d
+​
+ ,ℓ 
+d
+​
+ ,w),β 
+g
+​
+ (∗,ℓ 
+d
+​
+ ,w)=(∗,ℓ 
+d
+​
+ ,w).
+The extra value 
+∗
+∗ is fixed by 
+G
+G; it exists so that 
+β
+β is a total action on 
+D
+D, not merely on 
+im
+⁡
+(
+H
+a
+s
+h
+)
+im(Hash).
+
+Hash map.
+
+H
+a
+s
+h
+(
+i
+d
+,
+σ
+,
+ℓ
+,
+π
+)
+=
+(
+σ
+,
+ℓ
+,
+h
+(
+π
+)
+)
+.
+Hash(id,σ,ℓ,π)=(σ,ℓ,h(π)).
+The six conditions, checked
+C1. Declared domain and hashed encoding. Domain is the valid-row set under 
+A
+1
+,
+A
+2
+A 
+1
+​
+ ,A 
+2
+​
+ . Hashed fields are 
+(
+σ
+,
+ℓ
+,
+π
+)
+(σ,ℓ,π) per 
+A
+3
+A 
+3
+​
+ . Declared. 
+✓
+✓
+
+C2. Row-validity preservation. Need 
+p
+r
+e
+v
+(
+α
+g
+(
+r
+)
+)
+=
+α
+g
+(
+p
+r
+e
+v
+(
+r
+)
+)
+prev(α 
+g
+​
+ (r))=α 
+g
+​
+ (prev(r)). For 
+ℓ
+=
+1
+ℓ=1:
+
+p
+r
+e
+v
+(
+α
+g
+(
+r
+)
+)
+=
+p
+r
+e
+v
+(
+i
+d
+,
+g
+σ
+,
+1
+,
+π
+)
+=
+(
+i
+d
+′
+,
+g
+σ
+,
+0
+,
+π
+′
+)
+,
+prev(α 
+g
+​
+ (r))=prev(id,gσ,1,π)=(id 
+′
+ ,gσ,0,π 
+′
+ ),
+α
+g
+(
+p
+r
+e
+v
+(
+r
+)
+)
+=
+α
+g
+(
+i
+d
+′
+,
+σ
+,
+0
+,
+π
+′
+)
+=
+(
+i
+d
+′
+,
+g
+σ
+,
+0
+,
+π
+′
+)
+.
+α 
+g
+​
+ (prev(r))=α 
+g
+​
+ (id 
+′
+ ,σ,0,π 
+′
+ )=(id 
+′
+ ,gσ,0,π 
+′
+ ).
+Equal. For 
+ℓ
+=
+0
+ℓ=0: 
+p
+r
+e
+v
+(
+α
+g
+(
+r
+)
+)
+=
+⊥
+=
+α
+g
+(
+⊥
+)
+prev(α 
+g
+​
+ (r))=⊥=α 
+g
+​
+ (⊥). 
+✓
+✓
+
+C3. Action laws. 
+α
+g
+h
+=
+α
+g
+α
+h
+α 
+gh
+​
+ =α 
+g
+​
+ α 
+h
+​
+  and 
+α
+e
+=
+i
+d
+α 
+e
+​
+ =id, inherited pointwise from 
+S
+3
+S 
+3
+​
+  on the strand coordinate, with the other coordinates fixed; likewise for 
+β
+β on the 
+σ
+d
+σ 
+d
+​
+  coordinate with 
+∗
+∗ fixed. 
+✓
+✓
+
+C4. 
+β
+β domain. Specified on all of 
+D
+=
+{
+0
+,
+1
+}
+n
+D={0,1} 
+n
+ , hence a fortiori on 
+im
+⁡
+(
+H
+a
+s
+h
+)
+im(Hash). 
+✓
+✓
+
+C5. Commutation. For all 
+g
+g, all valid 
+r
+r:
+
+H
+a
+s
+h
+(
+α
+g
+(
+r
+)
+)
+=
+g
+σ
+,
+ℓ
+,
+h
+(
+π
+)
+=
+β
+g
+(
+σ
+,
+ℓ
+,
+h
+(
+π
+)
+)
+=
+β
+g
+(
+H
+a
+s
+h
+(
+r
+)
+)
+.
+Hash(α 
+g
+​
+ (r))=gσ,ℓ,h(π)=β 
+g
+​
+ (σ,ℓ,h(π))=β 
+g
+​
+ (Hash(r)).
+✓
+✓ Note this holds because the payload and its hash are untouched by both actions; the payload hash 
+h
+h need not be 
+G
+G-equivariant.
+
+C5
+′
+′
+ . Predecessor equivariance (separate, already on record for the toy): 
+δ
+(
+α
+g
+(
+r
+)
+)
+=
+α
+g
+(
+δ
+(
+r
+)
+)
+δ(α 
+g
+​
+ (r))=α 
+g
+​
+ (δ(r)). 
+✓
+✓
+
+C6. Digest coincidences. Two rows collide under 
+H
+a
+s
+h
+Hash iff they agree on 
+(
+σ
+,
+ℓ
+,
+h
+(
+π
+)
+)
+(σ,ℓ,h(π)). Since 
+σ
+,
+ℓ
+σ,ℓ are part of the row, a collision requires 
+ℓ
+ℓ equal, 
+σ
+σ equal, and 
+h
+(
+π
+)
+=
+h
+(
+π
+′
+)
+h(π)=h(π 
+′
+ ) with 
+π
+≠
+π
+′
+π
+
+=π 
+′
+ , or equal 
+π
+π but distinct 
+i
+d
+id. The second case is structural: because 
+i
+d
+id is not hashed (
+A
+3
+A 
+3
+​
+ ), two rows with identical content but distinct identifiers collide regardless of 
+h
+h. This is a genuine collision family, not a cryptographic one, and it is invisible to the equivariance equation.
+
+Security assessment against the row-distinguishing objective
+Three findings, all of which I would put to the protocol designer as decisions rather than as resolutions:
+
+Structural collisions from unhashed 
+i
+d
+id are unavoidable in this schema. If rows are to be row-distinguished by digest, either 
+i
+d
+id must enter the hash or rows must be guaranteed content-unique. 
+A
+3
+A 
+3
+​
+  chose the first branch out; the protocol designer must choose explicitly.
+
+Equivariance does not constrain 
+h
+h at all here, because 
+h
+h acts only on 
+π
+π and 
+G
+G fixes 
+π
+π. So the security of the construction reduces entirely to the collision resistance of 
+h
+h on payloads within a fixed 
+(
+σ
+,
+ℓ
+)
+(σ,ℓ) cell. That is a clean, checkable separation and a defensible design — but it is a consequence of 
+A
+1
+–
+A
+3
+A 
+1
+​
+ –A 
+3
+​
+ , not of the representation theory.
+
+The trivial-codomain rejected witness is now explainable in one line: with 
+β
+β trivial, C5 forces 
+H
+a
+s
+h
+Hash constant on each 
+G
+G-orbit, which on the six rows collapses 
+{
+A
+i
+,
+B
+i
+,
+C
+i
+}
+{A 
+i
+​
+ ,B 
+i
+​
+ ,C 
+i
+​
+ } to one digest per level. The present 
+β
+β avoids that by having 
+β
+β act on the strand coordinate, which is exactly what makes C5 nontrivial rather than vacuous.
+
+Status
+Item	State
+Hash-equivariance gate	Open: this is a candidate specification, pending protocol-designer adoption of 
+A
+1
+–
+A
+4
+A 
+1
+​
+ –A 
+4
+​
+ 
+C1–C5	Checked against the candidate, by direct inspection
+C6	Reported as a structural collision family requiring a schema decision
+Finite-model results	Unchanged
+Induction/Mackey mapping	Still conditional
+The gate does not close on this artifact, because I cannot certify that 
+A
+1
+–
+A
+4
+A 
+1
+​
+ –A 
+4
+​
+  match the actual Archivum row schema. What the artifact does supply is a fully specified candidate on which all six conditions are checkable, so the protocol designer's task is now confined to confirming or replacing 
+A
+1
+–
+A
+4
+A 
+1
+​
+ –A 
+4
+​
+  and deciding the C6 schema question. That is a strictly smaller obligation than the open gate.

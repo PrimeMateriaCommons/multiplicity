@@ -1,0 +1,16 @@
+{
+  "schema": "av/component/v1",
+  "name": "multiplicity",
+  "type": "lean-formal-module",
+  "source_path": "library/multiplicity",
+  "language_pack": "language/multiplicity@1.0.0",
+  "digests": {},
+  "verdict": "NOT_EVALUATED",
+  "glossary": {
+    "package": "lexlean.std.multiplicity",
+    "version": "1.0.0",
+    "language": "1.2",
+    "tier_count": 4,
+    "axiom_policy": "theory_kappa"
+  }
+}

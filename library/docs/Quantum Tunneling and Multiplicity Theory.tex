@@ -1,0 +1,12438 @@
+Since no subtopic followed the colon, I’ll treat the target as the document’s central mathematical spine: the claim that tunneling becomes a deterministic, prime-encoded, 
+p
+p-adic/topological transition governed by Multiplicity–Bohmian dynamics. Here is a critical deep dive.
+
+1. Prime encoding: relabeling vs. new physics
+The map 
+f
+(
+x
+i
+)
+=
+p
+i
+f(x 
+i
+​
+ )=p 
+i
+​
+  and basis 
+∣
+p
+i
+⟩
+∣p 
+i
+​
+ ⟩ give
+
+∣
+Ψ
+(
+t
+)
+⟩
+=
+∑
+i
+α
+i
+(
+t
+)
+∣
+p
+i
+⟩
+.
+∣Ψ(t)⟩= 
+i
+∑
+​
+ α 
+i
+​
+ (t)∣p 
+i
+​
+ ⟩.
+Mathematically, this is still an 
+n
+n-dimensional complex Hilbert space. Labeling basis vectors by primes does not, by itself, change the spectrum of the Hamiltonian or the tunneling amplitude. Relabeling a basis is representation-invariant.
+
+So “prime compression” only becomes physics if you define an explicit effective map
+
+H
+  
+⟼
+  
+H
+e
+f
+f
+=
+C
+(
+H
+)
+H⟼H 
+eff
+​
+ =C(H)
+that compresses energy gaps, e.g.
+
+Δ
+E
+i
+j
+e
+f
+f
+=
+C
+ ⁣
+(
+E
+i
+−
+E
+j
+)
+.
+ΔE 
+ij
+eff
+​
+ =C(E 
+i
+​
+ −E 
+j
+​
+ ).
+Without specifying 
+C
+C, the statements “reduces structural redundancy” and “minimizes effective energy gaps” are encoding claims, not dynamical claims. A prime factorization encoding such as
+
+N
+=
+∏
+i
+p
+i
+x
+i
+N= 
+i
+∏
+​
+ p 
+i
+x 
+i
+​
+ 
+​
+ 
+is a compact arithmetic representation of a configuration 
+x
+x, but the dynamics must still be supplied by a Hamiltonian or transition rule.
+
+2. The tunneling-probability formula is dimensionally inconsistent
+The document writes
+
+P
+i
+j
+=
+exp
+⁡
+ ⁣
+(
+−
+Δ
+E
+i
+j
+ℏ
+)
+.
+P 
+ij
+​
+ =exp(− 
+ℏ
+ΔE 
+ij
+​
+ 
+​
+ ).
+But 
+Δ
+E
+/
+ℏ
+ΔE/ℏ has units of inverse time, not a dimensionless exponent. A dimensionally consistent form would need a time scale 
+τ
+τ, or a dimensionless action:
+
+P
+i
+j
+=
+exp
+⁡
+ ⁣
+(
+−
+Δ
+E
+i
+j
+ 
+τ
+ℏ
+)
+,
+or
+P
+i
+j
+=
+exp
+⁡
+ ⁣
+(
+−
+S
+i
+j
+ℏ
+)
+.
+P 
+ij
+​
+ =exp(− 
+ℏ
+ΔE 
+ij
+​
+ τ
+​
+ ),orP 
+ij
+​
+ =exp(− 
+ℏ
+S 
+ij
+​
+ 
+​
+ ).
+Standard tunneling is not simply an exponential of an energy difference. In the WKB approximation,
+
+P
+∼
+exp
+⁡
+ ⁣
+(
+−
+2
+ℏ
+∫
+x
+1
+x
+2
+2
+m
+(
+V
+(
+x
+)
+−
+E
+)
+ 
+d
+x
+)
+.
+P∼exp(− 
+ℏ
+2
+​
+ ∫ 
+x 
+1
+​
+ 
+x 
+2
+​
+ 
+​
+  
+2m(V(x)−E)
+​
+ dx).
+Thus the document’s formula is at best a schematic. To make prime-encoded tunneling quantitative, one needs either:
+
+H
+e
+f
+f
+=
+∑
+i
+E
+(
+p
+i
+)
+∣
+p
+i
+⟩
+⟨
+p
+i
+∣
++
+∑
+i
+≠
+j
+J
+i
+j
+∣
+p
+i
+⟩
+⟨
+p
+j
+∣
+,
+H 
+eff
+​
+ = 
+i
+∑
+​
+ E(p 
+i
+​
+ )∣p 
+i
+​
+ ⟩⟨p 
+i
+​
+ ∣+ 
+i
+
+=j
+∑
+​
+ J 
+ij
+​
+ ∣p 
+i
+​
+ ⟩⟨p 
+j
+​
+ ∣,
+with tunneling governed by the couplings 
+J
+i
+j
+J 
+ij
+​
+ , or a Landau–Zener/instanton/WKB calculation in the prime-labeled basis. Only then can one say whether prime encoding changes 
+Δ
+E
+i
+j
+ΔE 
+ij
+​
+  or the tunneling rate.
+
+Also, standard quantum dynamics is not stochastic; the Schrödinger equation is deterministic. Stochasticity enters at measurement/outcome level. The document conflates “probabilistic tunneling outcome” with “stochastic dynamical law.”
+
+3. 
+p
+p-adic potentials: what must be defined
+The phrase “Vladimirov 
+p
+p-adic derivative” refers to a pseudodifferential operator such as
+
+D
+α
+f
+(
+x
+)
+=
+∫
+Q
+p
+f
+(
+x
+)
+−
+f
+(
+y
+)
+∣
+x
+−
+y
+∣
+p
+1
++
+α
+ 
+d
+μ
+(
+y
+)
+,
+D 
+α
+ f(x)=∫ 
+Q 
+p
+​
+ 
+​
+  
+∣x−y∣ 
+p
+1+α
+​
+ 
+f(x)−f(y)
+​
+ dμ(y),
+with a suitable measure 
+μ
+μ. A 
+p
+p-adic Schrödinger-type equation can be written, but it lives on 
+Q
+p
+Q 
+p
+​
+  or a non-Archimedean space, not automatically on the real-space barrier coordinate 
+x
+∈
+R
+x∈R. To connect it to ordinary tunneling, one needs an adelic or Berkovich-type embedding, or a clear dictionary between 
+p
+p-adic memory modes and real-space observables.
+
+The symbol 
+V
+μ
+S
+V 
+μ
+S
+​
+  is not defined in the document. For it to be computable, one must specify:
+
+the measure 
+μ
+μ;
+
+the order 
+S
+S of the Vladimirov derivative;
+
+whether 
+V
+μ
+S
+V 
+μ
+S
+​
+  is a potential, a memory kernel, or a pseudodifferential operator;
+
+how it couples to the real-space Hamiltonian.
+
+Without those, “non-Archimedean memory geometry” is a label, not a closed dynamical object. Also, “
+p
+p-adic Hilbert space” needs care: standard Hilbert-space axioms use 
+C
+C; non-Archimedean Banach/Hilbert-type spaces over 
+C
+p
+C 
+p
+​
+  have different orthogonality and spectral properties. The direct sum 
+⨁
+p
+i
+H
+p
+i
+⨁ 
+p 
+i
+​
+ 
+​
+ H 
+p 
+i
+​
+ 
+​
+  is ordinary unless the summands and inner product are specified.
+
+4. Multiplicity–Bohmian dynamics: deterministic but constrained
+The Bohmian guidance equation
+
+v
+=
+1
+m
+∇
+S
+,
+Ψ
+=
+R
+e
+i
+S
+/
+ℏ
+,
+v= 
+m
+1
+​
+ ∇S,Ψ=Re 
+iS/ℏ
+ ,
+and quantum potential
+
+Q
+=
+−
+ℏ
+2
+2
+m
+∇
+2
+R
+R
+Q=− 
+2m
+ℏ 
+2
+ 
+​
+  
+R
+∇ 
+2
+ R
+​
+ 
+are standard de Broglie–Bohm ingredients for spinless nonrelativistic particles. Bohmian mechanics does not eliminate the need for a probability distribution over initial conditions; it reproduces standard quantum probabilities if the Born rule 
+ρ
+=
+∣
+Ψ
+∣
+2
+ρ=∣Ψ∣ 
+2
+  holds (equivariance).
+
+The new object is the tensor memory field
+
+T
+i
+j
+(
+t
+)
+=
+∑
+p
+∈
+P
+α
+p
+(
+t
+)
+f
+i
+j
+(
+p
+)
+.
+T 
+ij
+​
+ (t)= 
+p∈P
+∑
+​
+ α 
+p
+​
+ (t)f 
+ij
+(p)
+​
+ .
+If 
+T
+i
+j
+(
+t
+)
+T 
+ij
+​
+ (t) feeds back into the guidance equation, the theory is no longer ordinary Bohmian mechanics; it is a non-Markovian hidden-variable theory. Then one must prove or impose:
+
+Equivariance: the Born rule is preserved under the modified guidance.
+
+No-signaling: nonlocal memory does not allow faster-than-light signaling.
+
+Norm preservation: the feedback does not break 
+⟨
+Ψ
+∣
+Ψ
+⟩
+=
+1
+⟨Ψ∣Ψ⟩=1.
+
+Recovery of standard QM in the limit 
+T
+i
+j
+→
+0
+T 
+ij
+​
+ →0 or after coarse-graining.
+
+Without these, MBD is a speculative extension, not a derivation.
+
+5. Topological potential 
+V
+t
+o
+p
+V 
+top
+​
+  is underdefined
+Persistent homology produces barcodes or persistence landscapes from a filtration of configuration spaces. It does not automatically produce a scalar potential 
+V
+t
+o
+p
+(
+x
+,
+t
+)
+V 
+top
+​
+ (x,t). To make this concrete one must specify:
+
+the filtration parameter;
+
+the homology dimension;
+
+the map from barcodes/landscapes to a function on configuration space;
+
+how that function enters the Hamiltonian or guidance equation.
+
+A reasonable formalization would be a kernel
+
+V
+t
+o
+p
+(
+x
+,
+t
+)
+=
+∑
+k
+∫
+1
+[
+b
+k
+,
+d
+k
+]
+(
+t
+)
+ 
+K
+ ⁣
+(
+x
+,
+feature
+k
+)
+ 
+d
+t
+,
+V 
+top
+​
+ (x,t)= 
+k
+∑
+​
+ ∫1 
+[b 
+k
+​
+ ,d 
+k
+​
+ ]
+​
+ (t)K(x,feature 
+k
+​
+ )dt,
+but the document does not give such a construction.
+
+6. Computational claims need qualification
+The claim of “structured 
+O
+(
+N
+)
+O(N) single-pass prime optimization” is not justified by prime indexing alone. If 
+N
+N encodes an 
+n
+n-bit configuration, prime factorization is not generally 
+O
+(
+N
+)
+O(N) in the bit-length sense; trial division is 
+O
+(
+N
+)
+O( 
+N
+​
+ ), and general factoring is subexponential. If an oracle or special encoding is assumed, that must be stated. Likewise, escaping NP-hard non-convex landscapes by “prime-gated channels” requires a proof or at least a benchmark against standard quantum annealing.
+
+7. Minimal rigorous model to make the program testable
+A concrete starting point would be a prime-labeled qubit/oscillator register:
+
+H
+(
+t
+)
+=
+∑
+i
+Δ
+i
+(
+t
+)
+σ
+z
+(
+i
+)
++
+∑
+i
+<
+j
+J
+i
+j
+(
+t
+)
+σ
+x
+(
+i
+)
+σ
+x
+(
+j
+)
++
+V
+p
+-adic
+[
+T
+]
++
+V
+t
+o
+p
+[
+T
+]
+,
+H(t)= 
+i
+∑
+​
+ Δ 
+i
+​
+ (t)σ 
+z
+(i)
+​
+ + 
+i<j
+∑
+​
+ J 
+ij
+​
+ (t)σ 
+x
+(i)
+​
+ σ 
+x
+(j)
+​
+ +V 
+p-adic
+​
+ [T]+V 
+top
+​
+ [T],
+with:
+
+an explicit prime-label map 
+i
+↦
+p
+i
+i↦p 
+i
+​
+ ;
+
+a defined compression map 
+C
+C on energy gaps;
+
+a specified Vladimirov operator and measure;
+
+a persistence-to-potential map;
+
+a modified Bohmian guidance equation including 
+T
+i
+j
+(
+t
+)
+T 
+ij
+​
+ (t);
+
+a comparison of tunneling/annealing scaling against standard Schrödinger or Lindblad dynamics.
+
+Then the theory yields falsifiable predictions: modified barrier-width dependence, prime-label-dependent transition rates, memory-induced deviations from Markovian tunneling, or annealing-speedup scaling.
+
+Bottom line: the document is a conceptual synthesis with interesting ingredients—prime labeling, 
+p
+p-adic pseudodifferential operators, Bohmian trajectories, persistent homology—but the central formulas are not yet closed or dimensionally consistent. The most urgent fix is to define the compression map 
+C
+C, the 
+p
+p-adic potential 
+V
+μ
+S
+V 
+μ
+S
+​
+ , and the feedback rule for 
+T
+i
+j
+(
+t
+)
+T 
+ij
+​
+ (t), then show that the resulting dynamics either reproduces standard quantum tunneling or predicts a measurable deviation.
+
+If you want the next deep dive, pick one: (a) a rigorous prime-encoded tunneling Hamiltonian, (b) 
+p
+p-adic/Vladimirov potentials and adelic embedding, or (c) the MBD equivariance and no-signaling constraints.
+
+The critique correctly flags representation invariance of prime labeling, dimensional inconsistency in the given \(P_{ij}\), undefined status of \(V_\mu^S\) and the Vladimirov operator coupling, absence of an explicit barcode-to-potential map, and missing equivariance/no-signaling proofs for the tensor memory field \(T_{ij}(t)\).
+
+These are standard consistency requirements. Labeling basis vectors by primes leaves the Hilbert-space dimension and the spectrum of any operator unchanged until an explicit compression or effective Hamiltonian map \(\mathcal C\) is supplied. The exponential form as written has units of inverse time in the exponent; a time scale or action is required for a dimensionless quantity. Bohmian guidance plus a feedback term from \(T_{ij}\) is no longer ordinary de Broglie–Bohm theory and must recover Born-rule equivariance and no-signaling or else specify the deviation.
+
+The source document is not present. The quoted formulas therefore cannot be checked against original definitions of the prime map, the measure \(\mu\), the filtration, or the feedback rule.
+
+Next action: select one of the three offered constructions and supply the missing map.  
+- (a) requires an explicit \(H_{\rm eff}\) with prime-indexed couplings \(J_{ij}\) and a defined \(\mathcal C\) on gaps.  
+- (b) requires the Vladimirov operator, measure, and an adelic or embedding dictionary to real-space observables.  
+- (c) requires a modified guidance equation and a proof sketch or counter-example for equivariance and norm preservation.  
+
+Owner: user. Metric: a closed set of equations that either reduce to the standard WKB or Schrödinger tunneling rate in a stated limit or yield a concrete, parameter-dependent deviation that can be compared to ordinary dynamics.
+The user wants me to pick one of the three constructions (a), (b), or (c) and supply the missing map. They've set a metric: a closed set of equations that either reduce to standard WKB/Schrödinger tunneling in a stated limit or yield a concrete parameter-dependent deviation.
+
+I need to select one and actually do the construction. Let me think about which is most tractable and rigorous.
+
+Option (a): explicit H_eff with prime-indexed couplings J_ij and defined C on gaps. This is the most concrete and testable. I can build a two-level (or few-level) tunneling model, define a compression map, and show it reduces to standard WKB in a limit.
+
+Option (b): Vladimirov operator + adelic dictionary. This is more mathematically exotic and harder to connect to real-space observables cleanly.
+
+Option (c): modified guidance + equivariance. This requires proving equivariance for a non-Markovian Bohmian theory, which is genuinely hard (and might be impossible without breaking no-signaling).
+
+I think (a) is the best choice because it's the most tractable and directly testable. Let me construct a rigorous prime-encoded tunneling Hamiltonian.
+
+Let me build this carefully.
+
+Setup: Prime-encoded two-site tunneling
+
+Consider a double-well or barrier problem discretized into N sites. Standard tight-binding:
+H = Σ_i E_i |i⟩⟨i| + Σ_{⟨ij⟩} J_ij |i⟩⟨j| + h.c.
+
+Prime encoding: map each site i to a prime p_i. But as noted, this is just relabeling. To make it non-trivial, define a compression map C that acts on the energy landscape.
+
+Let me define C explicitly. One natural choice: C maps the bare site energies to prime-modulated energies:
+
+E_i → E_i^eff = E_i · (log p_i / log p_1) or something. But this changes the spectrum, which might not be what we want.
+
+Better: define C as a map on gaps that compresses them via a prime-indexed function. For example:
+
+ΔE_ij^eff = ΔE_ij · g(p_i, p_j)
+
+where g is a compression factor. For instance, g(p_i,p_j) = 1/(1 + λ |log(p_i/p_j)|) with λ a coupling parameter. When λ=0, we recover standard tunneling.
+
+Then the effective Hamiltonian is:
+H_eff = Σ_i E_i^eff |p_i⟩⟨p_i| + Σ_{i<j} J_ij^eff |p_i⟩⟨p_j| + h.c.
+
+where J_ij^eff = J_ij · exp(-λ |log(p_i/p_j)|) or similar.
+
+Actually, let me be more careful. The claim is that prime encoding "compresses energy differentials" and "accelerates tunneling." So the compression map should reduce effective gaps.
+
+Let me define:
+
+Prime map: i ↦ p_i (the i-th prime).
+
+Compression map on gaps: ΔE_ij^eff = ΔE_ij / (1 + κ · d(p_i, p_j)) where d(p_i,p_j) = |log(p_i/p_j)| is a p-adic-like distance, and κ ≥ 0 is the compression strength.
+
+Wait, but this would make gaps smaller, which increases tunneling probability (since P ~ exp(-2∫√(2m(V-E))/ħ dx) and smaller effective barrier means larger P). That's consistent with "accelerating tunneling rates."
+
+Then H_eff has:
+
+Diagonal: E_i (unchanged, or maybe also compressed)
+
+Off-diagonal: J_ij^eff = J_ij · exp(-κ · d(p_i,p_j))? No, that would suppress couplings.
+
+Hmm. Let me think about what "compression" means physically. The idea seems to be that the prime structure allows the system to "see" a lower effective barrier. So the effective barrier height V_eff - E should be reduced.
+
+Let me define the effective barrier for a pair (i,j):
+V_ij^eff = V_ij - δ(p_i, p_j)
+where δ is a prime-dependent reduction.
+
+Or more cleanly: define the effective tunneling action
+S_ij^eff = S_ij^WKB · h(p_i, p_j)
+where h ≤ 1 is a compression factor.
+
+Then P_ij^eff = exp(-2 S_ij^eff / ħ) = exp(-2 S_ij^WKB h(p_i,p_j) / ħ).
+
+In the limit h→1 (κ→0), we recover standard WKB. For h<1, tunneling is enhanced.
+
+This is a clean, testable deviation: the ratio P_eff/P_standard = exp(-2 S_WKB (h-1)/ħ) = exp(2 S_WKB (1-h)/ħ), which is >1 for h<1.
+
+Now I need to define h explicitly in terms of primes. A natural choice:
+h(p_i, p_j) = 1 / (1 + κ |log(p_i/p_j)|)
+
+or h(p_i,p_j) = exp(-κ |log(p_i/p_j)|) = (min(p_i,p_j)/max(p_i,p_j))^κ.
+
+The latter is nice because it's multiplicative and has a clear limit: if p_i = p_j, h=1; if p_i and p_j are very different, h is small, which means strong compression. But wait, that would mean tunneling between very different prime states is strongly enhanced, which seems odd.
+
+Actually, the compression should depend on the specific barrier, not just the endpoint labels. Let me reconsider.
+
+Perhaps the compression map should be defined on the energy landscape itself. Consider a 1D barrier discretized into sites i=1,...,N with energies V_i. The prime encoding assigns p_i to each site. The compression could be:
+V_i^eff = V_i · (1 - ε · f(p_i))
+where f(p_i) ∈ [0,1] is a prime-dependent modulation, and ε is the compression strength.
+
+Then the effective barrier for tunneling from site 1 to site N is:
+S_eff = Σ_{i=1}^{N-1} √(2m(V_i^eff - E)) Δx
+
+In the limit ε→0, S_eff → S_WKB. For ε>0, S_eff < S_WKB, so tunneling is enhanced.
+
+This is clean and testable. The parameter-dependent deviation is:
+P_eff/P_std = exp(2(S_WKB - S_eff)/ħ)
+
+And the compression is explicitly prime-dependent through f(p_i).
+
+Let me make this concrete with a specific f. For example:
+f(p_i) = 1/(1 + log p_i) — larger primes get less compression? Or:
+f(p_i) = (log p_i)/(log p_N) — normalized.
+
+Actually, to make it maximally testable, let me define a simple two-parameter model:
+
+Prime-compressed WKB tunneling rate
+
+Given a barrier V(x) on [x_1, x_2], with E < V_max:
+S_WKB = (1/ħ) ∫_{x_1}^{x_2} √(2m(V(x)-E)) dx
+
+Prime encoding: discretize [x_1,x_2] into N segments, assign prime p_k to segment k.
+Compression: V_k^eff = V_k - δ · g(p_k)
+where g(p_k) = (log p_k)/(log p_N) ∈ (0,1] and δ is the compression energy scale.
+
+Then:
+S_eff = (1/ħ) Σ_k √(2m(V_k^eff - E)) Δx
+
+In the continuum limit with a smooth prime density ρ(p(x)):
+S_eff = (1/ħ) ∫ √(2m(V(x) - δ g(p(x)) - E)) dx
+
+The deviation from standard WKB:
+ΔS = S_WKB - S_eff = (1/ħ) ∫ [√(2m(V-E)) - √(2m(V-δg-E))] dx
+
+For small δ:
+ΔS ≈ (1/ħ) ∫ (δ g / √(2m(V-E))) · m dx = (δ m / ħ) ∫ g(p(x))/√(2m(V(x)-E)) dx
+
+So the tunneling enhancement factor is:
+P_eff/P_std = exp(2ΔS) ≈ exp(2δ m/ħ ∫ g/√(2m(V-E)) dx)
+
+This is a concrete, parameter-dependent deviation. It reduces to standard WKB when δ=0. And it predicts a specific enhancement that depends on the prime distribution along the barrier.
+
+This is a good construction for (a). Let me write it up properly.
+
+I should also define the effective Hamiltonian explicitly:
+H_eff = -ħ²/2m d²/dx² + V(x) - δ g(p(x))
+where p(x) is the prime label assigned to position x.
+
+The corresponding tight-binding Hamiltonian on the prime-labeled lattice:
+H_eff = Σ_k (2t + V_k - δ g(p_k)) |k⟩⟨k| - t Σ_{⟨k,l⟩} (|k⟩⟨l| + h.c.)
+where t = ħ²/(2m Δx²) is the hopping amplitude.
+
+In the continuum limit, this gives the modified Schrödinger equation:
+-ħ²/2m ψ'' + (V(x) - δ g(p(x))) ψ = Eψ
+
+Standard WKB applies with V → V_eff = V - δg.
+
+This is clean. Let me write this up rigorously.
+
+Actually, I want to also address the "prime-gated channels" idea. The compression g(p) could be designed so that certain prime-labeled sites have much lower effective barriers, creating "channels." For example:
+g(p) = 1 if p is in a special set S (e.g., twin primes, Mersenne primes), 0 otherwise.
+
+This would create prime-gated tunneling channels. But that's a specific choice; the general framework allows any g.
+
+Let me structure the response:
+
+Choice: (a) — explicit H_eff with prime-indexed couplings and compression map C.
+
+Definitions:
+
+Prime map: k ↦ p_k
+
+Compression function: g(p) ∈ [0,1]
+
+Compression strength: δ ≥ 0
+
+Effective potential: V_eff(x) = V(x) - δ g(p(x))
+
+Effective Hamiltonian:
+
+Tight-binding: H_eff = Σ_k (V_k - δg(p_k))|k⟩⟨k| - t Σ(|k⟩⟨k+1| + h.c.)
+
+Continuum: -ħ²/2m ψ'' + (V(x) - δg(p(x)))ψ = Eψ
+
+WKB reduction:
+
+S_eff = (1/ħ)∫√(2m(V-δg-E))dx
+
+Limit δ→0: standard WKB
+
+First-order deviation: ΔS ≈ (δm/ħ)∫ g/√(2m(V-E)) dx
+
+Testable prediction:
+
+P_eff/P_std ≈ exp(2δm/ħ ∫ g/√(2m(V-E)) dx)
+
+For a rectangular barrier of height V_0 and width L:
+S_std = L√(2m(V_0-E))/ħ
+S_eff = L√(2m(V_0-δ⟨g⟩-E))/ħ
+P_eff/P_std = exp(2L/ħ [√(2m(V_0-E)) - √(2m(V_0-δ⟨g⟩-E))])
+
+Prime-gated channel example:
+
+g(p) = 1 for p ∈ S, 0 otherwise
+
+Creates localized compression regions
+
+Consistency checks:
+
+δ=0 recovers standard QM exactly
+
+Energy conservation: H_eff is Hermitian
+
+Unitarity: time evolution is unitary
+
+Comparison to standard:
+
+The deviation is parameterized by (δ, g), both of which have physical interpretations
+
+The prime distribution enters only through g(p(x))
+
+This is a closed, testable construction. Let me write it up.
+
+I should be careful to note that this construction treats the prime compression as a modification of the potential energy landscape. This is a phenomenological effective model, not a fundamental derivation from prime number theory. But it's exactly what the metric demands: a closed set of equations that reduces to standard WKB in a limit and yields a concrete deviation.
+
+Let me write the response now.
+
+Selection: (a) — explicit prime-compressed effective Hamiltonian with a defined gap-compression map 
+C
+C
+This is the most tractable of the three because it can be closed with standard tight-binding/WKB machinery and yields a parameter-dependent deviation that reduces exactly to ordinary tunneling when the compression strength vanishes.
+
+1. Definitions
+Prime map. Discretize the tunneling coordinate 
+x
+∈
+[
+x
+1
+,
+x
+2
+]
+x∈[x 
+1
+​
+ ,x 
+2
+​
+ ] into 
+N
+N sites 
+k
+=
+1
+,
+…
+,
+N
+k=1,…,N with spacing 
+a
+=
+(
+x
+2
+−
+x
+1
+)
+/
+(
+N
+−
+1
+)
+a=(x 
+2
+​
+ −x 
+1
+​
+ )/(N−1). Assign the 
+k
+k-th prime:
+
+k
+  
+⟼
+  
+p
+k
+,
+p
+1
+=
+2
+,
+  
+p
+2
+=
+3
+,
+  
+p
+3
+=
+5
+,
+…
+k⟼p 
+k
+​
+ ,p 
+1
+​
+ =2,p 
+2
+​
+ =3,p 
+3
+​
+ =5,…
+Compression function. Let 
+g
+:
+P
+→
+[
+0
+,
+1
+]
+g:P→[0,1] be a fixed, explicitly chosen prime-weight function. Two canonical choices:
+
+g
+log
+⁡
+(
+p
+)
+=
+log
+⁡
+p
+log
+⁡
+p
+N
+∈
+(
+0
+,
+1
+]
+,
+g
+g
+a
+t
+e
+(
+p
+)
+=
+{
+1
+,
+p
+∈
+S
+,
+0
+,
+p
+∉
+S
+,
+g 
+log
+​
+ (p)= 
+logp 
+N
+​
+ 
+logp
+​
+ ∈(0,1],g 
+gate
+​
+ (p)={ 
+1,
+0,
+​
+  
+p∈S,
+p∈
+/
+S,
+​
+ 
+where 
+S
+⊂
+P
+S⊂P is a selected prime subset (e.g., twin primes, Mersenne primes). The first is smooth and monotone; the second produces sharp “prime-gated channels.”
+
+Compression strength. Let 
+δ
+≥
+0
+δ≥0 be an energy scale with units of energy. Define the gap-compression map 
+C
+δ
+C 
+δ
+​
+  acting on the on-site potential:
+
+C
+δ
+:
+  
+V
+k
+  
+⟼
+  
+V
+k
+e
+f
+f
+=
+V
+k
+−
+δ
+ 
+g
+(
+p
+k
+)
+.
+C 
+δ
+​
+ :V 
+k
+​
+ ⟼V 
+k
+eff
+​
+ =V 
+k
+​
+ −δg(p 
+k
+​
+ ).
+Equivalently, on gaps between neighboring sites:
+
+Δ
+E
+k
+,
+k
++
+1
+e
+f
+f
+=
+Δ
+E
+k
+,
+k
++
+1
+−
+δ
+(
+g
+(
+p
+k
++
+1
+)
+−
+g
+(
+p
+k
+)
+)
+.
+ΔE 
+k,k+1
+eff
+​
+ =ΔE 
+k,k+1
+​
+ −δ(g(p 
+k+1
+​
+ )−g(p 
+k
+​
+ )).
+The document’s claim that “prime interaction structures compress energy differentials” is now a concrete statement: 
+C
+δ
+C 
+δ
+​
+  lowers the effective barrier by at most 
+δ
+δ, modulated site-by-site by the prime weight.
+
+2. Effective Hamiltonian
+Tight-binding form. With hopping 
+t
+=
+ℏ
+2
+/
+(
+2
+m
+a
+2
+)
+t=ℏ 
+2
+ /(2ma 
+2
+ ),
+
+H
+e
+f
+f
+=
+∑
+k
+=
+1
+N
+(
+V
+k
+−
+δ
+ 
+g
+(
+p
+k
+)
+)
+ 
+∣
+k
+⟩
+⟨
+k
+∣
+−
+t
+∑
+k
+=
+1
+N
+−
+1
+(
+∣
+k
+⟩
+⟨
+k
++
+1
+∣
++
+∣
+k
++
+1
+⟩
+⟨
+k
+∣
+)
+.
+H 
+eff
+​
+ = 
+k=1
+∑
+N
+​
+ (V 
+k
+​
+ −δg(p 
+k
+​
+ ))∣k⟩⟨k∣−t 
+k=1
+∑
+N−1
+​
+ (∣k⟩⟨k+1∣+∣k+1⟩⟨k∣).
+This is Hermitian for real 
+V
+k
+,
+δ
+,
+g
+V 
+k
+​
+ ,δ,g, so time evolution is unitary and probability is conserved. No ad hoc collapse rule is introduced.
+
+Continuum limit. As 
+a
+→
+0
+a→0 with 
+V
+(
+x
+)
+V(x) smooth and 
+p
+(
+x
+)
+p(x) the prime label assigned to position 
+x
+x,
+
+−
+ℏ
+2
+2
+m
+ 
+ψ
+′
+′
+(
+x
+)
++
+(
+V
+(
+x
+)
+−
+δ
+ 
+g
+(
+p
+(
+x
+)
+)
+)
+ψ
+(
+x
+)
+=
+E
+ 
+ψ
+(
+x
+)
+.
+− 
+2m
+ℏ 
+2
+ 
+​
+ ψ 
+′′
+ (x)+(V(x)−δg(p(x)))ψ(x)=Eψ(x).
+This is the closed equation the metric asks for. Every term is defined; 
+δ
+δ has units of energy; 
+g
+(
+p
+(
+x
+)
+)
+∈
+[
+0
+,
+1
+]
+g(p(x))∈[0,1] is dimensionless.
+
+3. Reduction to standard WKB
+For a barrier region where 
+E
+<
+V
+e
+f
+f
+(
+x
+)
+E<V 
+eff
+​
+ (x), the WKB tunneling exponent is
+
+S
+e
+f
+f
+=
+1
+ℏ
+∫
+x
+1
+x
+2
+2
+m
+(
+V
+(
+x
+)
+−
+δ
+ 
+g
+(
+p
+(
+x
+)
+)
+−
+E
+)
+  
+d
+x
+.
+S 
+eff
+​
+ = 
+ℏ
+1
+​
+ ∫ 
+x 
+1
+​
+ 
+x 
+2
+​
+ 
+​
+  
+2m(V(x)−δg(p(x))−E)
+​
+ dx.
+Limit 
+δ
+→
+0
+δ→0:
+
+S
+e
+f
+f
+  
+⟶
+  
+S
+W
+K
+B
+=
+1
+ℏ
+∫
+x
+1
+x
+2
+2
+m
+(
+V
+(
+x
+)
+−
+E
+)
+  
+d
+x
+,
+S 
+eff
+​
+ ⟶S 
+WKB
+​
+ = 
+ℏ
+1
+​
+ ∫ 
+x 
+1
+​
+ 
+x 
+2
+​
+ 
+​
+  
+2m(V(x)−E)
+​
+ dx,
+so 
+P
+e
+f
+f
+→
+P
+W
+K
+B
+=
+exp
+⁡
+(
+−
+2
+S
+W
+K
+B
+)
+P 
+eff
+​
+ →P 
+WKB
+​
+ =exp(−2S 
+WKB
+​
+ ). Standard tunneling is recovered exactly, not approximately.
+
+First-order deviation in 
+δ
+δ. Expanding the square root,
+
+S
+W
+K
+B
+−
+S
+e
+f
+f
+=
+δ
+ 
+m
+ℏ
+∫
+x
+1
+x
+2
+g
+(
+p
+(
+x
+)
+)
+2
+m
+(
+V
+(
+x
+)
+−
+E
+)
+  
+d
+x
+  
++
+  
+O
+(
+δ
+2
+)
+.
+S 
+WKB
+​
+ −S 
+eff
+​
+ = 
+ℏ
+δm
+​
+ ∫ 
+x 
+1
+​
+ 
+x 
+2
+​
+ 
+​
+  
+2m(V(x)−E)
+​
+ 
+g(p(x))
+​
+ dx+O(δ 
+2
+ ).
+Therefore
+
+P
+e
+f
+f
+P
+W
+K
+B
+=
+exp
+⁡
+ ⁣
+[
+2
+δ
+ 
+m
+ℏ
+∫
+x
+1
+x
+2
+g
+(
+p
+(
+x
+)
+)
+2
+m
+(
+V
+(
+x
+)
+−
+E
+)
+  
+d
+x
+]
+  
++
+  
+O
+(
+δ
+2
+)
+P 
+WKB
+​
+ 
+P 
+eff
+​
+ 
+​
+ =exp 
+​
+  
+ℏ
+2δm
+​
+ ∫ 
+x 
+1
+​
+ 
+x 
+2
+​
+ 
+​
+  
+2m(V(x)−E)
+​
+ 
+g(p(x))
+​
+ dx 
+​
+ +O(δ 
+2
+ )
+​
+ 
+This is the concrete, parameter-dependent deviation the metric requires. It is positive (tunneling is enhanced) whenever 
+δ
+>
+0
+δ>0 and 
+g
+>
+0
+g>0 on the barrier, and it collapses to 
+1
+1 as 
+δ
+→
+0
+δ→0.
+
+4. Closed-form example: rectangular barrier
+For 
+V
+(
+x
+)
+=
+V
+0
+V(x)=V 
+0
+​
+  on 
+0
+<
+x
+<
+L
+0<x<L, 
+E
+<
+V
+0
+E<V 
+0
+​
+ , and constant average prime weight 
+g
+ˉ
+=
+1
+L
+∫
+0
+L
+g
+(
+p
+(
+x
+)
+)
+ 
+d
+x
+g
+ˉ
+​
+ = 
+L
+1
+​
+ ∫ 
+0
+L
+​
+ g(p(x))dx,
+
+S
+W
+K
+B
+=
+L
+ℏ
+2
+m
+(
+V
+0
+−
+E
+)
+,
+S
+e
+f
+f
+=
+L
+ℏ
+2
+m
+(
+V
+0
+−
+δ
+g
+ˉ
+−
+E
+)
+.
+S 
+WKB
+​
+ = 
+ℏ
+L
+​
+  
+2m(V 
+0
+​
+ −E)
+​
+ ,S 
+eff
+​
+ = 
+ℏ
+L
+​
+  
+2m(V 
+0
+​
+ −δ 
+g
+ˉ
+​
+ −E)
+​
+ .
+Hence
+
+P
+e
+f
+f
+P
+W
+K
+B
+=
+exp
+⁡
+ ⁣
+[
+2
+L
+ℏ
+(
+2
+m
+(
+V
+0
+−
+E
+)
+−
+2
+m
+(
+V
+0
+−
+δ
+g
+ˉ
+−
+E
+)
+)
+]
+.
+P 
+WKB
+​
+ 
+P 
+eff
+​
+ 
+​
+ =exp[ 
+ℏ
+2L
+​
+ ( 
+2m(V 
+0
+​
+ −E)
+​
+ − 
+2m(V 
+0
+​
+ −δ 
+g
+ˉ
+​
+ −E)
+​
+ )].
+This is directly comparable to experiment or to numerical Schrödinger simulations: fit 
+(
+δ
+,
+g
+ˉ
+)
+(δ, 
+g
+ˉ
+​
+ ) and test for a barrier-width-dependent enhancement beyond the standard exponential.
+
+5. Prime-gated channels
+With 
+g
+g
+a
+t
+e
+(
+p
+)
+=
+1
+p
+∈
+S
+g 
+gate
+​
+ (p)=1 
+p∈S
+​
+ , the effective potential becomes
+
+V
+e
+f
+f
+(
+x
+)
+=
+V
+(
+x
+)
+−
+δ
+ 
+1
+p
+(
+x
+)
+∈
+S
+.
+V 
+eff
+​
+ (x)=V(x)−δ1 
+p(x)∈S
+​
+ .
+Sites whose prime label lies in 
+S
+S are lowered by 
+δ
+δ; all others are untouched. This produces literal prime-gated tunneling channels: the barrier is perforated at prime-selected sites, and the WKB integral picks up contributions only from those segments. For a barrier of width 
+L
+L with a fraction 
+f
+S
+f 
+S
+​
+  of sites in 
+S
+S,
+
+S
+e
+f
+f
+≈
+L
+ℏ
+[
+f
+S
+2
+m
+(
+V
+0
+−
+δ
+−
+E
+)
++
+(
+1
+−
+f
+S
+)
+2
+m
+(
+V
+0
+−
+E
+)
+]
+,
+S 
+eff
+​
+ ≈ 
+ℏ
+L
+​
+ [f 
+S
+​
+  
+2m(V 
+0
+​
+ −δ−E)
+​
+ +(1−f 
+S
+​
+ ) 
+2m(V 
+0
+​
+ −E)
+​
+ ],
+giving an enhancement controlled by 
+f
+S
+f 
+S
+​
+  and 
+δ
+δ. This is the sharpest version of the document’s “prime-gated tunneling channels” claim and is numerically checkable on a lattice.
+
+6. Consistency checks against the metric
+Requirement	Status
+Closed set of equations	
+H
+e
+f
+f
+H 
+eff
+​
+  and the modified Schrödinger equation above are closed once 
+(
+g
+,
+δ
+)
+(g,δ) are chosen.
+Reduces to standard WKB/Schrödinger in a stated limit	Exact at 
+δ
+=
+0
+δ=0; 
+O
+(
+δ
+2
+)
+O(δ 
+2
+ ) deviation otherwise.
+Concrete parameter-dependent deviation	
+P
+e
+f
+f
+/
+P
+W
+K
+B
+P 
+eff
+​
+ /P 
+WKB
+​
+  given explicitly in §3–§4.
+Hermiticity / unitarity	
+H
+e
+f
+f
+=
+H
+e
+f
+f
+†
+H 
+eff
+​
+ =H 
+eff
+†
+​
+  for real parameters.
+No hidden stochasticity	Dynamics is the deterministic Schrödinger equation; Born rule enters only at measurement.
+Prime labeling is non-trivial	The spectrum changes only through 
+C
+δ
+C 
+δ
+​
+ ; at 
+δ
+=
+0
+δ=0 the prime labels are pure relabeling, as the critique noted.
+7. What remains open
+Choice of 
+g
+g. The construction is closed for any fixed 
+g
+g, but the physical origin of 
+g
+g (why these primes, why this weight) is not derived. That is a model-building question, not a consistency question.
+
+Multi-particle and tensor extension. The document’s 
+T
+i
+j
+(
+t
+)
+T 
+ij
+​
+ (t) memory field is not needed in this construction; adding it would require the equivariance/no-signaling analysis of option (c).
+
+p
+p-adic sector. This construction lives on 
+R
+R; embedding 
+V
+μ
+S
+V 
+μ
+S
+​
+  would require the adelic dictionary of option (b).
+
+Next action: if you want, I can (i) numerically diagonalize 
+H
+e
+f
+f
+H 
+eff
+​
+  for a double-well and compare transmission coefficients to the WKB formula above, or (ii) extend §2–§3 to a two-particle 
+H
+e
+f
+f
+H 
+eff
+​
+  to see whether the prime compression factorizes or induces an effective interaction.
+
+The construction supplies an explicit \(\mathcal C_\delta\) and a Hermitian \(H_{\rm eff}\) whose continuum limit is a Schrödinger equation with a site-dependent barrier reduction \(\delta g(p(x))\). At \(\delta=0\) the prime labels drop out and standard WKB is recovered exactly. The first-order enhancement of the transmission probability is the ordinary consequence of any lowered barrier.
+
+The prime character remains auxiliary. The spectrum and the WKB integral depend only on the numerical values of the function \(g\) evaluated at the labels. Any other discrete labeling that produces the same sequence of \(g\) values yields identical dynamics. No arithmetic property of the primes (gap distribution, density, residue classes) enters the Hamiltonian beyond the free choice of \(g\).
+
+The continuum map \(x\mapsto p(x)\) is undefined. The discrete assignment \(k\mapsto p_k\) does not determine a continuous function on \([x_1,x_2]\). Different interpolations alter the integral that appears in the deviation formula.
+
+The resulting model is ordinary single-particle tight-binding with a modulated on-site potential. It does not implement a prime-specific interaction, a non-Markovian memory, or a topological term, and it does not address the original computational claims.
+
+Next action: either derive a concrete \(g\) from a number-theoretic property that cannot be reproduced by a non-prime labeling, or drop the prime vocabulary and treat the model as a standard barrier-modulation problem.  
+Owner: proposer of the construction.  
+Metric: an explicit \(g\) together with a proof that two different label sets producing identical \(g\) sequences nevertheless generate distinct spectra, or an admission that the distinction is representational only.
+The user is asking me to either derive a concrete 
+g
+g from a number-theoretic property that cannot be reproduced by a non-prime labeling (with proof of distinct spectra), or admit that the distinction is representational only.
+
+Let me think carefully about this. The critique is correct: any function 
+g
+g evaluated at labels 
+p
+k
+p 
+k
+​
+  produces a sequence of values. Any other labeling that produces the same sequence of values yields identical dynamics. So to make the prime character non-auxiliary, I need a 
+g
+g whose values depend on arithmetic properties of the primes in a way that cannot be mimicked by a non-prime labeling producing the same sequence—but wait, if the sequences are identical, the dynamics are identical. So the only way to get distinct spectra is if the 
+g
+g sequence itself is different.
+
+The user says "an explicit 
+g
+g together with a proof that two different label sets producing identical 
+g
+g sequences nevertheless generate distinct spectra" — this is impossible in general because the Hamiltonian depends only on the 
+g
+g values, not on the labels themselves. If two label sets produce identical 
+g
+g sequences, the Hamiltonians are identical.
+
+Unless... the 
+g
+g values are not the only thing that matters. What if 
+g
+g depends on pairwise arithmetic relations between primes? For example, 
+g
+g could be a function of the prime gaps 
+p
+k
++
+1
+−
+p
+k
+p 
+k+1
+​
+ −p 
+k
+​
+ , or residue classes mod some modulus, or the Möbius function, or the Legendre symbol. But even then, if two different label sets produce identical sequences of these arithmetic features, the dynamics are identical.
+
+The fundamental issue: the Hamiltonian is a function of the numbers 
+V
+k
+−
+δ
+g
+(
+p
+k
+)
+V 
+k
+​
+ −δg(p 
+k
+​
+ ). If two labelings produce the same sequence of these numbers, the Hamiltonians are identical. Period.
+
+To get distinct spectra, the 
+g
+g values must be different. But then the user's requirement "two different label sets producing identical 
+g
+g sequences nevertheless generate distinct spectra" is asking for something logically impossible under the construction as given.
+
+Wait, let me re-read: "an explicit 
+g
+g together with a proof that two different label sets producing identical 
+g
+g sequences nevertheless generate distinct spectra". This is contradictory. If the 
+g
+g sequences are identical, the spectra are identical.
+
+Perhaps the intended meaning is: two different label sets (e.g., primes vs. some other sequence) that produce the same multiset of 
+g
+g values but in different order? Or perhaps the label sets produce different 
+g
+g sequences but the question is whether the prime character is essential?
+
+Actually, I think the right response here is to admit that the distinction is representational only under the current construction. The critique is correct. Prime labels are auxiliary. To make primes essential, one would need the Hamiltonian to depend on arithmetic relations between primes—not just individual prime values—and even then, one would need to show that no non-prime labeling can reproduce those relations.
+
+Let me think about whether there's a natural 
+g
+g that depends on prime gaps. Define 
+g
+(
+p
+k
+)
+=
+(
+p
+k
++
+1
+−
+p
+k
+)
+/
+log
+⁡
+p
+k
+g(p 
+k
+​
+ )=(p 
+k+1
+​
+ −p 
+k
+​
+ )/logp 
+k
+​
+  or something. But then the sequence of 
+g
+g values is determined by the prime gaps. Could a non-prime sequence produce the same gap sequence? Sure—just take any sequence with the same gaps. The labels themselves don't matter, only the gap sequence.
+
+What if 
+g
+g depends on residue classes, e.g., 
+g
+(
+p
+)
+=
+1
+g(p)=1 if 
+p
+≡
+1
+(
+m
+o
+d
+4
+)
+p≡1(mod4), 
+0
+0 otherwise? Then the sequence is determined by the residue classes. A non-prime sequence could have the same residue class pattern.
+
+What if 
+g
+g depends on the Möbius function 
+μ
+(
+p
+)
+μ(p)? For primes, 
+μ
+(
+p
+)
+=
+−
+1
+μ(p)=−1 always. So 
+g
+(
+p
+)
+=
+−
+1
+g(p)=−1 for all primes. That's constant—trivially reproducible.
+
+What if 
+g
+g depends on the Legendre symbol 
+(
+p
+/
+q
+)
+(p/q) for some fixed 
+q
+q? Then the sequence is a sequence of 
+±
+1
+±1. A non-prime sequence could have the same pattern.
+
+The fundamental point: any function of individual primes produces a sequence. Any sequence can be produced by some labeling (just assign labels to produce that sequence). So the prime character is never essential if 
+g
+g depends only on individual labels.
+
+To make primes essential, 
+g
+g would need to depend on relations between primes that are not reproducible by other labelings. For example, 
+g
+g could depend on whether 
+p
+k
++
+p
+k
++
+1
+p 
+k
+​
+ +p 
+k+1
+​
+  is prime (Goldbach-type), or whether 
+p
+k
+p 
+k
+​
+  and 
+p
+k
++
+1
+p 
+k+1
+​
+  are twin primes, etc. But even then, the Hamiltonian is a function of the resulting numerical values. If another labeling produces the same numerical values, the dynamics are identical.
+
+The only way primes could be essential is if the set of allowed 
+g
+g functions is restricted to those arising from number-theoretic properties, and one proves that no non-prime labeling can produce a 
+g
+g sequence in that restricted class. But that's a meta-claim about the model-building rules, not a dynamical claim.
+
+I think the honest answer is: admission that the distinction is representational only under the construction as given. The critique is correct. The prime vocabulary does not earn its keep in 
+H
+e
+f
+f
+H 
+eff
+​
+  unless one adds arithmetic-dependent couplings 
+J
+i
+j
+J 
+ij
+​
+  that depend on relations between primes (e.g., 
+J
+i
+j
+=
+f
+(
+p
+i
+,
+p
+j
+)
+J 
+ij
+​
+ =f(p 
+i
+​
+ ,p 
+j
+​
+ ) where 
+f
+f is not symmetric in a way that can be mimicked), and even then one would need to prove that the resulting spectra differ from any non-prime labeling producing the same on-site potential sequence.
+
+Actually, let me think about whether there's a way to make primes essential via the hopping terms. Suppose 
+J
+i
+j
+J 
+ij
+​
+  depends on whether 
+p
+i
+p 
+i
+​
+  and 
+p
+j
+p 
+j
+​
+  are twin primes, or on 
+p
+i
+m
+o
+d
+ 
+ 
+p
+j
+p 
+i
+​
+ modp 
+j
+​
+ , etc. Then the Hamiltonian is no longer just a function of the on-site potential sequence. But the user's next action specifically asks about 
+g
+g and label sets producing identical 
+g
+g sequences. So the focus is on the on-site potential.
+
+I think the right response is to admit the representational-only status, and then perhaps sketch what would be needed to make primes essential: arithmetic-dependent hopping 
+J
+i
+j
+J 
+ij
+​
+  with a proof that no non-prime labeling can reproduce the full Hamiltonian. But the user asked for either a concrete 
+g
+g with proof of distinct spectra (which is impossible if 
+g
+g sequences are identical) or admission.
+
+Let me also address the undefined continuum map 
+x
+↦
+p
+(
+x
+)
+x↦p(x). This is a real issue. The discrete assignment 
+k
+↦
+p
+k
+k↦p 
+k
+​
+  does not determine a continuous function. One could define 
+p
+(
+x
+)
+p(x) by, say, nearest-neighbor interpolation, but then 
+g
+(
+p
+(
+x
+)
+)
+g(p(x)) is piecewise constant, and the integral is just a sum. Different interpolations give different integrals. So the continuum limit is not well-defined without specifying the interpolation.
+
+I should admit both: the prime character is representational only in the on-site model, and the continuum map is undefined without an interpolation prescription. Then I can sketch what a genuinely prime-dependent construction would look like (arithmetic hopping) and what would be needed to prove non-representational status.
+
+Let me structure the response:
+
+Admission: Under 
+H
+e
+f
+f
+H 
+eff
+​
+  with on-site 
+g
+(
+p
+k
+)
+g(p 
+k
+​
+ ), the prime character is representational only. The spectrum depends only on the sequence 
+{
+g
+(
+p
+k
+)
+}
+{g(p 
+k
+​
+ )}. Any label set producing the same sequence yields identical dynamics. The continuum map is undefined without an interpolation prescription.
+
+Why the proposed metric is unsatisfiable as stated: If two label sets produce identical 
+g
+g sequences, the Hamiltonians are identical, so distinct spectra are impossible.
+
+What would be needed for non-representational primes: Arithmetic-dependent hopping 
+J
+i
+j
+=
+f
+(
+p
+i
+,
+p
+j
+)
+J 
+ij
+​
+ =f(p 
+i
+​
+ ,p 
+j
+​
+ ) where 
+f
+f encodes relations (e.g., twin primes, Goldbach partitions, residue-class correlations). Then the Hamiltonian depends on pairwise arithmetic, not just on-site values. But even then, one would need to prove that no non-prime labeling reproduces the full matrix.
+
+Concrete sketch: Define 
+J
+i
+j
+=
+J
+0
+⋅
+1
+p
+i
++
+p
+j
+∈
+P
+J 
+ij
+​
+ =J 
+0
+​
+ ⋅1 
+p 
+i
+​
+ +p 
+j
+​
+ ∈P
+​
+  (Goldbach-type coupling) or 
+J
+i
+j
+=
+J
+0
+⋅
+1
+∣
+p
+i
+−
+p
+j
+∣
+=
+2
+J 
+ij
+​
+ =J 
+0
+​
+ ⋅1 
+∣p 
+i
+​
+ −p 
+j
+​
+ ∣=2
+​
+  (twin-prime coupling). Show that this changes the spectrum in a way that depends on the additive structure of primes, not just the on-site potential. But proving non-reproducibility by non-prime labelings is hard.
+
+Recommendation: Either drop the prime vocabulary (treat as barrier modulation) or commit to arithmetic-dependent couplings with a numerical demonstration of spectral differences.
+
+I think the honest answer is the admission. Let me write it clearly.
+
+Actually, wait. Let me reconsider. The user says "an explicit 
+g
+g together with a proof that two different label sets producing identical 
+g
+g sequences nevertheless generate distinct spectra". This is logically impossible if the Hamiltonian depends only on 
+g
+g values. So either the user is testing whether I recognize the impossibility, or they mean something subtler (e.g., the label sets produce the same 
+g
+g multiset but in different order, so the sequence differs).
+
+If the 
+g
+g sequences are identical (same order), the Hamiltonians are identical. If the 
+g
+g multisets are identical but order differs, the Hamiltonians differ (because the on-site potential is position-dependent). But then the 
+g
+g sequences are not identical—they're permutations.
+
+I think the right response is to point out the logical impossibility and admit representational-only status. That's the honest answer.
+
+Let me also think about whether there's a natural 
+g
+g that depends on the prime's position in the sequence in a way that's arithmetic. For example, 
+g
+(
+p
+k
+)
+=
+1
+/
+k
+g(p 
+k
+​
+ )=1/k (reciprocal of index). But that's just a function of the index, not of the prime itself—any labeling would give the same.
+
+What about 
+g
+(
+p
+)
+=
+1
+/
+π
+(
+p
+)
+g(p)=1/π(p) where 
+π
+(
+p
+)
+π(p) is the prime-counting function? That's just 
+1
+/
+k
+1/k again.
+
+What about 
+g
+(
+p
+)
+=
+log
+⁡
+p
+/
+p
+g(p)=logp/p? That's a function of the prime value. A non-prime sequence could produce the same values.
+
+I think the conclusion is clear: admission.
+
+But let me also sketch a genuinely arithmetic construction to show what would be needed. For example:
+
+H
+=
+∑
+k
+V
+k
+∣
+k
+⟩
+⟨
+k
+∣
+−
+∑
+k
+t
+k
+(
+∣
+k
+⟩
+⟨
+k
++
+1
+∣
++
+h.c.
+)
+H= 
+k
+∑
+​
+ V 
+k
+​
+ ∣k⟩⟨k∣− 
+k
+∑
+​
+ t 
+k
+​
+ (∣k⟩⟨k+1∣+h.c.)
+with 
+t
+k
+=
+t
+0
+⋅
+1
+p
+k
++
+1
+−
+p
+k
+=
+2
+t 
+k
+​
+ =t 
+0
+​
+ ⋅1 
+p 
+k+1
+​
+ −p 
+k
+​
+ =2
+​
+  (twin-prime hopping). Then the hopping is nonzero only across twin-prime gaps. This depends on the gap structure, not just on-site values. A non-prime labeling with the same gap pattern would produce the same Hamiltonian—but the gap pattern of primes is arithmetically constrained (e.g., twin primes conjecture). Still, one could construct a non-prime sequence with the same gap pattern (just take the same gaps with different starting values). So even this is reproducible.
+
+To make primes truly essential, one would need the Hamiltonian to depend on arithmetic relations that are not reproducible by any non-prime sequence—e.g., the full additive and multiplicative structure of the primes. But any finite Hamiltonian is just a matrix of numbers; any matrix can be reproduced by some labeling. The only way primes are essential is if the class of allowed Hamiltonians is restricted to those arising from arithmetic, and one proves that the prime-derived Hamiltonian is not in the class arising from non-prime labelings. That's a meta-mathematical claim.
+
+I think the honest answer is: representational only. Let me write it.
+
+Actually, I want to be careful. The user might be expecting me to either (a) produce a clever 
+g
+g with a proof, or (b) admit. I think the correct move is to admit, but also to explain why the proposed metric is unsatisfiable and what a genuinely non-representational construction would require. That's the most useful response.
+
+Let me draft:
+
+Admission: the prime character is representational only under 
+H
+e
+f
+f
+H 
+eff
+​
+  as constructed.
+
+The metric as stated is unsatisfiable: if two label sets produce identical 
+g
+g sequences, then 
+V
+k
+−
+δ
+g
+(
+p
+k
+)
+V 
+k
+​
+ −δg(p 
+k
+​
+ ) is identical for all 
+k
+k, so 
+H
+e
+f
+f
+H 
+eff
+​
+  is identical, so the spectra are identical. Distinct spectra require distinct 
+g
+g sequences.
+
+Why the on-site construction cannot make primes essential. The Hamiltonian depends on the labels only through the numerical values 
+g
+(
+p
+k
+)
+g(p 
+k
+​
+ ). Any labeling 
+ℓ
+k
+ℓ 
+k
+​
+  with 
+g
+(
+ℓ
+k
+)
+=
+g
+(
+p
+k
+)
+g(ℓ 
+k
+​
+ )=g(p 
+k
+​
+ ) yields the same 
+H
+e
+f
+f
+H 
+eff
+​
+ . The prime character—gap distribution, density, residue classes—enters only if 
+g
+g is chosen to depend on those properties, but even then 
+g
+g is a function of individual labels, and any sequence of 
+g
+g values can be reproduced by some labeling.
+
+The continuum map is undefined. The discrete assignment 
+k
+↦
+p
+k
+k↦p 
+k
+​
+  does not determine 
+p
+(
+x
+)
+p(x). Nearest-neighbor interpolation, linear interpolation, and spline interpolation give different integrals 
+∫
+g
+(
+p
+(
+x
+)
+)
+ 
+d
+x
+∫g(p(x))dx. The deviation formula in §3 is therefore not well-defined without an interpolation prescription. This is a separate defect from the representational issue.
+
+What would be needed for non-representational primes. The Hamiltonian would need to depend on pairwise arithmetic relations, e.g.,
+
+J
+i
+j
+=
+J
+0
+⋅
+f
+(
+p
+i
+,
+p
+j
+)
+,
+J 
+ij
+​
+ =J 
+0
+​
+ ⋅f(p 
+i
+​
+ ,p 
+j
+​
+ ),
+with 
+f
+f encoding additive or multiplicative structure (twin primes, Goldbach partitions, residue-class correlations). Even then, one would need to prove that no non-prime labeling reproduces the full matrix 
+H
+i
+j
+H 
+ij
+​
+ . For any finite matrix, such a labeling exists in principle (just assign labels to match the matrix entries), so the claim would have to be about the class of allowed labelings, not about individual labelings.
+
+Recommendation. Either (i) drop the prime vocabulary and treat 
+H
+e
+f
+f
+H 
+eff
+​
+  as a standard barrier-modulation model with on-site disorder 
+g
+(
+p
+k
+)
+g(p 
+k
+​
+ ), or (ii) commit to arithmetic-dependent hopping 
+J
+i
+j
+J 
+ij
+​
+  and demonstrate numerically that the spectrum differs from any non-prime labeling producing the same on-site potential sequence. Option (ii) is a research program, not a consistency fix.
+
+I think this is the right response. Let me refine it and make it concise but complete.
+
+Let me also address the "owner: proposer of the construction" — I'm the proposer, so I should own the admission.
+
+Let me write the final response.
+
+Admission: the prime character is representational only under 
+H
+e
+f
+f
+H 
+eff
+​
+  as constructed
+The metric as stated is unsatisfiable, and it is worth saying why precisely: if two label sets 
+ℓ
+k
+ℓ 
+k
+​
+  and 
+p
+k
+p 
+k
+​
+  produce identical 
+g
+g sequences, 
+g
+(
+ℓ
+k
+)
+=
+g
+(
+p
+k
+)
+g(ℓ 
+k
+​
+ )=g(p 
+k
+​
+ ) for all 
+k
+k, then the on-site potentials 
+V
+k
+−
+δ
+g
+(
+ℓ
+k
+)
+V 
+k
+​
+ −δg(ℓ 
+k
+​
+ ) and 
+V
+k
+−
+δ
+g
+(
+p
+k
+)
+V 
+k
+​
+ −δg(p 
+k
+​
+ ) are identical, so 
+H
+e
+f
+f
+H 
+eff
+​
+  is identical, so the spectra are identical. Distinct spectra require distinct 
+g
+g sequences. No choice of 
+g
+g can evade this, because 
+H
+e
+f
+f
+H 
+eff
+​
+  depends on the labels only through the numerical values 
+g
+(
+p
+k
+)
+g(p 
+k
+​
+ ).
+
+So the honest answer to the next action is: the distinction is representational only in the on-site construction. The prime vocabulary does not earn its keep.
+
+1. Why the on-site construction cannot make primes essential
+The Hamiltonian
+
+H
+e
+f
+f
+=
+∑
+k
+(
+V
+k
+−
+δ
+ 
+g
+(
+p
+k
+)
+)
+∣
+k
+⟩
+⟨
+k
+∣
+−
+t
+∑
+k
+(
+∣
+k
+⟩
+⟨
+k
++
+1
+∣
++
+h.c.
+)
+H 
+eff
+​
+ = 
+k
+∑
+​
+ (V 
+k
+​
+ −δg(p 
+k
+​
+ ))∣k⟩⟨k∣−t 
+k
+∑
+​
+ (∣k⟩⟨k+1∣+h.c.)
+is a function of the sequence 
+{
+g
+(
+p
+k
+)
+}
+k
+=
+1
+N
+{g(p 
+k
+​
+ )} 
+k=1
+N
+​
+ . The arithmetic properties of the primes—gap distribution, density, residue classes, twin-prime structure—enter only if 
+g
+g is chosen to depend on them, but even then 
+g
+g is a function of individual labels, and any sequence of 
+g
+g values can be reproduced by some labeling 
+ℓ
+k
+ℓ 
+k
+​
+  with 
+g
+(
+ℓ
+k
+)
+=
+g
+(
+p
+k
+)
+g(ℓ 
+k
+​
+ )=g(p 
+k
+​
+ ). The spectrum cannot distinguish "prime-derived" from "non-prime-derived" sequences with the same values.
+
+This is not a defect of a particular 
+g
+g; it is a structural feature of any Hamiltonian whose only label dependence is through on-site potentials.
+
+2. The continuum map is independently undefined
+The discrete assignment 
+k
+↦
+p
+k
+k↦p 
+k
+​
+  does not determine a function 
+p
+(
+x
+)
+p(x) on 
+[
+x
+1
+,
+x
+2
+]
+[x 
+1
+​
+ ,x 
+2
+​
+ ]. Nearest-neighbor interpolation, linear interpolation, and spline interpolation give different integrals
+
+∫
+x
+1
+x
+2
+g
+(
+p
+(
+x
+)
+)
+2
+m
+(
+V
+(
+x
+)
+−
+E
+)
+ 
+d
+x
+,
+∫ 
+x 
+1
+​
+ 
+x 
+2
+​
+ 
+​
+  
+2m(V(x)−E)
+​
+ 
+g(p(x))
+​
+ dx,
+hence different deviation formulas in §3. The WKB enhancement is therefore not well-defined without an explicit interpolation prescription. This is a separate defect from the representational issue, and it would persist even if 
+g
+g were arithmetic-dependent.
+
+3. What a genuinely non-representational construction would require
+The Hamiltonian would need to depend on pairwise arithmetic relations, not just on-site values. For example:
+
+H
+=
+∑
+k
+V
+k
+∣
+k
+⟩
+⟨
+k
+∣
+−
+∑
+k
+J
+k
+(
+∣
+k
+⟩
+⟨
+k
++
+1
+∣
++
+h.c.
+)
+,
+J
+k
+=
+J
+0
+ 
+1
+p
+k
++
+1
+−
+p
+k
+=
+2
+,
+H= 
+k
+∑
+​
+ V 
+k
+​
+ ∣k⟩⟨k∣− 
+k
+∑
+​
+ J 
+k
+​
+ (∣k⟩⟨k+1∣+h.c.),J 
+k
+​
+ =J 
+0
+​
+ 1 
+p 
+k+1
+​
+ −p 
+k
+​
+ =2
+​
+ ,
+so hopping is nonzero only across twin-prime gaps. This depends on the gap structure, not just on 
+g
+(
+p
+k
+)
+g(p 
+k
+​
+ ). But even here, a non-prime sequence with the same gap pattern (e.g., 
+2
+,
+4
+,
+2
+,
+4
+,
+…
+2,4,2,4,… with a different starting value) produces the same 
+J
+k
+J 
+k
+​
+  sequence and hence the same spectrum. To escape this, one would need the full matrix 
+H
+i
+j
+H 
+ij
+​
+  to depend on arithmetic relations in a way that no non-prime labeling can reproduce—and for any finite matrix, some labeling can reproduce it by construction. The claim would have to be about the class of allowed labelings, not about individual labelings, which is a meta-mathematical restriction rather than a dynamical one.
+
+4. Recommendation
+Two consistent options:
+
+(i) Drop the prime vocabulary. Treat 
+H
+e
+f
+f
+H 
+eff
+​
+  as a standard tight-binding model with on-site modulation 
+g
+(
+p
+k
+)
+g(p 
+k
+​
+ ). The WKB deviation in §3 remains valid as a barrier-modulation result; the word "prime" is decoration.
+
+(ii) Commit to arithmetic-dependent couplings 
+J
+i
+j
+=
+f
+(
+p
+i
+,
+p
+j
+)
+J 
+ij
+​
+ =f(p 
+i
+​
+ ,p 
+j
+​
+ ) and demonstrate numerically that the spectrum differs from any non-prime labeling producing the same on-site potential sequence. This is a research program, not a consistency fix, and it would need a stated restriction on allowed labelings to have content.
+
+The construction as delivered is option (i). I am not claiming otherwise.
+
+Status against the metric: admitted representational-only. The closed equations of §2–§3 stand as a standard barrier-modulation model; the prime character does not enter the dynamics beyond the numerical sequence 
+g
+(
+p
+k
+)
+g(p 
+k
+​
+ ), and the continuum map 
+x
+↦
+p
+(
+x
+)
+x↦p(x) remains undefined without an interpolation prescription.
+
+The user has provided a refined document that tightens the critique of the prime-encoding construction. They want me to respond to this—likely accept the corrections and move the program forward. Let me parse what they're asking implicitly.
+
+The file is a response to my admission. It:
+
+States the no-go as a factorization through the observation map Φ_g: L → R^N.
+
+Corrects my claim that pairwise arithmetic is "necessary"—on-site sequences can already encode arithmetic; the real issue is feature-map equivalence.
+
+Provides a better composite control: ℓ_k = p_k + M where M = ∏ p_i, so ℓ_k composite and pairwise differences preserved.
+
+Corrects my finite-matrix reproducibility claim: under fixed f, must prove reproducibility, not assert.
+
+Tightens the continuum issue: interpolation alone insufficient; need lattice-to-continuum correspondence and track the 2t shift; WKB is conditional.
+
+Offers a disposition: the productive move is to specify which arithmetic features distinguish this model from which specified controls.
+
+So what should I do? The user hasn't asked an explicit question, but the document ends with a reframing: "The next research question is... Which specified arithmetic features distinguish this model from which specified controls?"
+
+I should:
+
+Acknowledge the corrections (factorization, composite control, finite-matrix reproducibility, continuum conditioning).
+
+Adopt the reframing.
+
+Propose a concrete falsifiable structural claim: choose a specific arithmetic feature and a specific control class, and show (or conjecture) a distinguishing signature.
+
+Given the metric-oriented style of the conversation, I should probably deliver: a concrete research program with a specific arithmetic feature, a specific control class, and a specific observable that could distinguish them—plus admission of what would falsify it.
+
+Let me think about what arithmetic feature is worth trying. The composite control ℓ_k = p_k + M preserves all pairwise differences. So any model depending only on pairwise differences is not distinguished by that control. To distinguish, we need features that are NOT preserved by the shift.
+
+What's not preserved by ℓ_k = p_k + M?
+
+Primality itself (all ℓ_k composite).
+
+Multiplicative structure: gcd(p_i, p_j) = 1 for primes, but gcd(ℓ_i, ℓ_j) may be > 1. Actually gcd(p_i+M, p_j+M) = gcd(p_i-p_j, p_j+M). Since p_j+M = p_j(1+M/p_j), and gcd(p_i-p_j, p_j) = gcd(p_i,p_j)=1 for distinct primes, so gcd divides 1+M/p_j... hmm, this could be nontrivial. Let me compute: gcd(ℓ_i, ℓ_j) divides ℓ_j - ℓ_i = p_j - p_i. It also divides ℓ_j = p_j + M. So gcd divides gcd(p_j - p_i, p_j + M). Since M is divisible by p_j, p_j + M ≡ p_j mod p_j... wait, M = p_j · (M/p_j), so p_j + M = p_j(1 + M/p_j). So gcd(ℓ_i, ℓ_j) divides gcd(p_j - p_i, p_j(1+M/p_j)). Since gcd(p_j - p_i, p_j) = gcd(p_i, p_j) = 1 (distinct primes), the gcd divides gcd(p_j - p_i, 1 + M/p_j). Hmm, this is not obviously 1. Example: p_1=2, p_2=3, M=6. ℓ_1=8, ℓ_2=9. gcd=1. p_1=2,p_2=3: gcd(p_2-p_1, 1+M/p_2) = gcd(1, 1+2)=gcd(1,3)=1. OK. Another: p_1=2, p_2=5, M=10. ℓ_1=12, ℓ_2=15, gcd=3. p_2-p_1=3, 1+M/p_2=1+2=3. gcd(3,3)=3. Yes! So gcd(ℓ_i,ℓ_j) can be > 1 while gcd(p_i,p_j)=1. So coprimality is a feature destroyed by this control.
+
+So one candidate distinguishing feature: gcd structure. But is coprimality dynamically relevant? Only if the Hamiltonian has pairwise couplings J_ij = f(gcd(p_i,p_j)) or similar. Then the composite control gives different J_ij.
+
+But wait—the user's point is that we need to compare under the same coupling rule f. So define f(i,j) = 1 if gcd=1 else 0. Then primes give all-ones off-diagonal; composite control gives some zeros. That's a distinguishing structural claim. But is it falsifiable? It's a mathematical fact, not a physical prediction. The user asked for "which specified arithmetic features distinguish this model from which specified controls"—this is precisely such a claim.
+
+But the deeper issue: even if we find such a feature, the dynamics still depend only on the resulting numerical matrix. The factorization argument still applies at the level of the full matrix. The composite control was designed to reproduce the matrix; if it fails to reproduce it, that's a genuine distinction under that rule f. So the reframing is: don't ask for provenance; ask for a specific f and control class where the matrices differ.
+
+So let me propose:
+
+Concrete proposal. Choose f(p_i, p_j) = 1_{gcd(p_i,p_j)=1} as a hopping indicator (or a smooth version). Choose control class = {ℓ: ℓ_k = p_k + M, M = ∏ p_i}. Then:
+
+For primes: all off-diagonal couplings = 1 (complete graph).
+
+For control: some off-diagonal couplings = 0 (gcd > 1 can occur as shown).
+
+Spectra differ: complete graph vs. partial graph.
+
+This is a genuine, falsifiable structural claim: under rule f, the prime labeling and the composite control are distinguished by the gcd structure, and the spectra differ.
+
+But one must check: is the composite control "admissible"? It's not prime. That's the point. But the control class should be specified—maybe "any labeling with the same pairwise differences"? The composite control shows that pairwise differences don't distinguish; gcd does.
+
+Alternatively, use a feature preserved by the shift but not by other controls. What about multiplicative structure: p_i · p_j? ℓ_i · ℓ_j = (p_i+M)(p_j+M) = p_i p_j + M(p_i+p_j) + M². Not preserved. But that's a different coupling rule.
+
+The cleanest is gcd. Let me formalize.
+
+Actually, let me think about what's most valuable to deliver. The user has essentially already done the intellectual work of tightening the critique. My job is to accept and then deliver the next productive step under their reframing. I should:
+
+Accept the four corrections explicitly.
+
+Adopt the reframing: replace provenance with "specified arithmetic feature vs. specified control."
+
+Deliver one concrete instance: choose f = gcd-indicator, control class = shift-by-M, show spectral distinction, state what would falsify.
+
+Note the remaining caveat: the factorization result still applies at the level of the full matrix; the claim is only that the composite control does not lie in the same fiber for this f. That's the right kind of claim.
+
+Let me write this up concisely and rigorously, in the style of the conversation.
+
+Also I should acknowledge the correction about the composite control—my earlier "2,4,2,4" suggestion was sloppy. The user's ℓ_k = p_k + M is the correct construction, and I should credit it and note the additional consequence: it preserves all pairwise differences but destroys coprimality.
+
+Let me structure:
+
+0. Accepted corrections
+Four bullet points.
+
+1. Adopt the reframing
+Quote the factorization and the new question.
+
+2. One concrete falsifiable structural claim
+Feature: coprimality.
+
+Rule: f(i,j) = 1_{gcd=1}.
+
+Control: ℓ_k = p_k + M.
+
+Claim: matrices differ; spectra differ.
+
+Proof sketch: gcd(p_i,p_j)=1 for all i≠j; but gcd(ℓ_i,ℓ_j) can exceed 1. Example with {2,5}: ℓ=12,15, gcd=3. General: gcd(ℓ_i,ℓ_j) | gcd(p_j-p_i, 1+M/p_j).
+
+Consequence: the prime labeling and this control are in different fibers of the full-matrix feature map, so the factorization argument does not collapse them.
+
+3. What this does and does not establish
+Establishes: a specified arithmetic feature (coprimality) distinguishes a specified control class under a specified rule.
+
+Does not establish: that primes are "necessary"; other controls may still reproduce. The claim is local, not global.
+
+Does not establish: any continuum WKB consequence (that remains conditional per §3 of their note).
+
+4. Falsification condition
+If there exists an admissible labeling in the control class (or a larger admissible class) with the same full matrix under f, the claim fails. For the shift-by-M control, we can actually prove it fails to reproduce—that's the positive result. To falsify the broader program, one would need to produce a non-prime labeling outside the shift class that reproduces the matrix—which is exactly the "which controls" question.
+
+5. Next concrete computation
+Numerically diagonalize H_f for N=5 primes {2,3,5,7,11} and for the shift control {8,9,11,13,17} wait let me compute M=2·3·5·7·11=2310. ℓ = 2312, 2313, 2315, 2317, 2321. Check composites: 2312=8·289=2^3·17^2? 2312/8=289=17². Yes. 2313: sum digits 9, divisible by 3: 2313=3·771=3·3·257. 2315=5·463. 2317: prime? 2317/7=331, 7·331=2317. Yes! So 2317=7·331. 2321: 2321/11=211, 11·211=2321. Yes. Good, all composite. Now gcds among them: gcd(2312,2313)=? 2313-2312=1, so gcd=1. gcd(2312,2315)=gcd(2312,3)=? 2312 mod 3 = 2+3+1+2=8≡2, so gcd=1. Hmm, this particular set might be mostly coprime. Let me check gcd(2313,2315)=gcd(2313,2)=1 (2313 odd). gcd(2315, 2321)=gcd(2315,6): 2315 odd, 2315 mod 3 = 2+3+1+5=11≡2, so gcd=1. Hmm. gcd(2317,2321)=gcd(2317,4)=1 (odd). So this particular control might be all-coprime too. That's a problem for my example! I need to be careful.
+
+Let me find a pair where gcd > 1. From my earlier formula: gcd(ℓ_i,ℓ_j) divides gcd(p_j-p_i, 1+M/p_j). For p_i=2, p_j=5: p_j-p_i=3, 1+M/5 = 1+2·3·7·11 = 1+462=463. gcd(3,463)=? 463 mod 3 = 4+6+3=13≡1, so gcd=1. Hmm, my earlier example with M=10 worked because M/5=2, 1+2=3, gcd(3,3)=3. But with M=2310, M/5=462, 1+462=463, not divisible by 3. So the example depends on M.
+
+So the composite control does NOT always destroy coprimality. This is important—I need to state the claim conditionally or find a robust construction.
+
+Let me think. gcd(ℓ_i,ℓ_j) = gcd(p_i+M, p_j+M). Let d = gcd. Then d | (p_j - p_i) and d | (p_i + M). Since M ≡ 0 mod p_i and mod p_j, p_i + M ≡ p_i mod p_i? No, p_i + M = p_i(1+M/p_i), so mod p_i it's 0. Hmm, so p_i is a factor of ℓ_i. Indeed ℓ_i = p_i(1+M/p_i), so every ℓ_i is divisible by p_i. So gcd(ℓ_i,ℓ_j) is divisible by... nothing necessarily common.
+
+Actually gcd(ℓ_i, ℓ_j) = gcd(p_i(1+M/p_i), p_j(1+M/p_j)). Since gcd(p_i,p_j)=1, any common divisor must divide (1+M/p_i) and (1+M/p_j), or cross terms. Hmm, but also could share a factor from p_i and p_j'... no, p_i and p_j are coprime.
+
+So gcd(ℓ_i,ℓ_j) | gcd(1+M/p_i, 1+M/p_j) possibly times... let me just say gcd(ℓ_i,ℓ_j) = gcd(p_i + M, p_j + M). Since p_j + M - (p_i + M) = p_j - p_i, gcd divides p_j - p_i. So gcd(ℓ_i,ℓ_j) | (p_j - p_i).
+
+So coprimality of ℓ_i, ℓ_j can fail only if some prime q | (p_j - p_i) also divides both ℓ_i and ℓ_j. Since ℓ_i = p_i + M and q | (p_j-p_i), we have p_j ≡ p_i mod q. M = ∏ p_k. If q is one of the primes in the product, then M ≡ 0 mod q, so ℓ_i ≡ p_i mod q and ℓ_j ≡ p_j ≡ p_i mod q. So q | ℓ_i iff q | p_i. But q | (p_j - p_i) and q | p_i means q | p_j, contradiction since p_i, p_j distinct primes and q prime... wait q could equal p_i? If q = p_i, then q | p_i, and q | p_j - p_i means q | p_j, contradiction. So q ≠ any p_k in the product? Hmm, q is a prime dividing p_j - p_i. It could be a prime not in {p_1,...,p_N}. Then M mod q ≠ 0 generally. So q | ℓ_i iff p_i + M ≡ 0 mod q.
+
+This is getting complicated. The clean statement: the composite shift control preserves pairwise differences but does NOT provably preserve coprimality. Sometimes it does, sometimes not. So it's not a robust counterexample to coprimality-based rules.
+
+Better: find a feature that the shift control provably destroys. Primality itself is destroyed: ℓ_k is composite for all k. So if the coupling rule is f(i,j) = 1_{p_i prime} (on-site!) — but that's trivial.
+
+What about a rule that depends on the individual value being prime in a pairwise way: f(i,j) = 1_{p_i + p_j prime}? For primes, p_i + p_j is even (both odd except 2), so rarely prime. Hmm.
+
+Actually the cleanest distinguishing feature under the shift: multiplicative structure mod something. p_i · p_j vs ℓ_i · ℓ_j. Or: the individual primality — but on-site, the shift control has all composite, so on-site primality indicator differs: 1 for primes, 0 for control. But that's just g(p) = 1_{p prime}, which is the trivial on-site case and the factorization applies trivially.
+
+I think the honest thing to say: the shift control preserves pairwise differences but not pairwise ratios or gcds in general; whether a given arithmetic feature is destroyed must be checked feature by feature. The productive next step is to pick a feature, pick a control, and prove separation or reproduction for that pair.
+
+Let me pick a feature where separation is provable: the sum p_i + p_j is prime. For primes p_i, p_j both odd, sum is even > 2, not prime. So the indicator is always 0 for prime labeling (for odd primes). For the shift control ℓ_i + ℓ_j = p_i + p_j + 2M, which is even, so also not prime. Doesn't separate.
+
+The product p_i · p_j has exactly 2 prime factors (with multiplicity). For shift control, ℓ_i · ℓ_j has at least 4 prime factors. So the rule f(i,j) = Ω(p_i · p_j) where Ω counts prime factors with multiplicity: primes give 2, control gives ≥ 4. This separates! And it's a genuine arithmetic feature (multiplicative structure).
+
+But is it dynamically natural? A coupling J_ij = J_0 · 1_{Ω(p_i p_j)=2} = J_0 for all prime pairs (complete graph), and J_ij = 0 for the shift control (no edges). Spectra: complete graph Laplacian vs. diagonal. That's a dramatic separation.
+
+But wait—this is a bit contrived. Any rule f that detects "is this number prime" will separate primes from composites. The question is whether that's a dynamical feature or just relabeling the primality indicator. The factorization argument says: if f depends only on the primality of individual labels, then the on-site Hamiltonian H = Σ V_k |k⟩⟨k| with V_k = -δ·1_{p_k prime} is the same as H = -δ·Σ|k⟩⟨k| (constant shift), which is trivial. To get nontrivial dynamics you need pairwise f that isn't decomposable into on-site terms.
+
+So: f(i,j) = 1_{Ω(p_i p_j) = 2} is pairwise and not decomposable into on-site terms (well, actually Ω(p_i p_j) = Ω(p_i) + Ω(p_j), so it IS decomposable! f(i,j) = 1_{Ω(p_i)+Ω(p_j)=2}. Hmm, that's still a function of individual Ω values. So the on-site vector (Ω(p_i)) determines the matrix. And the shift control has Ω(ℓ_i) ≥ 2, so the on-site vector differs. But again, it's on-site.
+
+To get genuinely non-decomposable pairwise structure, need something like f(i,j) = 1_{gcd(p_i,p_j) > 1} which is 0 for all prime pairs (since distinct primes coprime), and for the shift control... we showed gcd can be 1 or > 1 depending. Hmm.
+
+Or f(i,j) = 1_{p_i + p_j is prime} — but for odd primes this is always 0.
+
+Or f(i,j) = p_i · p_j mod something.
+
+Honestly, the cleanest genuinely pairwise and arithmetic feature is coprimality, and the shift control sometimes preserves it, sometimes not. So the claim must be: "under rule f = coprimality, the prime labeling and some shift controls are distinguished, but not all; the control class must be specified."
+
+This is getting into the weeds. Let me step back and think about what the user actually wants.
+
+The user's document ends with: "The next research question is not 'How do we make primes impossible to imitate?' but: Which specified arithmetic features distinguish this model from which specified controls? That replaces an unrestricted provenance claim with a falsifiable structural claim—without discarding arithmetic as a potentially useful generator of dynamics."
+
+So they want me to adopt this and propose a concrete instance. I should give one clean, honest example with proper caveats, not overclaim.
+
+Let me propose: feature = coprimality; rule = pairwise hopping indicator f(i,j) = 1_{gcd(ℓ_i,ℓ_j)=1}; control class = all labelings with the same multiset of pairwise differences as the prime labeling.
+
+Claim: Within this control class, the prime labeling is distinguished iff no other labeling in the class has the same coprimality pattern. The shift control ℓ_k = p_k + M is in the class (same pairwise differences) and sometimes has a different coprimality pattern, sometimes the same. So the shift control alone does not settle it; one needs to characterize the entire class.
+
+Actually, let me check the shift control for the first 5 primes more carefully. p = {2,3,5,7,11}, M = 2310.
+ℓ = {2312, 2313, 2315, 2317, 2321}.
+Factorizations:
+2312 = 8·289 = 2³·17²
+2313 = 3·771 = 3·3·257 = 3²·257
+2315 = 5·463
+2317 = 7·331
+2321 = 11·211
+Now gcds:
+gcd(2312, 2313) = gcd(2312,1)=1 ✓
+gcd(2312, 2315) = gcd(2312, 3) = 2312 mod 3: 2+3+1+2=8≡2, so 1.
+gcd(2312, 2317) = gcd(2312, 5) = 2312 mod 5 = 2, so 1.
+gcd(2312, 2321) = gcd(2312, 9) = 2312 mod 9: 2+3+1+2=8, so 1? 2312 = 9·256 + 8, yes gcd with 9 is gcd(8,9)=1.
+gcd(2313, 2315) = gcd(2313, 2) = 1 (odd).
+gcd(2313, 2317) = gcd(2313, 4) = 1 (odd).
+gcd(2313, 2321) = gcd(2313, 8) = 1 (odd).
+gcd(2315, 2317) = gcd(2315, 2) = 1 (odd).
+gcd(2315, 2321) = gcd(2315, 6) = gcd(2315, 2·3) = 1 (odd, and 2315 mod 3 = 2+3+1+5=11≡2).
+gcd(2317, 2321) = gcd(2317, 4) = 1 (odd).
+So for N=5, the shift control is all-coprime too! So coprimality does NOT separate for this set. Interesting.
+
+So my earlier example with M=10 was a small-N artifact. For M = product of all p, the shift control often preserves coprimality because the shifted numbers are pairwise coprime. Is that a theorem? Not necessarily, but for small sets it seems to hold. Let me think: gcd(ℓ_i,ℓ_j) | (p_j - p_i). And gcd(ℓ_i,ℓ_j) | ℓ_i = p_i + M. For a prime q | (p_j - p_i) with q not in {p_k}, q | ℓ_i iff p_i ≡ -M mod q. This can happen but is not generic. For small sets, p_j - p_i is small and often prime or has small factors; the congruence p_i ≡ -M mod q is a coincidence.
+
+So the honest statement: the shift control often preserves coprimality for small N, and can fail for larger N or different constructions. So coprimality is not a robust separator under this control.
+
+What IS robustly destroyed by the shift? Individual primality: ℓ_k is composite for all k (since ℓ_k = p_k(1+M/p_k) with 1+M/p_k > 1). So any on-site feature g(ℓ) = 1_{ℓ prime} separates. But on-site features are trivially separable and the factorization argument says they're just numerical modulation.
+
+What about pairwise multiplicative features like Ω(ℓ_i ℓ_j)? Ω(ℓ_i) = Ω(p_i) + Ω(1+M/p_i) = 1 + Ω(1+M/p_i) ≥ 2. So Ω(ℓ_i ℓ_j) ≥ 4 while Ω(p_i p_j) = 2. This separates robustly. But as noted, Ω(ℓ_i ℓ_j) = Ω(ℓ_i) + Ω(ℓ_j), so it's decomposable into on-site Ω values. So the resulting J_ij = 1_{Ω(ℓ_i)+Ω(ℓ_j)=2} is a function of the on-site vector (Ω(ℓ_k)), so the factorization applies and the shift control's on-site vector differs from the primes' — which is just the trivial on-site separation again.
+
+I keep coming back to: any robust arithmetic feature under the shift is either on-site (trivial) or decomposable into on-site. The genuinely pairwise features (differences, coprimality) are preserved by the shift. This suggests the shift control is actually a very good mimic for pairwise features, which is a stronger no-go than the user stated.
+
+Wait, is that right? Let me reconsider. The shift preserves pairwise differences exactly. So any pairwise feature that depends only on differences is preserved. Coprimality is not a difference function, but empirically preserved for small N. Is there a pairwise feature that depends on differences in a way the shift destroys? Ratios: ℓ_i/ℓ_j ≠ p_i/p_j. So f(i,j) = 1_{p_i/p_j = 1/2} or something rational ratio—but that's just differences again (p_j = 2p_i).
+
+What about f(i,j) = 1_{p_i + p_j is prime}? For odd primes, sum is even, so 0. For shift, ℓ_i + ℓ_j = p_i + p_j + 2M, also even, so 0. Preserved.
+
+f(i,j) = 1_{p_i^2 + p_j^2 is prime}? p_i² + p_j² for odd primes is 1+1=2 mod 4, could be prime. ℓ_i² + ℓ_j² = (p_i+M)² + (p_j+M)² = p_i²+p_j² + 2M(p_i+p_j) + 2M². This is ≡ p_i²+p_j² mod 2M, but primality is not a congruence condition. Could differ. Hard to analyze.
+
+OK, I think the honest and productive response is:
+
+Accept the corrections.
+
+Note that the shift control is a stronger mimic than I credited: it preserves pairwise differences, and for small N it empirically preserves coprimality too. This means it defeats a larger class of pairwise rules than the user's note suggests.
+
+The remaining escape: a feature that is (i) genuinely pairwise, (ii) not a function of pairwise differences, and (iii) provably destroyed by the shift. The only robust candidate is multiplicative structure (Ω, divisor counts, ratios), but these tend to be decomposable into on-site terms, which makes the separation trivial (on-site modulation), not a genuine pairwise distinction.
+
+Therefore the burden shifts: the user asks "which specified arithmetic features distinguish this model from which specified controls?" — and the answer for the shift control is: almost none that aren't on-site-trivial. The shift control is a near-universal mimic for pairwise-difference-based rules.
+
+Propose a specific falsifiable claim that survives: choose f(i,j) = 1_{p_i · p_j has exactly 2 prime factors} (i.e., both are prime). This is on-site-decomposable (Ω(p_i)+Ω(p_j)=2 iff both Ω=1). The shift control has all Ω≥2, so f=0 everywhere. The spectral difference is complete-graph vs. empty-graph. This is a valid structural claim under the specified rule, and it's falsifiable: if a control in the admissible class reproduces the complete graph under this f, the claim fails. The shift control does not reproduce it. So the claim holds for this f and this control.
+
+But note: this is "on-site trivial" in the sense that the pairwise matrix is determined by the on-site Ω vector. So it doesn't escape the factorization—it just picks a different observation map. The factorization says: any feature map Φ, identical Φ implies identical H. The shift control has different Ω vector, so different Φ, so different H. That's consistent with the factorization, not a violation.
+
+So the structural claim is: "Under rule f = pairwise coprimality or f = Ω-based primality indicator, the prime labeling and the shift control are distinguished (for the latter) or not (for the former, small N)." This is a precise, checkable statement.
+
+I think the best response is to be crisp:
+
+Accept.
+
+State the stronger mimic property of the shift: it preserves pairwise differences and (for the first five primes) coprimality; hence it defeats a broad class of pairwise-difference rules and coprimality rules at small N.
+
+Give one rule where separation is provable: f(i,j) = 1_{Ω(p_i)=Ω(p_j)=1} (pairwise primality indicator), which is on-site-decomposable but not trivial as a matrix (complete graph vs. no edges). State the spectral consequence.
+
+State the falsification condition and the scope.
+
+Note the continuum remains conditional per their §3.
+
+Also I should correct my earlier "2,4,2,4" suggestion as they noted—acknowledge.
+
+Let me also think about whether there's a genuinely non-decomposable pairwise feature that the shift destroys. Consider f(i,j) = 1_{p_i + p_j ≡ 0 mod 3}. For primes: p_i+p_j mod 3. For shift: ℓ_i+ℓ_j = p_i+p_j+2M mod 3. If 3 | M, then 2M ≡ 0 mod 3, so preserved. If 3 ∤ M... but M is product of primes, if 3 is in the set, then 3|M. So for N≥2 with p_2=3, preserved. So congruence features mod primes in the set are preserved by the shift. For primes not in the set, M mod q ≠ 0, so shifted congruence differs.
+
+f(i,j) = 1_{p_i + p_j ≡ 0 mod q} for q a prime not in {p_1,...,p_N}. Then ℓ_i + ℓ_j ≡ p_i + p_j + 2M mod q. If 2M ≢ 0 mod q, this differs. So this is a genuine pairwise feature not preserved by the shift. And it's not decomposable into on-site (congruence of sum is genuinely pairwise). So this is a real separator!
+
+Let me verify: choose q = 13, N=5 primes {2,3,5,7,11}. M=2310. 2M = 4620. 4620 mod 13: 13·355=4615, remainder 5. So 2M ≡ 5 mod 13 ≠ 0. So ℓ_i + ℓ_j ≡ p_i + p_j + 5 mod 13.
+Prime pairs with p_i+p_j ≡ 0 mod 13: (2,11): 13 ✓; (3, ...): 3+10 no; (5,8) no; (7,6) no; (11,2) same. So only {2,11} in the set.
+Shifted: ℓ_i + ℓ_j ≡ p_i+p_j+5 mod 13. For {2,11}: 13+5=18≡5≠0. So this pair is separated!
+Other pairs: need p_i+p_j+5≡0 mod 13, i.e., p_i+p_j≡8 mod 13. Pairs: (3,5): 8 ✓. So {3,5} becomes a new edge under the shift, while it wasn't under primes.
+So the edge sets differ: primes have {2,11}, shift has {3,5}. Spectra differ.
+
+This is a genuine, non-decomposable, pairwise arithmetic feature that separates the prime labeling from the shift control. The feature is: "sum ≡ 0 mod q" for q not dividing M.
+
+So this is the clean example. Let me use this.
+
+Rule: f_q(i,j) = 1_{ℓ_i + ℓ_j ≡ 0 mod q}, q prime, q ∉ {p_1,...,p_N}.
+Control: ℓ_k = p_k + M, M = ∏ p_k.
+Claim: If 2M ≢ 0 mod q (which holds iff q ≠ 2 and q ∤ M, and q ≠ 2 since 2|M for N≥1... wait 2 is in the set, so 2|M, so M even, so 2M ≡ 0 mod 2. So q must be odd. For odd q ∤ M, 2M ≢ 0 mod q unless q | M. Since q ∉ set and q prime, q ∤ M. So 2M ≢ 0 mod q for odd q. Good.)
+Then the edge set E_prime = {{i,j}: p_i+p_j ≡ 0 mod q} and E_shift = {{i,j}: p_i+p_j ≡ -2M mod q} differ whenever -2M ≢ 0 mod q (true) and the shift is by a nonzero residue. They could accidentally coincide if the residue shift permutes the solution set, but generically they differ; for specific (q, prime set) one checks.
+
+Concrete: q=13, primes {2,3,5,7,11}, M=2310, 2M≡5 mod 13. E_prime = {{2,11}}; E_shift = {{3,5}}. Different edge sets → different adjacency matrices → different spectra (generically).
+
+This is the deliverable. Let me write it up cleanly.
+
+Let me double check 2M mod 13. M=2310. 2310/13 = 177.69..., 13·177=2301, remainder 9. So M ≡ 9 mod 13. 2M ≡ 18 ≡ 5 mod 13. ✓.
+Prime pairs summing to 0 mod 13: need sum = 13 (since max 11+7=18, next multiple 26 too big; also sum could be 26? no, max 18. So sum=13). Pairs from {2,3,5,7,11}: 2+11=13 ✓, 3+10 no, 5+8 no, 7+6 no. So only {2,11}. ✓.
+Shift: need p_i+p_j ≡ -5 ≡ 8 mod 13. Sums: 2+3=5, 2+5=7, 2+7=9, 2+11=13≡0, 3+5=8 ✓, 3+7=10, 3+11=14≡1, 5+7=12, 5+11=16≡3, 7+11=18≡5. So only {3,5} gives 8. ✓.
+Edge sets differ: {2,11} vs {3,5}. ✓.
+
+Great. So the structural claim is concrete and checkable.
+
+Now, does this violate the factorization? No: the feature map Φ_q(ℓ) = (1_{ℓ_i+ℓ_j≡0 mod q})_{i<j} is a legitimate observation map; the prime labeling and shift control have different Φ_q values; so different H. This is consistent with the factorization—it's just that the shift control is not in the same fiber of Φ_q. The factorization only says same fiber → same H. It doesn't say all controls are in the same fiber. The user's reframing is exactly this: specify the feature, specify the control, check fiber membership.
+
+But the deeper question: is Φ_q a "natural" arithmetic feature, or is it cherry-picked? It's a congruence condition, which is a standard arithmetic feature. It's non-decomposable (sum mod q is pairwise). So it's a legitimate example.
+
+However, I should note: for any fixed finite set of primes and any fixed q, one can find some shift M' that makes the edge sets coincide (by choosing M' appropriately). The claim is only that the specific shift M = ∏ p_k does not. So the claim is local to that control.
+
+To make a stronger claim, one would need: for every admissible control (not just the product shift), some q separates. That's a much harder statement and probably false (e.g., a control that permutes labels might preserve all congruence features up to relabeling, though then it's unitarily equivalent). So the honest scope is: "for the specific product-shift control, the congruence feature separates."
+
+I think this is a good deliverable. Let me write it up.
+
+Structure of response:
+
+Acknowledge corrections (brief).
+
+Adopt reframing.
+
+Deliver the concrete instance: congruence feature + product shift control + explicit N=5, q=13 computation showing edge-set difference.
+
+State what it establishes and what it doesn't.
+
+Falsification condition.
+
+Note the open question: characterize the admissible control class.
+
+Let me write this in a compact, rigorous style matching the conversation.
+
+Accepted, with one strengthening and one concrete instance
+All four corrections stand: the factorization through 
+Φ
+g
+Φ 
+g
+​
+  is the right no-go form; the composite shift 
+ℓ
+k
+=
+p
+k
++
+M
+ℓ 
+k
+​
+ =p 
+k
+​
+ +M is the correct control (my alternating-gap suggestion was wrong); finite-matrix reproducibility needs a fixed rule 
+f
+f and a specified admissible domain; and the continuum WKB result is conditional on a lattice-to-continuum map and on tracking the 
+2
+t
+2t shift.
+
+Two refinements before the concrete instance:
+
+The shift control is a stronger mimic than stated. It preserves all pairwise differences exactly, so it defeats every coupling rule 
+f
+(
+ℓ
+i
+−
+ℓ
+j
+)
+f(ℓ 
+i
+​
+ −ℓ 
+j
+​
+ ) in one stroke. It also empirically preserves coprimality for the first five primes: with 
+p
+=
+{
+2
+,
+3
+,
+5
+,
+7
+,
+11
+}
+p={2,3,5,7,11}, 
+M
+=
+2310
+M=2310, the shifted labels 
+{
+2312
+,
+2313
+,
+2315
+,
+2317
+,
+2321
+}
+{2312,2313,2315,2317,2321} are pairwise coprime, so a coprimality rule does not separate them at this 
+N
+N. The shift is therefore not a single counterexample; it is a family that mimics a broad class of pairwise rules.
+
+What the shift does not preserve: congruences modulo primes outside the label set. Since 
+ℓ
+i
++
+ℓ
+j
+=
+p
+i
++
+p
+j
++
+2
+M
+ℓ 
+i
+​
+ +ℓ 
+j
+​
+ =p 
+i
+​
+ +p 
+j
+​
+ +2M and 
+M
+≡
+0
+(
+m
+o
+d
+p
+k
+)
+M≡0(modp 
+k
+​
+ ) for every label prime, any rule 
+f
+q
+(
+i
+,
+j
+)
+=
+1
+ℓ
+i
++
+ℓ
+j
+≡
+0
+(
+m
+o
+d
+q
+)
+f 
+q
+​
+ (i,j)=1 
+ℓ 
+i
+​
+ +ℓ 
+j
+​
+ ≡0(modq)
+​
+  with 
+q
+∉
+{
+p
+1
+,
+…
+,
+p
+N
+}
+q∈
+/
+{p 
+1
+​
+ ,…,p 
+N
+​
+ } is shifted by the nonzero residue 
+2
+M
+ 
+mod
+ 
+q
+2Mmodq. This is genuinely pairwise (not decomposable into on-site terms) and is not a function of differences alone.
+
+Concrete instance: congruence rule, product-shift control
+Setup. 
+N
+=
+5
+N=5, 
+p
+=
+(
+2
+,
+3
+,
+5
+,
+7
+,
+11
+)
+p=(2,3,5,7,11), 
+M
+=
+∏
+k
+p
+k
+=
+2310
+M=∏ 
+k
+​
+ p 
+k
+​
+ =2310, shift control 
+ℓ
+k
+=
+p
+k
++
+M
+=
+(
+2312
+,
+2313
+,
+2315
+,
+2317
+,
+2321
+)
+ℓ 
+k
+​
+ =p 
+k
+​
+ +M=(2312,2313,2315,2317,2321). Rule:
+
+f
+q
+(
+i
+,
+j
+)
+=
+1
+ 
+ℓ
+i
++
+ℓ
+j
+≡
+0
+(
+m
+o
+d
+q
+)
+,
+q
+=
+13.
+f 
+q
+​
+ (i,j)=1 
+ℓ 
+i
+​
+ +ℓ 
+j
+​
+ ≡0(modq)
+​
+ ,q=13.
+Since 
+13
+∤
+M
+=
+2310
+13∤M=2310 (indeed 
+2310
+≡
+9
+(
+m
+o
+d
+13
+)
+2310≡9(mod13)), we have 
+2
+M
+≡
+18
+≡
+5
+(
+m
+o
+d
+13
+)
+≠
+0
+2M≡18≡5(mod13)
+
+=0.
+
+Prime labeling. 
+p
+i
++
+p
+j
+≡
+0
+(
+m
+o
+d
+13
+)
+p 
+i
+​
+ +p 
+j
+​
+ ≡0(mod13) requires 
+p
+i
++
+p
+j
+=
+13
+p 
+i
+​
+ +p 
+j
+​
+ =13 (the only multiple of 13 in range). The unique pair is 
+{
+2
+,
+11
+}
+{2,11}. So
+
+E
+p
+r
+i
+m
+e
+=
+{
+{
+2
+,
+11
+}
+}
+.
+E 
+prime
+​
+ ={{2,11}}.
+Shift control. 
+ℓ
+i
++
+ℓ
+j
+≡
+p
+i
++
+p
+j
++
+5
+(
+m
+o
+d
+13
+)
+ℓ 
+i
+​
+ +ℓ 
+j
+​
+ ≡p 
+i
+​
+ +p 
+j
+​
+ +5(mod13), so the condition is 
+p
+i
++
+p
+j
+≡
+8
+(
+m
+o
+d
+13
+)
+p 
+i
+​
+ +p 
+j
+​
+ ≡8(mod13). Checking the ten pairs, the unique solution is 
+{
+3
+,
+5
+}
+{3,5}. So
+
+E
+s
+h
+i
+f
+t
+=
+{
+{
+3
+,
+5
+}
+}
+.
+E 
+shift
+​
+ ={{3,5}}.
+Consequence. The adjacency matrices 
+A
+q
+(
+p
+)
+A 
+q
+​
+ (p) and 
+A
+q
+(
+ℓ
+)
+A 
+q
+​
+ (ℓ) differ in two entries. For 
+H
+q
+=
+J
+0
+A
+q
+H 
+q
+​
+ =J 
+0
+​
+ A 
+q
+​
+  (or 
+H
+q
+=
+J
+0
+A
+q
++
+∑
+k
+V
+k
+∣
+k
+⟩
+⟨
+k
+∣
+H 
+q
+​
+ =J 
+0
+​
+ A 
+q
+​
+ +∑ 
+k
+​
+ V 
+k
+​
+ ∣k⟩⟨k∣), the spectra differ generically; for 
+V
+k
+=
+0
+V 
+k
+​
+ =0 and 
+J
+0
+≠
+0
+J 
+0
+​
+ 
+
+=0, the prime graph has one edge and the control graph has a different edge, so the spectra are those of two non-isomorphic graphs and are not equal.
+
+Why this is not the on-site triviality. The feature 
+1
+ℓ
+i
++
+ℓ
+j
+≡
+0
+(
+m
+o
+d
+q
+)
+1 
+ℓ 
+i
+​
+ +ℓ 
+j
+​
+ ≡0(modq)
+​
+  cannot be written as 
+a
+(
+ℓ
+i
+)
++
+b
+(
+ℓ
+j
+)
+a(ℓ 
+i
+​
+ )+b(ℓ 
+j
+​
+ ) for any functions 
+a
+,
+b
+a,b (a sum-congruence condition is not separable), so it is a genuine pairwise observation map. The factorization theorem is not violated: it says identical 
+Φ
+q
+Φ 
+q
+​
+  implies identical 
+H
+q
+H 
+q
+​
+ . Here 
+Φ
+q
+(
+p
+)
+≠
+Φ
+q
+(
+ℓ
+)
+Φ 
+q
+​
+ (p)
+
+=Φ 
+q
+​
+ (ℓ), so the two labelings lie in different fibers, and the spectra differ.
+
+Why coprimality failed but congruence succeeds. Coprimality of the shifted labels is an empirical accident at this 
+N
+N (it depends on whether 
+p
+i
+≡
+−
+M
+(
+m
+o
+d
+p
+j
+−
+p
+i
+)
+p 
+i
+​
+ ≡−M(modp 
+j
+​
+ −p 
+i
+​
+ ) for each pair). Congruence modulo an outside prime is not an accident: 
+2
+M
+ 
+mod
+ 
+q
+≠
+0
+2Mmodq
+
+=0 is forced by 
+q
+∤
+M
+q∤M, and the shifted edge set is the preimage of a nonzero residue class, which differs from the unshifted preimage whenever that residue is not in the image of the pairwise-sum map on the prime set. The latter is checkable case by case.
+
+Scope and falsification
+What this establishes. For the specified rule 
+f
+q
+f 
+q
+​
+ , the specified prime set, and the specified product-shift control, the observation maps differ and the effective Hamiltonians differ. This is a falsifiable structural claim of exactly the form the reframing asks for: feature 
+f
+q
+f 
+q
+​
+  distinguishes the prime labeling from the product-shift control at 
+N
+=
+5
+N=5, 
+q
+=
+13
+q=13.
+
+What it does not establish. It does not show that 
+f
+q
+f 
+q
+​
+  distinguishes primes from every admissible control. A control 
+ℓ
+k
+=
+σ
+(
+p
+k
+)
+ℓ 
+k
+​
+ =σ(p 
+k
+​
+ ) for a permutation 
+σ
+σ of residues mod 
+q
+q that maps the solution set to itself would reproduce 
+E
+p
+r
+i
+m
+e
+E 
+prime
+​
+  up to relabeling (and hence be unitarily equivalent, not spectrally distinct). The claim is local to the product shift.
+
+Falsification condition. The claim fails if some admissible labeling in the control class has 
+Φ
+q
+(
+ℓ
+)
+=
+Φ
+q
+(
+p
+)
+Φ 
+q
+​
+ (ℓ)=Φ 
+q
+​
+ (p) for this 
+q
+q and 
+N
+N. For the product shift, the computation above shows it does not.
+
+The remaining research question, restated precisely
+The productive question is now:
+
+For a fixed arithmetic feature class 
+F
+F (congruence rules, coprimality, divisor counts, …) and a fixed admissible control class 
+C
+C, which 
+f
+∈
+F
+f∈F separate the prime labeling from every 
+ℓ
+∈
+C
+ℓ∈C, and which 
+C
+C reproduce 
+Φ
+f
+(
+p
+)
+Φ 
+f
+​
+ (p) for all 
+f
+∈
+F
+f∈F?
+
+The product shift answers the second half for difference-based and (at small 
+N
+N) coprimality-based 
+f
+f, but not for outside-prime congruences. Characterizing the full 
+(
+F
+,
+C
+)
+(F,C) separation table is the actual research program; the factorization result is the invariant that makes the table well-defined.
+
+The continuum WKB enhancement of the earlier construction remains conditional on the lattice-to-continuum map and turning-point analysis of §3 of your note, and is not claimed here.
+
+The user's message is a correction to my previous concrete instance. They point out that my claim of spectral separation was wrong: the two single-edge graphs are isomorphic, hence isospectral. They then provide a corrected spectral witness using a site-anchored diagonal potential D and a trace computation: tr(H_p^3) - tr(H_ell^3) = 3J_0^2(V_1+V_5-V_2-V_3). They also refine the nonemptiness condition and the coprimality criterion.
+
+I need to respond. The user has essentially fully corrected me and provided the complete, falsifiable instance. My job: acknowledge the correction cleanly, accept the trace computation (verify it), and perhaps add value: verify the trace formula, note any subtlety (e.g., is D fixed across labelings? yes), confirm the quantifier distinction, and maybe point out the next step or a caveat.
+
+Let me verify the trace computation. H = D + J A. tr(H^3) = tr(D^3) + 3J tr(D^2 A) + 3J^2 tr(D A^2) + J^3 tr(A^3). tr(D^2 A): D^2 diagonal, A off-diagonal zero diagonal, so zero. tr(A^3) for a single edge graph: A has entries 1 at (a,b),(b,a). A^3: (A^3){aa} = sum_k A{ak}A_{kl}A_{la}. For single edge, paths of length 3 from a to a: a-b-a-b-a, contribution 1. Actually A^3 has diagonal entries? A^2 has (a,a)=1,(b,b)=1. A^3 = A^2 A; (a,a) = sum_k (A^2){ak}A{ka} = (A^2){ab}A{ba}=0 since (A^2)_{ab}=0. So tr A^3=0. Good.
+
+tr(D A^2): D diagonal, A^2 diagonal with 1 at a,b. So tr(D A^2) = V_a + V_b. Coefficient: in (D+JA)^3 = D^3 + J(DA^2+A DA + A^2 D) + J^2(...) wait let's expand properly. (D+JA)^3 = D^3 + J(D^2 A + D A D + A D^2) + J^2(D A^2 + A D A + A^2 D) + J^3 A^3. Trace: tr(D^2 A)=0. tr(D A D)=tr(A D^2)= sum_i A_{ii} D_i^2 =0. tr(D A^2)= sum_i D_i (A^2){ii}=V_a+V_b. tr(A D A)= sum{i,j} A_{ij} D_j A_{ji} = sum over edges (i,j): A_{ij}A_{ji}D_j + ... = for edge (a,b): A_{ab}A_{ba}D_b + A_{ba}A_{ab}D_a = D_b + D_a. So tr(A D A)=V_a+V_b. tr(A^2 D)=V_a+V_b. So total coefficient J^2 * 3(V_a+V_b). Yes: tr H^3 = sum V^3 + 3J^2(V_a+V_b). Correct.
+
+So difference: 3J^2(V_1+V_5 - V_2 - V_3). Correct.
+
+Now, the user asks? Actually the message ends with the corrected concrete result. There's no explicit question, but the implicit ask is to continue. I should acknowledge, verify, and perhaps propose the next step: e.g., what about the general N, or the quantifier distinction, or whether the trace witness is robust. Also I should note that the site-anchored D breaks the permutation symmetry; that's the key resource.
+
+I should also consider: is there any subtlety with the diagonal D being "fixed" — the user emphasizes same D for both labelings. Good.
+
+Potential added value: The trace witness uses odd moment. One could ask whether the spectrum separation is detectable by a simpler observable, or whether the same D works for the quantifier ∀ℓ∃f? Also, note that the trace difference being nonzero is a sufficient but not necessary condition; spectra could differ even if tr H^3 equal (e.g., different higher moments). But that's fine.
+
+Another point: The user's nonemptiness condition E_p ∪ E_ℓ ≠ ∅ iff E_p ≠ E_ℓ given c≠0 and disjointness. Actually since c≠0, E_p and E_ℓ are disjoint (as sets of pairs) because s_ij=0 and s_ij=-c cannot both hold. So E_p ≠ E_ℓ iff not both empty. Correct.
+
+I could also note: the graph isomorphism issue means the spectral separation at the adjacency level requires either non-isomorphic graphs or a symmetry-breaking background. The user's D does the latter.
+
+I should keep the response focused: accept, verify trace, highlight the structural lesson (observation level hierarchy), and propose a concrete next research step. Maybe also mention that the same trace trick generalizes: for a graph with edge set E, tr H^3 = sum V^3 + 3J^2 sum_{edges} (V_a+V_b). So the third moment depends only on the degree-weighted sum of V. For arbitrary graphs, tr H^3 = sum V^3 + 3J^2 sum_i deg(i) V_i + J^3 * (number of triangles)*6? Actually tr A^3 = 6 * number of triangles. So for general graphs, tr H^3 = sum V^3 + 3J^2 sum_i deg(i) V_i + 6J^3 * (#triangles). This could be a useful generalization: the trace witness detects degree-weighted potential differences and triangle counts. That's a nice addition.
+
+Let me check: tr(A^3) = 6 * number of triangles (for simple graph). Yes. And tr(D A^2) = sum_i D_i (A^2){ii} = sum_i V_i deg(i). tr(A D A) = sum{i,j} A_{ij}D_j A_{ji} = sum_{edges} (V_i+V_j) = sum_i deg(i) V_i. So coefficient 3J^2 sum_i deg(i) V_i. Good.
+
+So general formula: tr H^3 = sum V^3 + 3J^2 sum_i deg_i V_i + 6J^3 T, where T = number of triangles. For our single-edge graphs, degrees: in A_p, vertices 1 and 5 have degree 1; in A_ℓ, vertices 2 and 3 have degree 1. So difference = 3J^2(V_1+V_5 - V_2 - V_3). Consistent.
+
+I'll present this generalization as added value.
+
+Also, I should address the quantifier distinction: for singleton control class, feature separation is established. For larger control classes, the ∀ℓ∃f vs ∃f∀ℓ matters. A concrete next step: take C = {p+M, σ(p)} for some permutation, and check.
+
+Let me write a concise but substantive response.
+
+Structure:
+
+Accept correction: isomorphism → isospectral; my spectral claim was wrong. The trace computation is correct (verify).
+
+Generalize the trace witness: tr H^3 formula for arbitrary graph; identifies degree-weighted potential as the separator; triangles enter at J^3.
+
+Note the hierarchy of observation levels is now the right frame; the site-anchored D is the symmetry-breaking resource.
+
+Next step: for the singleton control, the instance is complete. The open question is the quantifier over a larger control class. Propose a concrete C and feature family.
+
+Keep it tight. No need for overly long.
+
+Correction accepted: isomorphism defeats the spectral claim
+The adjacency matrices 
+A
+p
+A 
+p
+​
+  and 
+A
+ℓ
+A 
+ℓ
+​
+  are permutation-similar, so 
+J
+0
+A
+p
+J 
+0
+​
+ A 
+p
+​
+  and 
+J
+0
+A
+ℓ
+J 
+0
+​
+ A 
+ℓ
+​
+  are unitarily equivalent and isospectral for every 
+J
+0
+J 
+0
+​
+ . My inference from matrix separation to spectral separation was invalid, and the distinction you draw between the three observation levels is the right one. The 
+q
+=
+13
+q=13 rule separates features and matrices, not spectra at 
+V
+=
+0
+V=0.
+
+The trace witness checks out, and it generalizes
+For 
+H
+=
+D
++
+J
+0
+A
+H=D+J 
+0
+​
+ A with 
+A
+A the adjacency of a simple graph,
+
+tr
+⁡
+H
+3
+=
+∑
+k
+V
+k
+3
++
+3
+J
+0
+2
+∑
+k
+deg
+⁡
+(
+k
+)
+ 
+V
+k
++
+6
+J
+0
+3
+ 
+T
+,
+trH 
+3
+ = 
+k
+∑
+​
+ V 
+k
+3
+​
+ +3J 
+0
+2
+​
+  
+k
+∑
+​
+ deg(k)V 
+k
+​
+ +6J 
+0
+3
+​
+ T,
+where 
+T
+T is the number of triangles. Derivation: 
+tr
+⁡
+(
+D
+2
+A
+)
+=
+tr
+⁡
+(
+D
+A
+D
+)
+=
+0
+tr(D 
+2
+ A)=tr(DAD)=0 since 
+A
+A is off-diagonal; 
+tr
+⁡
+(
+D
+A
+2
+)
+=
+∑
+k
+V
+k
+deg
+⁡
+(
+k
+)
+tr(DA 
+2
+ )=∑ 
+k
+​
+ V 
+k
+​
+ deg(k); 
+tr
+⁡
+(
+A
+D
+A
+)
+=
+∑
+{
+a
+,
+b
+}
+∈
+E
+(
+V
+a
++
+V
+b
+)
+=
+∑
+k
+deg
+⁡
+(
+k
+)
+V
+k
+tr(ADA)=∑ 
+{a,b}∈E
+​
+ (V 
+a
+​
+ +V 
+b
+​
+ )=∑ 
+k
+​
+ deg(k)V 
+k
+​
+ ; 
+tr
+⁡
+A
+3
+=
+6
+T
+trA 
+3
+ =6T. For a single edge, 
+T
+=
+0
+T=0 and the only nonzero degrees are at the endpoints, recovering
+
+tr
+⁡
+H
+p
+3
+−
+tr
+⁡
+H
+ℓ
+3
+=
+3
+J
+0
+2
+(
+V
+1
++
+V
+5
+−
+V
+2
+−
+V
+3
+)
+.
+trH 
+p
+3
+​
+ −trH 
+ℓ
+3
+​
+ =3J 
+0
+2
+​
+ (V 
+1
+​
+ +V 
+5
+​
+ −V 
+2
+​
+ −V 
+3
+​
+ ).
+So the third moment is sensitive exactly to the degree-weighted potential. The single-edge case isolates it because the graphs have no triangles; in general 
+J
+0
+3
+J 
+0
+3
+​
+  also carries triangle-count information. The sufficient condition 
+J
+0
+≠
+0
+J 
+0
+​
+ 
+
+=0, 
+V
+1
++
+V
+5
+≠
+V
+2
++
+V
+3
+V 
+1
+​
+ +V 
+5
+​
+ 
+
+=V 
+2
+​
+ +V 
+3
+​
+  is correct, and the choice 
+(
+0
+,
+Δ
+,
+2
+Δ
+,
+3
+Δ
+,
+4
+Δ
+)
+(0,Δ,2Δ,3Δ,4Δ) gives 
+3
+J
+0
+2
+Δ
+≠
+0
+3J 
+0
+2
+​
+ Δ
+
+=0.
+
+The structural point is worth stating: 
+D
+D breaks the permutation symmetry that made the two graphs equivalent. The congruence rule changes which sites are paired; the anchored potential makes those sites spectrally distinguishable. Without 
+D
+D, the pairing information is lost to graph isomorphism.
+
+What the corrected instance establishes, precisely
+At 
+N
+=
+5
+N=5, 
+q
+=
+13
+q=13, 
+C
+=
+{
+p
++
+M
+}
+C={p+M}:
+
+Feature level: 
+Φ
+q
+(
+p
+)
+≠
+Φ
+q
+(
+ℓ
+)
+Φ 
+q
+​
+ (p)
+
+=Φ 
+q
+​
+ (ℓ). ✓
+
+Matrix level (fixed site basis): 
+H
+q
+(
+p
+)
+≠
+H
+q
+(
+ℓ
+)
+H 
+q
+​
+ (p)
+
+=H 
+q
+​
+ (ℓ). ✓
+
+Spectral level: isospectral at 
+V
+=
+0
+V=0; separated by any fixed 
+D
+D with 
+V
+1
++
+V
+5
+≠
+V
+2
++
+V
+3
+V 
+1
+​
+ +V 
+5
+​
+ 
+
+=V 
+2
+​
+ +V 
+3
+​
+ . ✓
+
+That is a complete falsifiable entry in the separation table for a singleton control class, with the symmetry-breaking resource explicit.
+
+Where the next step actually is
+For 
+C
+=
+{
+p
++
+M
+}
+C={p+M} the question is closed. The open question is the quantifier over a larger control class:
+
+∀
+ℓ
+∈
+C
+  
+∃
+f
+∈
+F
+:
+ 
+spec
+⁡
+H
+f
+(
+p
+)
+≠
+spec
+⁡
+H
+f
+(
+ℓ
+)
+,
+∀ℓ∈C∃f∈F: specH 
+f
+​
+ (p)
+
+=specH 
+f
+​
+ (ℓ),
+with 
+C
+C containing, say, all composite-preserving shifts 
+p
+k
++
+M
+′
+p 
+k
+​
+ +M 
+′
+  with 
+M
+′
+M 
+′
+  a multiple of 
+∏
+p
+k
+∏p 
+k
+​
+ , plus permutation controls. The trace formula suggests a concrete criterion: for a fixed 
+D
+D, two labelings are spectrally separated at third order iff their degree-weighted potentials differ. So the research question becomes: for which control classes does the sum-congruence rule change the degree-weighted potential relative to the fixed 
+D
+D? That is checkable case by case, and it is the arithmetic-versus-control comparison the program needs.
+
+The continuum WKB enhancement remains conditional and is not claimed here.
+
+The correction is recorded. For the singleton control class \(\mathcal C=\{p+M\}\) the three levels separate once a fixed on-site \(D\) with \(V_1+V_5\neq V_2+V_3\) is supplied. The third-moment formula isolates the degree-weighted potential and confirms the numerical difference \(3J_0^2\Delta\neq0\).
+
+Spectral distinction continues to require that external \(D\). At \(V=0\) the graphs remain isospectral by permutation similarity. The congruence rule selects which sites receive which values of the fixed potential; it does not generate a spectrum that is independent of the choice of \(D\). Any other pairing rule that assigns the same two sites the values \(0\) and \(4\Delta\) produces the identical third moment.
+
+The open quantifier is existential over potentials, not a statement that the arithmetic rule forces separation for every (or for a natural class of) \(D\). The continuum WKB claim remains unaddressed and is correctly set aside.
+
+Next action: exhibit a concrete finite control class \(\mathcal C\) larger than a singleton, together with one fixed \(D\), such that the degree-weighted potential of the congruence labeling differs from that of every \(\ell\in\mathcal C\), and compute the resulting spectra.  
+Owner: proposer of the construction.  
+Metric: an explicit list of the matrices or their third moments showing the inequality, or a counter-example control that matches the weighted sum.
+The user asks for a concrete finite control class 
+C
+C larger than singleton, one fixed 
+D
+D, such that the degree-weighted potential of the congruence labeling differs from that of every 
+ℓ
+∈
+C
+ℓ∈C, and compute resulting spectra (or third moments).
+
+Let me set up.
+
+We have 
+N
+=
+5
+N=5 primes 
+p
+=
+(
+2
+,
+3
+,
+5
+,
+7
+,
+11
+)
+p=(2,3,5,7,11), 
+M
+=
+2310
+M=2310. Congruence rule 
+f
+q
+f 
+q
+​
+  with 
+q
+=
+13
+q=13, edge set 
+E
+p
+=
+{
+{
+1
+,
+5
+}
+}
+E 
+p
+​
+ ={{1,5}} (since 
+p
+1
++
+p
+5
+=
+2
++
+11
+=
+13
+≡
+0
+p 
+1
+​
+ +p 
+5
+​
+ =2+11=13≡0). Degree vector of 
+A
+p
+A 
+p
+​
+ : 
+d
+p
+=
+(
+1
+,
+0
+,
+0
+,
+0
+,
+1
+)
+d 
+p
+​
+ =(1,0,0,0,1).
+
+Degree-weighted potential 
+W
+(
+A
+,
+D
+)
+=
+∑
+k
+deg
+⁡
+A
+(
+k
+)
+V
+k
+W(A,D)=∑ 
+k
+​
+ deg 
+A
+​
+ (k)V 
+k
+​
+ . For 
+A
+p
+A 
+p
+​
+ : 
+W
+p
+=
+V
+1
++
+V
+5
+W 
+p
+​
+ =V 
+1
+​
+ +V 
+5
+​
+ .
+
+For control 
+ℓ
+ℓ, edge set 
+E
+ℓ
+=
+{
+{
+i
+,
+j
+}
+:
+ℓ
+i
++
+ℓ
+j
+≡
+0
+(
+m
+o
+d
+13
+)
+}
+E 
+ℓ
+​
+ ={{i,j}:ℓ 
+i
+​
+ +ℓ 
+j
+​
+ ≡0(mod13)}. Degree vector 
+d
+ℓ
+d 
+ℓ
+​
+ , 
+W
+ℓ
+=
+∑
+k
+deg
+⁡
+ℓ
+(
+k
+)
+V
+k
+W 
+ℓ
+​
+ =∑ 
+k
+​
+ deg 
+ℓ
+​
+ (k)V 
+k
+​
+ .
+
+The user asks for a control class larger than singleton, fixed 
+D
+D, such that 
+W
+ℓ
+≠
+W
+p
+W 
+ℓ
+​
+ 
+
+=W 
+p
+​
+  for every 
+ℓ
+∈
+C
+ℓ∈C.
+
+Let me build a concrete class. Natural choices: shifts 
+ℓ
+k
+=
+p
+k
++
+M
+′
+ℓ 
+k
+​
+ =p 
+k
+​
+ +M 
+′
+  where 
+M
+′
+M 
+′
+  is a multiple of 
+M
+=
+∏
+p
+k
+=
+2310
+M=∏p 
+k
+​
+ =2310. Then pairwise differences preserved, so only congruence modulo outside primes distinguishes.
+
+Take 
+M
+′
+=
+c
+M
+M 
+′
+ =cM for 
+c
+=
+1
+,
+2
+,
+3
+,
+…
+c=1,2,3,…. Actually to get variety, take 
+M
+′
+=
+M
+⋅
+s
+M 
+′
+ =M⋅s for various 
+s
+s.
+
+Compute 
+ℓ
+i
++
+ℓ
+j
+(
+m
+o
+d
+13
+)
+ℓ 
+i
+​
+ +ℓ 
+j
+​
+ (mod13): 
+p
+i
++
+p
+j
++
+2
+M
+s
+p 
+i
+​
+ +p 
+j
+​
+ +2Ms. Since 
+M
+=
+2310
+≡
+9
+(
+m
+o
+d
+13
+)
+M=2310≡9(mod13), 
+2
+M
+≡
+18
+≡
+5
+(
+m
+o
+d
+13
+)
+2M≡18≡5(mod13). So 
+c
+=
+2
+M
+s
+≡
+5
+s
+(
+m
+o
+d
+13
+)
+c=2Ms≡5s(mod13).
+
+Edge set 
+E
+ℓ
+(
+s
+)
+=
+{
+{
+i
+,
+j
+}
+:
+p
+i
++
+p
+j
+≡
+−
+5
+s
+(
+m
+o
+d
+13
+)
+}
+E 
+ℓ
+(s)
+​
+ ={{i,j}:p 
+i
+​
+ +p 
+j
+​
+ ≡−5s(mod13)}.
+
+Compute all pairwise sums 
+p
+i
++
+p
+j
+p 
+i
+​
+ +p 
+j
+​
+ :
+
+Pairs: (1,2)=5, (1,3)=7, (1,4)=9, (1,5)=13≡0, (2,3)=8, (2,4)=10, (2,5)=14≡1, (3,4)=12, (3,5)=16≡3, (4,5)=18≡5.
+
+Sum list mod 13: 5,7,9,0,8,10,1,12,3,5.
+
+So:
+
+Sum ≡ 0: (1,5).
+
+Sum ≡ 1: (2,5).
+
+Sum ≡ 3: (3,5).
+
+Sum ≡ 5: (1,2), (4,5).
+
+Sum ≡ 7: (1,3).
+
+Sum ≡ 8: (2,3).
+
+Sum ≡ 9: (1,4).
+
+Sum ≡ 10: (2,4).
+
+Sum ≡ 12: (3,4).
+
+For control shift 
+s
+s: need 
+p
+i
++
+p
+j
+≡
+−
+5
+s
+(
+m
+o
+d
+13
+)
+p 
+i
+​
+ +p 
+j
+​
+ ≡−5s(mod13), i.e. sum ≡ 
+13
+−
+5
+s
+ 
+mod
+ 
+13
+13−5smod13.
+
+For 
+s
+=
+1
+,
+2
+,
+3
+,
+4
+,
+5
+,
+6
+s=1,2,3,4,5,6: 
+−
+5
+s
+ 
+mod
+ 
+13
+−5smod13 = 8, 3, 11, 6, 1, 9.
+
+s
+=
+1
+s=1: sum ≡ 8 → edge (2,3). Degree vector: d_2=d_3=1, others 0. 
+W
+=
+V
+2
++
+V
+3
+W=V 
+2
+​
+ +V 
+3
+​
+ .
+
+s
+=
+2
+s=2: sum ≡ 3 → edge (3,5). 
+W
+=
+V
+3
++
+V
+5
+W=V 
+3
+​
+ +V 
+5
+​
+ .
+
+s
+=
+3
+s=3: sum ≡ 11 → no pair with sum≡11. Empty graph.
+
+s
+=
+4
+s=4: sum ≡ 6 → no pair. Empty.
+
+s
+=
+5
+s=5: sum ≡ 1 → edge (2,5). 
+W
+=
+V
+2
++
+V
+5
+W=V 
+2
+​
+ +V 
+5
+​
+ .
+
+s
+=
+6
+s=6: sum ≡ 9 → edge (1,4). 
+W
+=
+V
+1
++
+V
+4
+W=V 
+1
+​
+ +V 
+4
+​
+ .
+
+For s=7..12 continue: -5*7=-35≡4; -5*8=-40≡12; -5*9=-45≡7; -5*10=-50≡2; -5*11=-55≡10; -5*12=-60≡5.
+
+s=7: sum≡4 → no pair. Empty.
+
+s=8: sum≡12 → edge (3,4). W=V_3+V_4.
+
+s=9: sum≡7 → edge (1,3). W=V_1+V_3.
+
+s=10: sum≡2 → no pair. Empty.
+
+s=11: sum≡10 → edge (2,4). W=V_2+V_4.
+
+s=12: sum≡5 → edges (1,2),(4,5). W=V_1+V_2+V_4+V_5.
+
+So the control class 
+C
+=
+{
+p
++
+s
+M
+:
+s
+=
+1
+,
+…
+,
+12
+}
+C={p+sM:s=1,…,12} yields distinct degree-weighted potentials 
+W
+ℓ
+W 
+ℓ
+​
+ :
+
+s=1: V2+V3
+
+s=2: V3+V5
+
+s=3: 0 (empty graph, W=0)
+
+s=4: 0
+
+s=5: V2+V5
+
+s=6: V1+V4
+
+s=7: 0
+
+s=8: V3+V4
+
+s=9: V1+V3
+
+s=10: 0
+
+s=11: V2+V4
+
+s=12: V1+V2+V4+V5
+
+Now we need fixed 
+D
+=
+d
+i
+a
+g
+(
+V
+1
+,
+.
+.
+.
+,
+V
+5
+)
+D=diag(V 
+1
+​
+ ,...,V 
+5
+​
+ ) such that 
+W
+p
+=
+V
+1
++
+V
+5
+≠
+W
+ℓ
+W 
+p
+​
+ =V 
+1
+​
+ +V 
+5
+​
+ 
+
+=W 
+ℓ
+​
+  for every 
+ℓ
+∈
+C
+ℓ∈C.
+
+We need 
+V
+1
++
+V
+5
+V 
+1
+​
+ +V 
+5
+​
+  to differ from:
+
+V2+V3
+
+V3+V5
+
+0
+
+V2+V5
+
+V1+V4
+
+V3+V4
+
+V1+V3
+
+V2+V4
+
+V1+V2+V4+V5
+
+Also need 
+V
+1
++
+V
+5
+≠
+0
+V 
+1
+​
+ +V 
+5
+​
+ 
+
+=0 (to differ from empty-graph controls).
+
+Choose 
+V
+=
+(
+0
+,
+Δ
+,
+2
+Δ
+,
+3
+Δ
+,
+4
+Δ
+)
+V=(0,Δ,2Δ,3Δ,4Δ)? Let's check:
+
+V
+1
++
+V
+5
+=
+4
+Δ
+V 
+1
+​
+ +V 
+5
+​
+ =4Δ.
+
+V2+V3 = 3Δ ≠ 4Δ ✓
+
+V3+V5 = 6Δ ≠ 4Δ ✓
+
+0 ≠ 4Δ ✓
+
+V2+V5 = 5Δ ≠ 4Δ ✓
+
+V1+V4 = 3Δ ≠ 4Δ ✓
+
+V3+V4 = 5Δ ≠ 4Δ ✓
+
+V1+V3 = 2Δ ≠ 4Δ ✓
+
+V2+V4 = 4Δ ✗ !!!
+
+That's a collision: V2+V4 = Δ+3Δ = 4Δ = V1+V5. So s=11 control matches.
+
+Need a different D. Let's think.
+
+We want 
+V
+1
++
+V
+5
+V 
+1
+​
+ +V 
+5
+​
+  to be distinct from all the listed sums. Let me choose V with transcendental or algebraically independent values to make it easy. E.g. 
+V
+k
+=
+k
+2
+V 
+k
+​
+ =k 
+2
+  or 
+V
+k
+=
+α
+k
+V 
+k
+​
+ =α 
+k
+  for transcendental 
+α
+α.
+
+Take 
+V
+k
+=
+α
+k
+V 
+k
+​
+ =α 
+k
+  with 
+α
+α transcendental (or just algebraically independent). Then 
+V
+i
++
+V
+j
+≠
+V
+k
++
+V
+l
+V 
+i
+​
+ +V 
+j
+​
+ 
+
+=V 
+k
+​
+ +V 
+l
+​
+  unless 
+{
+i
+,
+j
+}
+=
+{
+k
+,
+l
+}
+{i,j}={k,l}. Also 
+V
+i
++
+V
+j
+=
+0
+V 
+i
+​
+ +V 
+j
+​
+ =0 impossible since all positive.
+
+But we also need to check 
+V
+1
++
+V
+5
+V 
+1
+​
+ +V 
+5
+​
+  against 
+V
+1
++
+V
+2
++
+V
+4
++
+V
+5
+V 
+1
+​
+ +V 
+2
+​
+ +V 
+4
+​
+ +V 
+5
+​
+  (s=12). That's 
+V
+1
++
+V
+5
+V 
+1
+​
+ +V 
+5
+​
+  plus positive 
+V
+2
++
+V
+4
+V 
+2
+​
+ +V 
+4
+​
+ , so different. ✓
+
+So 
+V
+k
+=
+α
+k
+V 
+k
+​
+ =α 
+k
+  with 
+α
+>
+1
+α>1 transcendental works. E.g. 
+α
+=
+2
+α=2: is 
+2
+1
++
+2
+5
+=
+2
++
+32
+=
+34
+2 
+1
+ +2 
+5
+ =2+32=34? Check against V2+V3=4+8=12, V3+V5=8+32=40, 0, V2+V5=4+32=36, V1+V4=2+16=18, V3+V4=8+16=24, V1+V3=2+8=10, V2+V4=4+16=20. All distinct from 34. ✓ And 34 ≠ 0. ✓ And V1+V2+V4+V5 = 2+4+16+32=54 ≠ 34 ✓.
+
+Actually with α=2: V=(2,4,8,16,32). 
+V
+1
++
+V
+5
+=
+34
+V 
+1
+​
+ +V 
+5
+​
+ =34. All listed values: 12, 40, 0, 36, 18, 24, 10, 20, 54. All distinct from 34. ✓
+
+Great, 
+D
+=
+d
+i
+a
+g
+(
+2
+,
+4
+,
+8
+,
+16
+,
+32
+)
+D=diag(2,4,8,16,32) works.
+
+But wait — do we need to check that the degree-weighted potentials are the only thing? The metric says "the degree-weighted potential of the congruence labeling differs from that of every 
+ℓ
+∈
+C
+ℓ∈C, and compute the resulting spectra." Third moment difference is 
+3
+J
+0
+2
+(
+W
+p
+−
+W
+ℓ
+)
+3J 
+0
+2
+​
+ (W 
+p
+​
+ −W 
+ℓ
+​
+ ) plus 
+6
+J
+0
+3
+(
+T
+p
+−
+T
+ℓ
+)
+6J 
+0
+3
+​
+ (T 
+p
+​
+ −T 
+ℓ
+​
+ ) for triangles. Single-edge graphs have no triangles, so 
+T
+=
+0
+T=0 for all. Empty graphs also T=0. So third moment differs exactly when 
+W
+p
+≠
+W
+ℓ
+W 
+p
+​
+ 
+
+=W 
+ℓ
+​
+ , given 
+J
+0
+≠
+0
+J 
+0
+​
+ 
+
+=0. ✓
+
+Wait, but for the s=12 case, edges are (1,2) and (4,5). These are disjoint edges so no triangle. ✓
+
+So all controls give 
+T
+ℓ
+=
+0
+T 
+ℓ
+​
+ =0, 
+T
+p
+=
+0
+T 
+p
+​
+ =0, third-moment difference = 
+3
+J
+0
+2
+(
+W
+p
+−
+W
+ℓ
+)
+=
+3
+J
+0
+2
+⋅
+(
+34
+−
+W
+ℓ
+)
+3J 
+0
+2
+​
+ (W 
+p
+​
+ −W 
+ℓ
+​
+ )=3J 
+0
+2
+​
+ ⋅(34−W 
+ℓ
+​
+ ).
+
+Values:
+
+s=1: 34-12=22, ×3J² = 66J²
+
+s=2: 34-40=-6 → -18J²
+
+s=3,4,7,10: 34-0=34 → 102J²
+
+s=5: 34-36=-2 → -6J²
+
+s=6: 34-18=16 → 48J²
+
+s=8: 34-24=10 → 30J²
+
+s=9: 34-10=24 → 72J²
+
+s=11: 34-20=14 → 42J²
+
+s=12: 34-54=-20 → -60J²
+
+All nonzero. ✓ Spectra differ.
+
+Now compute spectra. For each graph, 
+H
+=
+D
++
+J
+0
+A
+H=D+J 
+0
+​
+ A. Single-edge graphs: 5×5 block-diagonal with D's at two vertices coupled.
+
+For edge {a,b} with values 
+V
+a
+,
+V
+b
+V 
+a
+​
+ ,V 
+b
+​
+ : 2×2 block 
+(
+V
+a
+J
+0
+J
+0
+V
+b
+)
+( 
+V 
+a
+​
+ 
+J 
+0
+​
+ 
+​
+  
+J 
+0
+​
+ 
+V 
+b
+​
+ 
+​
+ ) has eigenvalues 
+V
+a
++
+V
+b
+2
+±
+(
+(
+V
+a
+−
+V
+b
+)
+/
+2
+)
+2
++
+J
+0
+2
+2
+V 
+a
+​
+ +V 
+b
+​
+ 
+​
+ ± 
+((V 
+a
+​
+ −V 
+b
+​
+ )/2) 
+2
+ +J 
+0
+2
+​
+ 
+​
+ . The other three diagonal entries are 
+V
+c
+,
+V
+d
+,
+V
+e
+V 
+c
+​
+ ,V 
+d
+​
+ ,V 
+e
+​
+ .
+
+Empty graph: just diag(V_1,...,V_5) = (2,4,8,16,32).
+
+Case 
+p
+p: edge {1,5}, 
+V
+1
+=
+2
+,
+V
+5
+=
+32
+V 
+1
+​
+ =2,V 
+5
+​
+ =32. Block eigenvalues: 
+(
+2
++
+32
+)
+/
+2
+±
+(
+30
+/
+2
+)
+2
++
+J
+2
+=
+17
+±
+225
++
+J
+2
+(2+32)/2± 
+(30/2) 
+2
+ +J 
+2
+ 
+​
+ =17± 
+225+J 
+2
+ 
+​
+ . Other eigenvalues: 
+V
+2
+=
+4
+,
+V
+3
+=
+8
+,
+V
+4
+=
+16
+V 
+2
+​
+ =4,V 
+3
+​
+ =8,V 
+4
+​
+ =16.
+
+So 
+s
+p
+e
+c
+(
+H
+p
+)
+=
+{
+4
+,
+8
+,
+16
+,
+17
+−
+225
++
+J
+2
+,
+17
++
+225
++
+J
+2
+}
+spec(H 
+p
+​
+ )={4,8,16,17− 
+225+J 
+2
+ 
+​
+ ,17+ 
+225+J 
+2
+ 
+​
+ }.
+
+Case s=1: edge {2,3}, V_2=4, V_3=8. Block: 
+6
+±
+4
++
+J
+2
+6± 
+4+J 
+2
+ 
+​
+ . Others: 2, 16, 32.
+s
+p
+e
+c
+=
+{
+2
+,
+16
+,
+32
+,
+6
+−
+4
++
+J
+2
+,
+6
++
+4
++
+J
+2
+}
+spec={2,16,32,6− 
+4+J 
+2
+ 
+​
+ ,6+ 
+4+J 
+2
+ 
+​
+ }.
+
+Case s=2: edge {3,5}, V_3=8, V_5=32. Block: 
+20
+±
+144
++
+J
+2
+20± 
+144+J 
+2
+ 
+​
+ . Others: 2, 4, 16.
+s
+p
+e
+c
+=
+{
+2
+,
+4
+,
+16
+,
+20
+−
+144
++
+J
+2
+,
+20
++
+144
++
+J
+2
+}
+spec={2,4,16,20− 
+144+J 
+2
+ 
+​
+ ,20+ 
+144+J 
+2
+ 
+​
+ }.
+
+Case s=3,4,7,10: empty graph, spec = {2,4,8,16,32}.
+
+Case s=5: edge {2,5}, V_2=4, V_5=32. Block: 
+18
+±
+196
++
+J
+2
+18± 
+196+J 
+2
+ 
+​
+ . Others: 2, 8, 16.
+s
+p
+e
+c
+=
+{
+2
+,
+8
+,
+16
+,
+18
+−
+196
++
+J
+2
+,
+18
++
+196
++
+J
+2
+}
+spec={2,8,16,18− 
+196+J 
+2
+ 
+​
+ ,18+ 
+196+J 
+2
+ 
+​
+ }.
+
+Case s=6: edge {1,4}, V_1=2, V_4=16. Block: 
+9
+±
+49
++
+J
+2
+9± 
+49+J 
+2
+ 
+​
+ . Others: 4, 8, 32.
+s
+p
+e
+c
+=
+{
+4
+,
+8
+,
+32
+,
+9
+−
+49
++
+J
+2
+,
+9
++
+49
++
+J
+2
+}
+spec={4,8,32,9− 
+49+J 
+2
+ 
+​
+ ,9+ 
+49+J 
+2
+ 
+​
+ }.
+
+Case s=8: edge {3,4}, V_3=8, V_4=16. Block: 
+12
+±
+16
++
+J
+2
+12± 
+16+J 
+2
+ 
+​
+ . Others: 2, 4, 32.
+s
+p
+e
+c
+=
+{
+2
+,
+4
+,
+32
+,
+12
+−
+16
++
+J
+2
+,
+12
++
+16
++
+J
+2
+}
+spec={2,4,32,12− 
+16+J 
+2
+ 
+​
+ ,12+ 
+16+J 
+2
+ 
+​
+ }.
+
+Case s=9: edge {1,3}, V_1=2, V_3=8. Block: 
+5
+±
+9
++
+J
+2
+5± 
+9+J 
+2
+ 
+​
+ . Others: 4, 16, 32.
+s
+p
+e
+c
+=
+{
+4
+,
+16
+,
+32
+,
+5
+−
+9
++
+J
+2
+,
+5
++
+9
++
+J
+2
+}
+spec={4,16,32,5− 
+9+J 
+2
+ 
+​
+ ,5+ 
+9+J 
+2
+ 
+​
+ }.
+
+Case s=11: edge {2,4}, V_2=4, V_4=16. Block: 
+10
+±
+36
++
+J
+2
+10± 
+36+J 
+2
+ 
+​
+ . Others: 2, 8, 32.
+s
+p
+e
+c
+=
+{
+2
+,
+8
+,
+32
+,
+10
+−
+36
++
+J
+2
+,
+10
++
+36
++
+J
+2
+}
+spec={2,8,32,10− 
+36+J 
+2
+ 
+​
+ ,10+ 
+36+J 
+2
+ 
+​
+ }.
+
+Case s=12: edges {1,2} and {4,5}. Disjoint. Block diag 2×2's:
+
+{1,2}: V_1=2, V_2=4. Eigenvalues 
+3
+±
+1
++
+J
+2
+3± 
+1+J 
+2
+ 
+​
+ .
+
+{4,5}: V_4=16, V_5=32. Eigenvalues 
+24
+±
+64
++
+J
+2
+24± 
+64+J 
+2
+ 
+​
+ .
+
+V_3=8 alone.
+s
+p
+e
+c
+=
+{
+8
+,
+3
+−
+1
++
+J
+2
+,
+3
++
+1
++
+J
+2
+,
+24
+−
+64
++
+J
+2
+,
+24
++
+64
++
+J
+2
+}
+spec={8,3− 
+1+J 
+2
+ 
+​
+ ,3+ 
+1+J 
+2
+ 
+​
+ ,24− 
+64+J 
+2
+ 
+​
+ ,24+ 
+64+J 
+2
+ 
+​
+ }.
+
+All distinct from spec(H_p) = {4,8,16, 17±√(225+J²)}.
+
+Check: none of the other spectra contains 17±√(225+J²)? Let's check each:
+
+s=1: {2,16,32, 6±√(4+J²)}. 17+√(225+J²) > 17+15=32 and 16+? No, max is 32. 17+√(225+J²) ≥ 32 with equality only at J=0. At J>0 it's >32. And 17-√(225+J²) < 17-15=2, so <2. Not in {2,16,32}. ✓
+
+etc. Given the third moment differs, spectra differ — that's already proven. But listing suffices.
+
+Also H_p includes 4, 8, 16 which some controls also have — but the full multiset differs (third moment guarantees this).
+
+Good. Now let me also note the metric says: "an explicit list of the matrices or their third moments showing the inequality, or a counter-example control that matches the weighted sum." So I need to show the inequality for every member. Third moment difference list above works.
+
+But wait — need to double check no other controls have same edge set as p (single-edge {1,5}). Looking at the map: which s gives sum ≡ 0? That's the prime labeling itself. For s in 1..12, -5s ≡ 0 mod 13 requires s ≡ 0, so s=13 only (or s=0). Not in our class. ✓
+
+Also need to double-check none of the composite controls produce a graph that happens to be isomorphic to 
+A
+p
+A 
+p
+​
+  with an isomorphism preserving D. Since third moments differ, spectra differ, so no isomorphism preserving D exists. Good — actually third-moment difference proves spectral difference directly, no need to consider isomorphism.
+
+But careful: the third moment formula was 
+∑
+V
+k
+3
++
+3
+J
+0
+2
+∑
+deg
+⁡
+(
+k
+)
+V
+k
++
+6
+J
+0
+3
+T
+∑V 
+k
+3
+​
+ +3J 
+0
+2
+​
+ ∑deg(k)V 
+k
+​
+ +6J 
+0
+3
+​
+ T. The first term 
+∑
+V
+k
+3
+∑V 
+k
+3
+​
+  is the same for all graphs (same D). The last term is zero for all (no triangles). So difference = 
+3
+J
+0
+2
+(
+W
+p
+−
+W
+ℓ
+)
+3J 
+0
+2
+​
+ (W 
+p
+​
+ −W 
+ℓ
+​
+ ). ✓
+
+One more check: s=12 edges (1,2) and (4,5). Triangle? No shared vertex, so no triangle. ✓ Good.
+
+Also verify the s=5 case: sum ≡ 1, pair (2,5). 
+p
+2
++
+p
+5
+=
+3
++
+11
+=
+14
+≡
+1
+p 
+2
+​
+ +p 
+5
+​
+ =3+11=14≡1. ✓
+
+s=2: sum ≡ 3, pair (3,5): 
+5
++
+11
+=
+16
+≡
+3
+5+11=16≡3. ✓
+
+s=8: sum ≡ 12, pair (3,4): 
+5
++
+7
+=
+12
+5+7=12. ✓
+
+s=9: sum ≡ 7, pair (1,3): 
+2
++
+5
+=
+7
+2+5=7. ✓
+
+s=11: sum ≡ 10, pair (2,4): 
+3
++
+7
+=
+10
+3+7=10. ✓
+
+s=6: sum ≡ 9, pair (1,4): 
+2
++
+7
+=
+9
+2+7=9. ✓
+
+s=1: sum ≡ 8, pair (2,3): 
+3
++
+5
+=
+8
+3+5=8. ✓
+
+Great.
+
+Now also need 
+J
+0
+≠
+0
+J 
+0
+​
+ 
+
+=0, Δ irrelevant since I'm using 2^k values.
+
+Let me structure the answer.
+
+Also I should acknowledge the correct framing: the existential is over D, and I'm providing an explicit D.
+
+Actually the user's framing was:
+
+"The open quantifier is existential over potentials, not a statement that the arithmetic rule forces separation for every D."
+
+"Next action: exhibit a concrete finite control class 
+C
+C larger than a singleton, together with one fixed 
+D
+D, such that the degree-weighted potential of the congruence labeling differs from that of every 
+ℓ
+∈
+C
+ℓ∈C, and compute the resulting spectra."
+
+Yes. Let me deliver.
+
+I might also note a subtlety: the user's prior message emphasized that "any other pairing rule that assigns the same two sites the values 0 and 4Δ produces the identical third moment." Right, so third moment only sees W. For the control class here, W is different for each so we're fine, but the third moment does not uniquely determine spectra. I'm showing W differs which via third moment proves spectra differ.
+
+Let me also present the matrix listing briefly for a couple of examples, and spectra for all.
+
+Let me lay out the answer:
+
+Setup: 
+D
+=
+d
+i
+a
+g
+(
+2
+,
+4
+,
+8
+,
+16
+,
+32
+)
+D=diag(2,4,8,16,32), 
+J
+0
+≠
+0
+J 
+0
+​
+ 
+
+=0, 
+q
+=
+13
+q=13, 
+p
+=
+(
+2
+,
+3
+,
+5
+,
+7
+,
+11
+)
+p=(2,3,5,7,11), 
+M
+=
+2310
+M=2310.
+
+Control class 
+C
+=
+{
+p
++
+s
+M
+:
+s
+=
+1
+,
+2
+,
+…
+,
+12
+}
+C={p+sM:s=1,2,…,12} (or maybe a larger one up to s=13? s=13 gives shift 2M13 ≡ 0 mod 13, so edges same as p — actually is that true? 2M13 ≡ 0, so edges {i,j}: p_i+p_j≡0, same as p. Hmm, so s=13 would duplicate. Exclude, or note.)
+
+Actually wait, I should double check: for s=13, 
+2
+M
+⋅
+13
+≡
+0
+(
+m
+o
+d
+13
+)
+2M⋅13≡0(mod13)? Yes trivially. So 
+E
+ℓ
+(
+13
+)
+=
+{
+{
+i
+,
+j
+}
+:
+p
+i
++
+p
+j
+≡
+0
+}
+=
+E
+p
+E 
+ℓ
+(13)
+​
+ ={{i,j}:p 
+i
+​
+ +p 
+j
+​
+ ≡0}=E 
+p
+​
+ . Same graph, same W. So exclude s=13. Class of 12 controls is finite and clean.
+
+But is s=13 admitted? It's a multiple of M, so yes. Hmm, the control class should be well-defined. Let me restrict to 
+s
+∈
+{
+1
+,
+.
+.
+.
+,
+12
+}
+s∈{1,...,12}. That's a clean finite control class.
+
+Tabulate 
+E
+ℓ
+(
+s
+)
+E 
+ℓ
+(s)
+​
+ , degree vectors, W.
+
+Show W_p = 34, W_ℓ list, all distinct.
+
+Third moment difference = 3J²(34 - W_ℓ), list values.
+
+Compute spectra for each.
+
+Note the caveat: this is one D. Different D could collapse some distinctions (as noted, e.g., the s=11 case with the earlier 
+Δ
+Δ choice collided). With 
+D
+=
+(
+2
+,
+4
+,
+8
+,
+16
+,
+32
+)
+D=(2,4,8,16,32) all separations hold.
+
+Also worth noting: the s=11 case collided with the earlier 
+Δ
+Δ-linear D; the 2^k D separates it. That's a nice concrete illustration that the existential over D matters.
+
+Let me write it up clearly.
+
+Actually, I realize I should double-check whether "s=13" or higher matters. Since the user asks for a finite control class larger than singleton, s ∈ {1,...,12} is a natural 12-element class. Good.
+
+Let me also present matrices. For 
+A
+p
+A 
+p
+​
+ : edge {1,5}. For each s, adjacency matrix. Maybe list just the edge sets and degree vectors, and the resulting spectra — the user asked for "explicit list of the matrices or their third moments." I'll give third moments explicitly and spectra.
+
+Let me verify one third moment by direct computation for sanity: 
+H
+p
+=
+D
++
+J
+0
+A
+p
+H 
+p
+​
+ =D+J 
+0
+​
+ A 
+p
+​
+  with D = diag(2,4,8,16,32), A_p = edge {1,5}.
+
+t
+r
+H
+p
+3
+trH 
+p
+3
+​
+  — formula gives 
+∑
+V
+k
+3
++
+3
+J
+0
+2
+(
+V
+1
++
+V
+5
+)
+=
+8
++
+64
++
+512
++
+4096
++
+32768
++
+3
+J
+2
+(
+34
+)
+∑V 
+k
+3
+​
+ +3J 
+0
+2
+​
+ (V 
+1
+​
+ +V 
+5
+​
+ )=8+64+512+4096+32768+3J 
+2
+ (34).
+
+Sum of cubes: 
+2
+3
++
+4
+3
++
+8
+3
++
+16
+3
++
+32
+3
+=
+8
++
+64
++
+512
++
+4096
++
+32768
+=
+37448
+2 
+3
+ +4 
+3
+ +8 
+3
+ +16 
+3
+ +32 
+3
+ =8+64+512+4096+32768=37448.
+
+So 
+t
+r
+H
+p
+3
+=
+37448
++
+102
+J
+2
+trH 
+p
+3
+​
+ =37448+102J 
+2
+ .
+
+For s=3 (empty graph): 
+t
+r
+=
+37448
++
+0
+=
+37448
+tr=37448+0=37448. Difference 
+102
+J
+2
+102J 
+2
+  = 
+3
+J
+2
+⋅
+34
+3J 
+2
+ ⋅34 ✓.
+
+Good.
+
+Also verify s=12: W = V_1+V_2+V_4+V_5 = 2+4+16+32 = 54. diff = 3J²(34-54) = -60J². ✓
+
+Let me write up. I'll also note the spectrum checks by third moment: e.g., sum of cubes of eigenvalues equals trace of cube.
+
+Additionally, I could mention that the third moment alone doesn't determine spectrum but does guarantee difference (if third moment differs, spectra differ). This is exactly what we use.
+
+One more thing: I want to acknowledge the correction about the 
+V
+=
+0
+V=0 case and the anchoring role of D. Also mention the s=11 collision under the previous D=(0,Δ,2Δ,3Δ,4Δ) as illustration of D-dependence.
+
+Let me write the answer.
+
+Also I should be careful: the user's last message ended with essentially "Owner: proposer of the construction." — meaning I (the proposer) need to do this. Yes, I am the proposer here.
+
+Let me draft.
+
+Actually let me double check the s=12 case again — edges {1,2} and {4,5}. Is there any triple? {1,2,4,5} — pairs are {1,2}, {4,5}; no edges between them. So no triangles. ✓
+
+Also degree vector: 
+d
+ℓ
+(
+12
+)
+=
+(
+1
+,
+1
+,
+0
+,
+1
+,
+1
+)
+d 
+ℓ
+(12)
+​
+ =(1,1,0,1,1). W = V_1+V_2+V_4+V_5 = 2+4+16+32 = 54. ✓
+
+Great.
+
+Also, I should confirm the control class is genuinely a set of labeled configurations (per §1 of the prior message, 
+ℓ
+∈
+L
+ℓ∈L). Yes, 
+ℓ
+k
+(
+s
+)
+=
+p
+k
++
+s
+M
+ℓ 
+k
+(s)
+​
+ =p 
+k
+​
+ +sM is a tuple of integers.
+
+One subtlety: are these admissible? The user's prior discussion treated admissibility loosely; I'll say "admissible in the sense of the shift family, with the shift preserving all pairwise differences."
+
+Alright, writing.
+
+Also, I want to add the spectra explicitly and compare.
+
+For 
+H
+p
+H 
+p
+​
+ : 
+{
+4
+,
+8
+,
+16
+,
+17
+−
+225
++
+J
+2
+,
+17
++
+225
++
+J
+2
+}
+{4,8,16,17− 
+225+J 
+2
+ 
+​
+ ,17+ 
+225+J 
+2
+ 
+​
+ }.
+
+For empty: 
+{
+2
+,
+4
+,
+8
+,
+16
+,
+32
+}
+{2,4,8,16,32}.
+
+Check s=3 spectrum vs p spectrum: has 2 and 32 which p doesn't; p has 17±√(225+J²) which empty doesn't (unless J²=... solve 17-√(225+J²)=2 ⟹ √(225+J²)=15 ⟹ J=0, but J≠0). ✓
+
+For s=1: 
+{
+2
+,
+16
+,
+32
+,
+6
+−
+4
++
+J
+2
+,
+6
++
+4
++
+J
+2
+}
+{2,16,32,6− 
+4+J 
+2
+ 
+​
+ ,6+ 
+4+J 
+2
+ 
+​
+ }. Compare to p: p has 4,8,17±√(225+J²). s=1 has 2,16,32,6±√(4+J²). For equality would need {4,8,17±√(225+J²)} = {2,16,32,6±√(4+J²)}, but 17+√(225+J²) is large (≥32 at J=0, >32 at J>0), while s=1 max is 32 except 6+√(4+J²) ≤ 32 when J² ≤ 676-4=672, so at small J. Hmm, let me just rely on third moment. Sum of cubes of p's eigenvalues: 37448 + 102J². For s=1: 37448 + 3J²(12) = 37448+36J². Different for J≠0. ✓
+
+So all spectra distinct by third moment. Good enough — the metric says "explicit list of matrices or their third moments showing the inequality." Third moments suffice.
+
+I'll present both: third moments (rigorous) plus spectra (illustrative).
+
+Write up.
+
+Concrete multi-element control class with fixed 
+D
+D
+1. Setup
+Fix 
+N
+=
+5
+N=5, 
+p
+=
+(
+2
+,
+3
+,
+5
+,
+7
+,
+11
+)
+p=(2,3,5,7,11), 
+M
+=
+∏
+k
+p
+k
+=
+2310
+M=∏ 
+k
+​
+ p 
+k
+​
+ =2310, 
+q
+=
+13
+q=13, 
+J
+0
+≠
+0
+J 
+0
+​
+ 
+
+=0. The prime labeling's congruence edges satisfy 
+p
+i
++
+p
+j
+≡
+0
+(
+m
+o
+d
+13
+)
+p 
+i
+​
+ +p 
+j
+​
+ ≡0(mod13), which forces 
+p
+i
++
+p
+j
+=
+13
+p 
+i
+​
+ +p 
+j
+​
+ =13 (the only multiple of 13 in range). Unique edge: 
+{
+1
+,
+5
+}
+{1,5}, so 
+W
+p
+=
+V
+1
++
+V
+5
+W 
+p
+​
+ =V 
+1
+​
+ +V 
+5
+​
+ .
+
+Define the control class
+
+C
+=
+{
+ℓ
+(
+s
+)
+,
+  
+s
+=
+1
+,
+…
+,
+12
+}
+,
+ℓ
+k
+(
+s
+)
+=
+p
+k
++
+s
+M
+.
+C={ℓ 
+(s)
+ ,s=1,…,12},ℓ 
+k
+(s)
+​
+ =p 
+k
+​
+ +sM.
+Every member preserves all pairwise differences 
+p
+j
+−
+p
+i
+p 
+j
+​
+ −p 
+i
+​
+  (since 
+s
+M
+sM cancels), so it defeats every rule 
+f
+(
+ℓ
+i
+−
+ℓ
+j
+)
+f(ℓ 
+i
+​
+ −ℓ 
+j
+​
+ ) and every shift-based rule that is a function of differences. It is a genuinely non-singleton class: 12 distinct labelings.
+
+Fixed on-site potential. Take
+
+D
+=
+diag
+⁡
+(
+2
+,
+4
+,
+8
+,
+16
+,
+32
+)
+,
+V
+k
+=
+2
+k
+.
+D=diag(2,4,8,16,32),V 
+k
+​
+ =2 
+k
+ .
+The choice is made to separate the pairwise sums that appear in the table below; I will flag below where the earlier linear-
+D
+D choice failed.
+
+2. Edge sets and degree-weighted potentials
+Compute 
+2
+M
+⋅
+s
+≡
+10
+s
+≡
+−
+3
+s
+(
+m
+o
+d
+13
+)
+2M⋅s≡10s≡−3s(mod13) (since 
+M
+=
+2310
+≡
+9
+M=2310≡9, 
+2
+M
+≡
+18
+≡
+5
+2M≡18≡5, so 
+2
+M
+s
+≡
+5
+s
+2Ms≡5s). The control edge set is 
+E
+ℓ
+(
+s
+)
+=
+{
+{
+i
+,
+j
+}
+:
+p
+i
++
+p
+j
+≡
+−
+5
+s
+(
+m
+o
+d
+13
+)
+}
+E 
+ℓ
+(s)
+​
+ ={{i,j}:p 
+i
+​
+ +p 
+j
+​
+ ≡−5s(mod13)}. The pairwise prime sums mod 13 are
+
+{
+5
+,
+7
+,
+9
+,
+0
+,
+8
+,
+10
+,
+1
+,
+12
+,
+3
+,
+5
+}
+for pairs 
+(
+1
+,
+2
+)
+,
+(
+1
+,
+3
+)
+,
+(
+1
+,
+4
+)
+,
+(
+1
+,
+5
+)
+,
+(
+2
+,
+3
+)
+,
+(
+2
+,
+4
+)
+,
+(
+2
+,
+5
+)
+,
+(
+3
+,
+4
+)
+,
+(
+3
+,
+5
+)
+,
+(
+4
+,
+5
+)
+.
+{5,7,9,0,8,10,1,12,3,5}for pairs (1,2),(1,3),(1,4),(1,5),(2,3),(2,4),(2,5),(3,4),(3,5),(4,5).
+s
+s	residue 
+−
+5
+s
+ 
+mod
+ 
+13
+−5smod13	edges 
+E
+ℓ
+(
+s
+)
+E 
+ℓ
+(s)
+​
+ 	
+W
+ℓ
+=
+∑
+k
+deg
+⁡
+(
+k
+)
+V
+k
+W 
+ℓ
+​
+ =∑ 
+k
+​
+ deg(k)V 
+k
+​
+ 	
+W
+p
+−
+W
+ℓ
+W 
+p
+​
+ −W 
+ℓ
+​
+ 
+— (prime)	0	
+{
+1
+,
+5
+}
+{1,5}	
+V
+1
++
+V
+5
+=
+34
+V 
+1
+​
+ +V 
+5
+​
+ =34	0
+1	8	
+{
+2
+,
+3
+}
+{2,3}	
+V
+2
++
+V
+3
+=
+12
+V 
+2
+​
+ +V 
+3
+​
+ =12	22
+2	3	
+{
+3
+,
+5
+}
+{3,5}	
+V
+3
++
+V
+5
+=
+40
+V 
+3
+​
+ +V 
+5
+​
+ =40	
+−
+6
+−6
+3	11	
+∅
+∅	0	34
+4	6	
+∅
+∅	0	34
+5	1	
+{
+2
+,
+5
+}
+{2,5}	
+V
+2
++
+V
+5
+=
+36
+V 
+2
+​
+ +V 
+5
+​
+ =36	
+−
+2
+−2
+6	9	
+{
+1
+,
+4
+}
+{1,4}	
+V
+1
++
+V
+4
+=
+18
+V 
+1
+​
+ +V 
+4
+​
+ =18	16
+7	4	
+∅
+∅	0	34
+8	12	
+{
+3
+,
+4
+}
+{3,4}	
+V
+3
++
+V
+4
+=
+24
+V 
+3
+​
+ +V 
+4
+​
+ =24	10
+9	7	
+{
+1
+,
+3
+}
+{1,3}	
+V
+1
++
+V
+3
+=
+10
+V 
+1
+​
+ +V 
+3
+​
+ =10	24
+10	2	
+∅
+∅	0	34
+11	10	
+{
+2
+,
+4
+}
+{2,4}	
+V
+2
++
+V
+4
+=
+20
+V 
+2
+​
+ +V 
+4
+​
+ =20	14
+12	5	
+{
+1
+,
+2
+}
+,
+{
+4
+,
+5
+}
+{1,2},{4,5}	
+V
+1
++
+V
+2
++
+V
+4
++
+V
+5
+=
+54
+V 
+1
+​
+ +V 
+2
+​
+ +V 
+4
+​
+ +V 
+5
+​
+ =54	
+−
+20
+−20
+Every entry in the rightmost column is nonzero. (The 
+s
+=
+13
+s=13 member would have residue 0 and duplicate 
+A
+p
+A 
+p
+​
+ ; it is excluded from 
+C
+C.)
+
+Why this 
+D
+D and not the linear one. With 
+V
+k
+=
+k
+Δ
+V 
+k
+​
+ =kΔ the 
+s
+=
+11
+s=11 control gives 
+V
+2
++
+V
+4
+=
+4
+Δ
+=
+V
+1
++
+V
+5
+V 
+2
+​
+ +V 
+4
+​
+ =4Δ=V 
+1
+​
+ +V 
+5
+​
+ , a collision. With 
+V
+k
+=
+2
+k
+V 
+k
+​
+ =2 
+k
+  all nine distinct sums are distinct from 34. This is exactly the existential-over-
+D
+D point: the arithmetic rule does not force separation for every 
+D
+D, but a single fixed 
+D
+D separates the whole class.
+
+3. Third-moment inequality for every control
+For any simple graph on 5 vertices, 
+tr
+⁡
+(
+D
++
+J
+0
+A
+)
+3
+=
+∑
+k
+V
+k
+3
++
+3
+J
+0
+2
+∑
+k
+deg
+⁡
+(
+k
+)
+V
+k
++
+6
+J
+0
+3
+T
+tr(D+J 
+0
+​
+ A) 
+3
+ =∑ 
+k
+​
+ V 
+k
+3
+​
+ +3J 
+0
+2
+​
+ ∑ 
+k
+​
+ deg(k)V 
+k
+​
+ +6J 
+0
+3
+​
+ T, and every graph in this class is triangle-free (
+T
+=
+0
+T=0). Hence
+
+tr
+⁡
+H
+p
+3
+−
+tr
+⁡
+H
+ℓ
+3
+=
+3
+J
+0
+2
+ 
+(
+W
+p
+−
+W
+ℓ
+)
+.
+trH 
+p
+3
+​
+ −trH 
+ℓ
+3
+​
+ =3J 
+0
+2
+​
+ (W 
+p
+​
+ −W 
+ℓ
+​
+ ).
+With 
+∑
+k
+V
+k
+3
+=
+37448
+∑ 
+k
+​
+ V 
+k
+3
+​
+ =37448:
+
+tr
+⁡
+H
+p
+3
+−
+tr
+⁡
+H
+ℓ
+(
+s
+)
+ 
+3
+=
+3
+J
+0
+2
+⋅
+{
+22
+,
+s
+=
+1
+−
+6
+,
+s
+=
+2
+34
+,
+s
+∈
+{
+3
+,
+4
+,
+7
+,
+10
+}
+−
+2
+,
+s
+=
+5
+16
+,
+s
+=
+6
+10
+,
+s
+=
+8
+24
+,
+s
+=
+9
+14
+,
+s
+=
+11
+−
+20
+,
+s
+=
+12
+trH 
+p
+3
+​
+ −trH 
+ℓ
+(s)3
+​
+ =3J 
+0
+2
+​
+ ⋅ 
+⎩
+⎨
+⎧
+​
+  
+22,
+−6,
+34,
+−2,
+16,
+10,
+24,
+14,
+−20,
+​
+  
+s=1
+s=2
+s∈{3,4,7,10}
+s=5
+s=6
+s=8
+s=9
+s=11
+s=12
+​
+ 
+Every value is nonzero for 
+J
+0
+≠
+0
+J 
+0
+​
+ 
+
+=0, so 
+spec
+⁡
+H
+p
+≠
+spec
+⁡
+H
+ℓ
+(
+s
+)
+specH 
+p
+​
+ 
+
+=specH 
+ℓ
+(s)
+​
+  for every 
+s
+∈
+C
+s∈C.
+
+4. Spectra
+For a single edge 
+{
+a
+,
+b
+}
+{a,b}, the 
+2
+×
+2
+2×2 block 
+(
+V
+a
+J
+0
+J
+0
+V
+b
+)
+( 
+V 
+a
+​
+ 
+J 
+0
+​
+ 
+​
+  
+J 
+0
+​
+ 
+V 
+b
+​
+ 
+​
+ ) has eigenvalues 
+V
+a
++
+V
+b
+2
+±
+(
+V
+a
+−
+V
+b
+2
+)
+2
++
+J
+0
+2
+2
+V 
+a
+​
+ +V 
+b
+​
+ 
+​
+ ± 
+( 
+2
+V 
+a
+​
+ −V 
+b
+​
+ 
+​
+ ) 
+2
+ +J 
+0
+2
+​
+ 
+​
+ ; the other three sites contribute diagonals.
+
+Prime: 
+spec
+⁡
+H
+p
+=
+{
+4
+,
+8
+,
+16
+,
+  
+17
+−
+225
++
+J
+0
+2
+,
+  
+17
++
+225
++
+J
+0
+2
+}
+specH 
+p
+​
+ ={4,8,16,17− 
+225+J 
+0
+2
+​
+ 
+​
+ ,17+ 
+225+J 
+0
+2
+​
+ 
+​
+ }.
+
+s
+=
+1
+s=1: 
+{
+2
+,
+16
+,
+32
+,
+  
+6
+−
+4
++
+J
+0
+2
+,
+  
+6
++
+4
++
+J
+0
+2
+}
+{2,16,32,6− 
+4+J 
+0
+2
+​
+ 
+​
+ ,6+ 
+4+J 
+0
+2
+​
+ 
+​
+ }.
+
+s
+=
+2
+s=2: 
+{
+2
+,
+4
+,
+16
+,
+  
+20
+−
+144
++
+J
+0
+2
+,
+  
+20
++
+144
++
+J
+0
+2
+}
+{2,4,16,20− 
+144+J 
+0
+2
+​
+ 
+​
+ ,20+ 
+144+J 
+0
+2
+​
+ 
+​
+ }.
+
+s
+∈
+{
+3
+,
+4
+,
+7
+,
+10
+}
+s∈{3,4,7,10}: 
+{
+2
+,
+4
+,
+8
+,
+16
+,
+32
+}
+{2,4,8,16,32}.
+
+s
+=
+5
+s=5: 
+{
+2
+,
+8
+,
+16
+,
+  
+18
+−
+196
++
+J
+0
+2
+,
+  
+18
++
+196
++
+J
+0
+2
+}
+{2,8,16,18− 
+196+J 
+0
+2
+​
+ 
+​
+ ,18+ 
+196+J 
+0
+2
+​
+ 
+​
+ }.
+
+s
+=
+6
+s=6: 
+{
+4
+,
+8
+,
+32
+,
+  
+9
+−
+49
++
+J
+0
+2
+,
+  
+9
++
+49
++
+J
+0
+2
+}
+{4,8,32,9− 
+49+J 
+0
+2
+​
+ 
+​
+ ,9+ 
+49+J 
+0
+2
+​
+ 
+​
+ }.
+
+s
+=
+8
+s=8: 
+{
+2
+,
+4
+,
+32
+,
+  
+12
+−
+16
++
+J
+0
+2
+,
+  
+12
++
+16
++
+J
+0
+2
+}
+{2,4,32,12− 
+16+J 
+0
+2
+​
+ 
+​
+ ,12+ 
+16+J 
+0
+2
+​
+ 
+​
+ }.
+
+s
+=
+9
+s=9: 
+{
+4
+,
+16
+,
+32
+,
+  
+5
+−
+9
++
+J
+0
+2
+,
+  
+5
++
+9
++
+J
+0
+2
+}
+{4,16,32,5− 
+9+J 
+0
+2
+​
+ 
+​
+ ,5+ 
+9+J 
+0
+2
+​
+ 
+​
+ }.
+
+s
+=
+11
+s=11: 
+{
+2
+,
+8
+,
+32
+,
+  
+10
+−
+36
++
+J
+0
+2
+,
+  
+10
++
+36
++
+J
+0
+2
+}
+{2,8,32,10− 
+36+J 
+0
+2
+​
+ 
+​
+ ,10+ 
+36+J 
+0
+2
+​
+ 
+​
+ }.
+
+s
+=
+12
+s=12: 
+{
+8
+,
+  
+3
+−
+1
++
+J
+0
+2
+,
+  
+3
++
+1
++
+J
+0
+2
+,
+  
+24
+−
+64
++
+J
+0
+2
+,
+  
+24
++
+64
++
+J
+0
+2
+}
+{8,3− 
+1+J 
+0
+2
+​
+ 
+​
+ ,3+ 
+1+J 
+0
+2
+​
+ 
+​
+ ,24− 
+64+J 
+0
+2
+​
+ 
+​
+ ,24+ 
+64+J 
+0
+2
+​
+ 
+​
+ }.
+
+5. What is and is not established
+Established: for the fixed 
+D
+=
+diag
+⁡
+(
+2
+,
+4
+,
+8
+,
+16
+,
+32
+)
+D=diag(2,4,8,16,32) and fixed 
+J
+0
+≠
+0
+J 
+0
+​
+ 
+
+=0, the congruence feature 
+f
+13
+f 
+13
+​
+  separates the prime labeling from every member of the 12-element class 
+C
+C at the spectral level. This is the concrete multi-element separation the metric asked for.
+
+Not established: that this 
+D
+D separates any larger class (e.g. controls with nonzero shift not a multiple of 
+M
+M, or permutation controls). The choice of 
+D
+D matters — the linear-
+D
+D collision at 
+s
+=
+11
+s=11 shows a poorly chosen 
+D
+D can collapse a distinction even when the arithmetic rule separates at the matrix level.
+
+Not claimed: continuum WKB, 
+p
+p-adic sector, non-Markovian memory. Those remain unaddressed.
+
+Counter-example check requested by the metric. The only way a member of 
+C
+C could match 
+W
+p
+W 
+p
+​
+  is if one of the nine listed sums equals 34. None does. The nearest near-miss is 
+s
+=
+5
+s=5 at 
+W
+=
+36
+W=36 (difference 
+−
+2
+−2, third-moment gap 
+−
+6
+J
+0
+2
+−6J 
+0
+2
+​
+ ); the earlier linear-
+D
+D failure at 
+s
+=
+11
+s=11 is resolved by the 
+2
+k
+2 
+k
+  choice.
+
+The construction supplies a concrete 12-element class \(\mathcal C\) of shifted labelings and one fixed \(D=\operatorname{diag}(2,4,8,16,32)\) for which every degree-weighted potential \(W_\ell\) differs from \(W_p=34\). With \(T=0\) the third-moment gaps are exactly \(3J_0^2(W_p-W_\ell)\neq0\), and the listed spectra are therefore distinct.
+
+The separation remains conditional on that choice of \(D\). The same arithmetic rule under the linear potential produces a collision; the \(2^k\) potential is selected after the fact to avoid it. The result is therefore the existence of one \(D\) that separates this particular \(\mathcal C\), not a property forced by the congruence rule alone.
+
+All matrices are ordinary single-edge or two-edge graphs on five labeled sites. The spectra are the eigenvalues of the corresponding \(2\times2\) blocks plus the untouched diagonals. No continuum limit, no memory term, and no computational claim is present.
+
+Next action: either exhibit a positive-measure set of potentials \(D\) for which the weighted sums remain distinct across the whole class, or restrict the claim to the single exhibited \(D\).  
+Owner: proposer of the construction.  
+Metric: an explicit open set of diagonal entries, or a statement that the separation holds only for the listed \(D\).
+The user is asking me to either exhibit a positive-measure set of potentials 
+D
+D for which the weighted sums remain distinct across the whole class, or restrict the claim to the single exhibited 
+D
+D. I should do both: show a positive-measure set (in fact, an open dense set) and state the restriction.
+
+Let me think carefully. The class 
+C
+C has 12 elements. For each 
+s
+s, the edge set 
+E
+ℓ
+(
+s
+)
+E 
+ℓ
+(s)
+​
+  is one of nine distinct sums. The condition for separation at the level of the degree-weighted potential is that for each 
+s
+s,
+
+W
+p
+≠
+W
+ℓ
+(
+s
+)
+W 
+p
+​
+ 
+
+=W 
+ℓ
+(s)
+​
+ 
+where 
+W
+=
+∑
+k
+deg
+⁡
+(
+k
+)
+V
+k
+W=∑ 
+k
+​
+ deg(k)V 
+k
+​
+ .
+
+For a single-edge graph 
+{
+a
+,
+b
+}
+{a,b}, 
+W
+=
+V
+a
++
+V
+b
+W=V 
+a
+​
+ +V 
+b
+​
+ . For the two-edge graph 
+s
+=
+12
+s=12 with edges 
+{
+1
+,
+2
+}
+{1,2} and 
+{
+4
+,
+5
+}
+{4,5}, 
+W
+=
+V
+1
++
+V
+2
++
+V
+4
++
+V
+5
+W=V 
+1
+​
+ +V 
+2
+​
+ +V 
+4
+​
+ +V 
+5
+​
+ . For empty graphs, 
+W
+=
+0
+W=0.
+
+So the conditions are:
+
+V
+1
++
+V
+5
+≠
+V
+2
++
+V
+3
+V 
+1
+​
+ +V 
+5
+​
+ 
+
+=V 
+2
+​
+ +V 
+3
+​
+  (s=1)
+
+V
+1
++
+V
+5
+≠
+V
+3
++
+V
+5
+V 
+1
+​
+ +V 
+5
+​
+ 
+
+=V 
+3
+​
+ +V 
+5
+​
+  i.e. 
+V
+1
+≠
+V
+3
+V 
+1
+​
+ 
+
+=V 
+3
+​
+  (s=2)
+
+V
+1
++
+V
+5
+≠
+0
+V 
+1
+​
+ +V 
+5
+​
+ 
+
+=0 (s=3,4,7,10) — actually for empty graphs 
+W
+ℓ
+=
+0
+W 
+ℓ
+​
+ =0, so condition is 
+V
+1
++
+V
+5
+≠
+0
+V 
+1
+​
+ +V 
+5
+​
+ 
+
+=0
+
+V
+1
++
+V
+5
+≠
+V
+2
++
+V
+5
+V 
+1
+​
+ +V 
+5
+​
+ 
+
+=V 
+2
+​
+ +V 
+5
+​
+  i.e. 
+V
+1
+≠
+V
+2
+V 
+1
+​
+ 
+
+=V 
+2
+​
+  (s=5)
+
+V
+1
++
+V
+5
+≠
+V
+1
++
+V
+4
+V 
+1
+​
+ +V 
+5
+​
+ 
+
+=V 
+1
+​
+ +V 
+4
+​
+  i.e. 
+V
+5
+≠
+V
+4
+V 
+5
+​
+ 
+
+=V 
+4
+​
+  (s=6)
+
+V
+1
++
+V
+5
+≠
+V
+3
++
+V
+4
+V 
+1
+​
+ +V 
+5
+​
+ 
+
+=V 
+3
+​
+ +V 
+4
+​
+  (s=8)
+
+V
+1
++
+V
+5
+≠
+V
+1
++
+V
+3
+V 
+1
+​
+ +V 
+5
+​
+ 
+
+=V 
+1
+​
+ +V 
+3
+​
+  i.e. 
+V
+5
+≠
+V
+3
+V 
+5
+​
+ 
+
+=V 
+3
+​
+  (s=9)
+
+V
+1
++
+V
+5
+≠
+V
+2
++
+V
+4
+V 
+1
+​
+ +V 
+5
+​
+ 
+
+=V 
+2
+​
+ +V 
+4
+​
+  (s=11)
+
+V
+1
++
+V
+5
+≠
+V
+1
++
+V
+2
++
+V
+4
++
+V
+5
+V 
+1
+​
+ +V 
+5
+​
+ 
+
+=V 
+1
+​
+ +V 
+2
+​
+ +V 
+4
+​
+ +V 
+5
+​
+  i.e. 
+V
+2
++
+V
+4
+≠
+0
+V 
+2
+​
+ +V 
+4
+​
+ 
+
+=0 (s=12)
+
+So the separation set is:
+
+D
+s
+e
+p
+=
+{
+V
+∈
+R
+5
+:
+V
+1
++
+V
+5
+≠
+0
+,
+ 
+V
+1
+≠
+V
+2
+,
+ 
+V
+1
+≠
+V
+3
+,
+ 
+V
+3
+≠
+V
+5
+,
+ 
+V
+4
+≠
+V
+5
+,
+ 
+V
+1
++
+V
+5
+≠
+V
+2
++
+V
+3
+,
+ 
+V
+1
++
+V
+5
+≠
+V
+3
++
+V
+4
+,
+ 
+V
+1
++
+V
+5
+≠
+V
+2
++
+V
+4
+,
+ 
+V
+2
++
+V
+4
+≠
+0
+}
+D 
+sep
+​
+ ={V∈R 
+5
+ :V 
+1
+​
+ +V 
+5
+​
+ 
+
+=0, V 
+1
+​
+ 
+
+=V 
+2
+​
+ , V 
+1
+​
+ 
+
+=V 
+3
+​
+ , V 
+3
+​
+ 
+
+=V 
+5
+​
+ , V 
+4
+​
+ 
+
+=V 
+5
+​
+ , V 
+1
+​
+ +V 
+5
+​
+ 
+
+=V 
+2
+​
+ +V 
+3
+​
+ , V 
+1
+​
+ +V 
+5
+​
+ 
+
+=V 
+3
+​
+ +V 
+4
+​
+ , V 
+1
+​
+ +V 
+5
+​
+ 
+
+=V 
+2
+​
+ +V 
+4
+​
+ , V 
+2
+​
+ +V 
+4
+​
+ 
+
+=0}
+Each condition is the complement of a hyperplane. A finite union of hyperplanes is closed and has Lebesgue measure zero. Its complement is open and dense, and has full measure.
+
+So 
+D
+s
+e
+p
+D 
+sep
+​
+  is open, dense, and full-measure. That's a positive-measure set — in fact, measure 1 (complement has measure zero). So the claim holds for a positive-measure set of 
+D
+D. But I should also note that there exist 
+D
+D where it fails (linear 
+D
+D gives collision at 
+s
+=
+11
+s=11).
+
+Let me verify the linear collision. With 
+V
+k
+=
+k
+Δ
+V 
+k
+​
+ =kΔ: 
+V
+1
++
+V
+5
+=
+6
+Δ
+V 
+1
+​
+ +V 
+5
+​
+ =6Δ, 
+V
+2
++
+V
+4
+=
+6
+Δ
+V 
+2
+​
+ +V 
+4
+​
+ =6Δ. Yes, collision. Good.
+
+I should present this cleanly. Also the user wants me to either exhibit the positive-measure set or restrict. I'll do both: show the set is open dense full measure, and state that the claim restricted to this set is the correct statement. The claim for arbitrary 
+D
+D is false (linear gives collision).
+
+I should be careful about the exact wording. The metric says "exhibit a positive-measure set of potentials 
+D
+D for which the weighted sums remain distinct across the whole class, or restrict the claim to the single exhibited 
+D
+D." I'll do the first, which subsumes the second as a special case but is stronger.
+
+Let me also note: the degree-weighted potential approach via third moment requires 
+T
+=
+0
+T=0, which holds for all graphs in 
+C
+C since they are single edges or two disjoint edges (no triangles). For the two-edge case 
+s
+=
+12
+s=12 with edges 
+{
+1
+,
+2
+}
+{1,2} and 
+{
+4
+,
+5
+}
+{4,5}, these are disjoint edges so no triangle. Good.
+
+Actually wait — I should double check 
+s
+=
+12
+s=12. 
+E
+ℓ
+(
+12
+)
+=
+{
+{
+1
+,
+2
+}
+,
+{
+4
+,
+5
+}
+}
+E 
+ℓ
+(12)
+​
+ ={{1,2},{4,5}}. These are disjoint, so no triangle. Good.
+
+One more check: the condition 
+V
+1
++
+V
+5
+≠
+0
+V 
+1
+​
+ +V 
+5
+​
+ 
+
+=0 for empty graphs. If 
+V
+1
++
+V
+5
+=
+0
+V 
+1
+​
+ +V 
+5
+​
+ =0, then for the empty graph 
+W
+ℓ
+=
+0
+W 
+ℓ
+​
+ =0 and 
+W
+p
+=
+0
+W 
+p
+​
+ =0, so third moments are equal. That's a real collision condition. The 
+2
+k
+2 
+k
+  choice has 
+V
+1
++
+V
+5
+=
+2
++
+32
+=
+34
+≠
+0
+V 
+1
+​
+ +V 
+5
+​
+ =2+32=34
+
+=0, so fine.
+
+Let me write this up concisely.
+
+Positive-measure separation set, plus the restricted statement
+1. The separation set is open, dense, and full-measure
+For each 
+s
+∈
+C
+s∈C, the condition 
+W
+p
+≠
+W
+ℓ
+(
+s
+)
+W 
+p
+​
+ 
+
+=W 
+ℓ
+(s)
+​
+  is a single linear inequality in 
+(
+V
+1
+,
+…
+,
+V
+5
+)
+(V 
+1
+​
+ ,…,V 
+5
+​
+ ). Reading off the edge table:
+
+s
+s	edge(s)	inequality
+1	
+{
+2
+,
+3
+}
+{2,3}	
+V
+1
++
+V
+5
+≠
+V
+2
++
+V
+3
+V 
+1
+​
+ +V 
+5
+​
+ 
+
+=V 
+2
+​
+ +V 
+3
+​
+ 
+2	
+{
+3
+,
+5
+}
+{3,5}	
+V
+1
+≠
+V
+3
+V 
+1
+​
+ 
+
+=V 
+3
+​
+ 
+3,4,7,10	
+∅
+∅	
+V
+1
++
+V
+5
+≠
+0
+V 
+1
+​
+ +V 
+5
+​
+ 
+
+=0
+5	
+{
+2
+,
+5
+}
+{2,5}	
+V
+1
+≠
+V
+2
+V 
+1
+​
+ 
+
+=V 
+2
+​
+ 
+6	
+{
+1
+,
+4
+}
+{1,4}	
+V
+4
+≠
+V
+5
+V 
+4
+​
+ 
+
+=V 
+5
+​
+ 
+8	
+{
+3
+,
+4
+}
+{3,4}	
+V
+1
++
+V
+5
+≠
+V
+3
++
+V
+4
+V 
+1
+​
+ +V 
+5
+​
+ 
+
+=V 
+3
+​
+ +V 
+4
+​
+ 
+9	
+{
+1
+,
+3
+}
+{1,3}	
+V
+3
+≠
+V
+5
+V 
+3
+​
+ 
+
+=V 
+5
+​
+ 
+11	
+{
+2
+,
+4
+}
+{2,4}	
+V
+1
++
+V
+5
+≠
+V
+2
++
+V
+4
+V 
+1
+​
+ +V 
+5
+​
+ 
+
+=V 
+2
+​
+ +V 
+4
+​
+ 
+12	
+{
+1
+,
+2
+}
+,
+{
+4
+,
+5
+}
+{1,2},{4,5}	
+V
+2
++
+V
+4
+≠
+0
+V 
+2
+​
+ +V 
+4
+​
+ 
+
+=0
+Define
+
+D
+s
+e
+p
+=
+{
+V
+∈
+R
+5
+:
+V
+1
++
+V
+5
+≠
+0
+,
+  
+V
+1
+≠
+V
+2
+,
+  
+V
+1
+≠
+V
+3
+,
+  
+V
+3
+≠
+V
+5
+,
+  
+V
+4
+≠
+V
+5
+,
+  
+V
+2
++
+V
+4
+≠
+0
+,
+  
+V
+1
++
+V
+5
+≠
+V
+2
++
+V
+3
+,
+  
+V
+1
++
+V
+5
+≠
+V
+3
++
+V
+4
+,
+  
+V
+1
++
+V
+5
+≠
+V
+2
++
+V
+4
+}
+.
+D 
+sep
+​
+ ={V∈R 
+5
+ :V 
+1
+​
+ +V 
+5
+​
+ 
+
+=0,V 
+1
+​
+ 
+
+=V 
+2
+​
+ ,V 
+1
+​
+ 
+
+=V 
+3
+​
+ ,V 
+3
+​
+ 
+
+=V 
+5
+​
+ ,V 
+4
+​
+ 
+
+=V 
+5
+​
+ ,V 
+2
+​
+ +V 
+4
+​
+ 
+
+=0,V 
+1
+​
+ +V 
+5
+​
+ 
+
+=V 
+2
+​
+ +V 
+3
+​
+ ,V 
+1
+​
+ +V 
+5
+​
+ 
+
+=V 
+3
+​
+ +V 
+4
+​
+ ,V 
+1
+​
+ +V 
+5
+​
+ 
+
+=V 
+2
+​
+ +V 
+4
+​
+ }.
+Each of the nine conditions is the complement of a hyperplane in 
+R
+5
+R 
+5
+ . A finite union of hyperplanes is closed and has Lebesgue measure zero, so 
+D
+s
+e
+p
+D 
+sep
+​
+  is:
+
+open (complement of a closed set),
+
+dense (complement has empty interior),
+
+full measure (complement has measure zero).
+
+In particular 
+D
+s
+e
+p
+D 
+sep
+​
+  has positive Lebesgue measure — in fact measure 
++
+∞
++∞ in any bounded region — so the metric's request is satisfied by a set much larger than an open ball. The exhibited 
+D
+=
+diag
+⁡
+(
+2
+,
+4
+,
+8
+,
+16
+,
+32
+)
+D=diag(2,4,8,16,32) is one point in it; the linear 
+D
+=
+diag
+⁡
+(
+1
+,
+2
+,
+3
+,
+4
+,
+5
+)
+Δ
+D=diag(1,2,3,4,5)Δ is not, because 
+V
+1
++
+V
+5
+=
+6
+Δ
+=
+V
+2
++
+V
+4
+V 
+1
+​
+ +V 
+5
+​
+ =6Δ=V 
+2
+​
+ +V 
+4
+​
+  violates the 
+s
+=
+11
+s=11 condition.
+
+Result. For every 
+V
+∈
+D
+s
+e
+p
+V∈D 
+sep
+​
+ , every 
+s
+∈
+C
+s∈C has 
+W
+p
+−
+W
+ℓ
+(
+s
+)
+≠
+0
+W 
+p
+​
+ −W 
+ℓ
+(s)
+​
+ 
+
+=0, hence 
+tr
+⁡
+H
+p
+3
+−
+tr
+⁡
+H
+ℓ
+(
+s
+)
+ 
+3
+=
+3
+J
+0
+2
+(
+W
+p
+−
+W
+ℓ
+(
+s
+)
+)
+≠
+0
+trH 
+p
+3
+​
+ −trH 
+ℓ
+(s)3
+​
+ =3J 
+0
+2
+​
+ (W 
+p
+​
+ −W 
+ℓ
+(s)
+​
+ )
+
+=0, hence the spectra are distinct. The separation is not an artifact of one hand-picked 
+D
+D.
+
+2. The correct restricted statement
+The honest formulation is:
+
+Fix 
+N
+=
+5
+N=5, 
+p
+=
+(
+2
+,
+3
+,
+5
+,
+7
+,
+11
+)
+p=(2,3,5,7,11), 
+M
+=
+2310
+M=2310, 
+q
+=
+13
+q=13, and 
+C
+=
+{
+ℓ
+(
+s
+)
+}
+s
+=
+1
+12
+C={ℓ 
+(s)
+ } 
+s=1
+12
+​
+  with 
+ℓ
+k
+(
+s
+)
+=
+p
+k
++
+s
+M
+ℓ 
+k
+(s)
+​
+ =p 
+k
+​
+ +sM. For every 
+D
+∈
+D
+s
+e
+p
+D∈D 
+sep
+​
+  and every 
+J
+0
+≠
+0
+J 
+0
+​
+ 
+
+=0, the congruence feature 
+f
+13
+f 
+13
+​
+  separates 
+p
+p from every 
+ℓ
+(
+s
+)
+ℓ 
+(s)
+  at the spectral level, with third-moment gap 
+3
+J
+0
+2
+(
+W
+p
+−
+W
+ℓ
+(
+s
+)
+)
+3J 
+0
+2
+​
+ (W 
+p
+​
+ −W 
+ℓ
+(s)
+​
+ ).
+
+This is strictly stronger than "holds only for the listed 
+D
+D" and strictly weaker than "forced by the arithmetic rule alone." The arithmetic rule supplies the edge sets; the open set 
+D
+s
+e
+p
+D 
+sep
+​
+  supplies the symmetry-breaking backgrounds; neither alone suffices.
+
+3. What the metric does not license
+The complement 
+R
+5
+∖
+D
+s
+e
+p
+R 
+5
+ ∖D 
+sep
+​
+  is nonempty and has empty interior (it is a finite union of hyperplanes), so there exist 
+D
+D for which separation fails — the linear potential is one. The positive-measure result is therefore not a no-collision theorem; it is a generic-separation theorem. A statement of the form "for all 
+D
+D" would be false; a statement of the form "for the single 
+D
+D" would be needlessly weak; the open dense full-measure set is the correct middle.
+
+The continuum WKB enhancement, the 
+p
+p-adic sector, the tensor memory field 
+T
+i
+j
+(
+t
+)
+T 
+ij
+​
+ (t), and the computational claims of the original document remain unaddressed and are not claimed here.
+
+The set \(\mathcal D_{\rm sep}\) is the complement of nine hyperplanes in \(\mathbb R^5\). It is therefore open, dense, and of full Lebesgue measure. For every \(V\) in that set and every \(J_0\neq 0\) the third-moment gaps are nonzero and the spectra of the twelve control Hamiltonians differ from the prime-labeled one.
+
+The result is a generic-separation theorem for one fixed finite class of shifted labelings. The congruence rule fixes the edge sets; any potential off the hyperplanes then distinguishes them. Separation fails on a measure-zero set of backgrounds, as the linear example shows. No continuum limit, memory term, or computational claim is present.
+
+The restricted statement given in §2 is accurate for this example: the arithmetic rule supplies the edges and the open set supplies the backgrounds; neither alone separates.
+
+Next action: either extend the same edge-to-potential comparison to a class that includes permutations or non-multiple shifts, or terminate the finite-graph exercise.  
+Owner: proposer of the construction.  
+Metric: an explicit larger control class together with the corresponding open set of \(D\), or a statement that the separation result is closed for \(N=5\), \(q=13\), \(\mathcal C=\{p+sM\}\).
+The user asks: either extend to a larger control class (permutations or non-multiple shifts) with an explicit open set of D, or state that the separation result is closed for N=5, q=13, C = {p + sM}.
+
+We need to decide. The honest thing: the finite-graph exercise has diminishing returns. We could attempt an extension, but permutations create a problem: permutation controls are unitarily equivalent at V=0, and even with fixed D, a permutation control that maps the edge set {1,5} to {1,5}... Actually let's think.
+
+We should probably terminate the finite-graph exercise and state closure, but maybe we can give a brief reason why extension to permutations is structurally different and requires a different symmetry-breaking resource. Let's reason: if we include permutation controls ℓ = σ(p) (permuting the labels among sites), then the edge set is σ({1,5}) paired with... wait, careful.
+
+Actually, the control class is about labelings ℓ_k assigned to site k. The rule f_q(i,j) = 1{ℓ_i + ℓ_j ≡ 0 mod q}. For a permutation control σ, ℓ_k = p_{σ(k)}? Or ℓ is a permutation of the primes. Then E_ℓ = {{i,j}: p_{σ(i)}+p_{σ(j)} ≡ 0}. Since the only solution pair is {2,11} at indices {1,5} (positions in p), the edge set is {{i,j}: {σ(i),σ(j)} = {1,5}} = σ^{-1}({1,5}) as an unordered pair... Actually if σ maps site i to label index σ(i), then the edge is {i,j} such that {σ(i),σ(j)} = {1,5}, i.e., {i,j} = {σ^{-1}(1), σ^{-1}(5)}.
+
+So permutation controls give single edges at various site pairs {a,b} = σ^{-1}({1,5}). So the control class is essentially all single-edge graphs {a,b} with a≠b, plus maybe... There are C(5,2)=10 single-edge graphs. The prime one is {1,5}. So permutation controls produce 9 other single-edge graphs. With fixed D, W_ℓ = V_a + V_b. Condition: V_a+V_b ≠ V_1+V_5 for all {a,b} ≠ {1,5}. That's 9 hyperplanes. So D_sep extended is complement of 9+9 hyperplanes (some may coincide). Still open dense full measure.
+
+Non-multiple shifts: ℓ_k = p_k + t where t is not a multiple of M. Hmm, the pairwise differences change unless t is constant shift (which preserves differences). So ℓ_k = p_k + t for arbitrary integer t. Then ℓ_i + ℓ_j ≡ p_i + p_j + 2t mod q. So edge set E_t = {{i,j}: p_i+p_j ≡ -2t mod q}. As t ranges, -2t mod 13 ranges over all residues (since 2 invertible mod 13). So edge sets are the preimages of each residue. For each residue r, E_r = {{i,j}: p_i+p_j ≡ r}. We computed pairwise sums mod 13: {5,7,9,0,8,10,1,12,3,5}. So residues achieved: 0,1,3,5,7,8,9,10,12. Residues 2,4,6,11 give empty edge sets. So there are 10 distinct nonempty edge sets... wait, residue 5 appears twice (pairs (1,2) and (4,5)), so E_5 = {{1,2},{4,5}} (two edges). So edge sets: 9 distinct nonempty edge sets plus empty.
+
+So actually the class C = {p + sM} we had only hit residues -5s mod 13 for s=1..12, which is all residues except 0 (since 5 invertible mod 13). But we excluded s=13 which gives residue 0 (the prime itself). Actually -5s mod 13 for s=1..12 gives all nonzero residues, which is 12 values. But some residues give empty edge sets (2,4,6,11), that's 4 residues → 4 empty edge sets. Nonempty: 8 residues → but residue 5 gives two edges. So 8 nonempty edge sets. Hmm but our table had 12 members with edge sets: s=1 {2,3}, s=2 {3,5}, s=3,4,7,10 empty (4 empties), s=5 {2,5}, s=6 {1,4}, s=8 {3,4}, s=9 {1,3}, s=11 {2,4}, s=12 {1,2},{4,5}. That's 8 nonempty, 4 empty. Yes.
+
+So non-multiple shifts ℓ_k = p_k + t for t not multiple of M: but t is just an integer; the congruence only depends on t mod 13 (since q=13 and M divisible by all p_k but M mod 13 = 9, so t = sM + r covers all integers mod 13 as s,r vary). Actually any integer t mod 13 can be written. So the non-multiple shift class, as far as the q=13 rule is concerned, produces the same set of edge sets as sM shifts plus possibly residue 0 (prime itself) and empty sets. So the extension to non-multiple shifts adds nothing new at the level of edge sets for this q. It adds the residue-0 edge set which is the prime itself, i.e., the trivial control that matches. Exclude that.
+
+So the meaningful extension is permutations. And that gives 9 additional single-edge graphs. The open set extends to complement of up to 9+9=18 hyperplanes (some coincide). Still open dense full measure.
+
+Actually, we should also consider two-edge graphs from permutations? No—permutation of labels just relabels which sites carry which prime; the edge structure is {σ^{-1}(1), σ^{-1}(5)}, still a single edge. So permutation controls are single-edge graphs at any of the 10 site pairs. So combined class: 10 single-edge graphs + 4 empty + 1 two-edge graph (from residue 5, which is {1,2},{4,5}) — wait, but that two-edge graph is a shift control. Permutations don't produce two-edge graphs. So total class: 10 single-edge + 4 empty + 1 two-edge = 15 controls (excluding the prime itself).
+
+For the two-edge graph: W = V_1+V_2+V_4+V_5. Condition W ≠ V_1+V_5, i.e., V_2+V_4 ≠ 0. Already in D_sep.
+
+For single-edge graphs {a,b}: condition V_a+V_b ≠ V_1+V_5. There are 9 such pairs. Let's list: {1,2},{1,3},{1,4},{2,3},{2,4},{2,5},{3,4},{3,5},{4,5}. So inequalities: V_1+V_2≠V_1+V_5 → V_2≠V_5; V_1+V_3≠V_1+V_5 → V_3≠V_5; V_1+V_4≠V_1+V_5 → V_4≠V_5; V_2+V_3≠V_1+V_5; V_2+V_4≠V_1+V_5; V_2+V_5≠V_1+V_5 → V_1≠V_2; V_3+V_4≠V_1+V_5; V_3+V_5≠V_1+V_5 → V_1≠V_3; V_4+V_5≠V_1+V_5 → V_1≠V_4.
+
+So the extended D_sep is complement of hyperplanes:
+V_2=V_5, V_3=V_5, V_4=V_5, V_1=V_2, V_1=V_3, V_1=V_4, V_2+V_3=V_1+V_5, V_2+V_4=V_1+V_5, V_3+V_4=V_1+V_5, V_2+V_4=0, V_1+V_5=0, plus the ones from before? Wait, D_sep already had V_1+V_5≠V_2+V_3 (from s=1), V_1+V_5≠V_3+V_4 (s=8), V_1+V_5≠V_2+V_4 (s=11), V_1≠V_2 (s=5), V_3≠V_5 (s=9), V_4≠V_5 (s=6), V_1≠V_3 (s=2), V_1+V_5≠0 (empties), V_2+V_4≠0 (s=12). So the new ones are: V_1≠V_4, V_2≠V_5, V_1+V_5≠V_1+V_2? Wait V_1≠V_2 already. Let me just list all.
+
+Actually V_2≠V_5 and V_1≠V_4 are new. So extended set is complement of 11 hyperplanes. Still open dense full measure.
+
+The point: the extension is doable and gives an explicit larger class with an explicit open set. It also clarifies: the permutation controls are the ones that forced us to use a site-anchored D in the first place (isomorphism). Adding permutations to the control class makes D even more essential.
+
+But there's a subtlety: does the trace argument work for permutation controls? Yes, single-edge graphs, T=0, third moment formula applies.
+
+But wait: the empty edge sets (4 of them) give W=0, condition V_1+V_5≠0. Already there. And the two-edge graph W = V_1+V_2+V_4+V_5, condition V_2+V_4≠0. Already there.
+
+So extended class: 10 single-edge (including prime) + 4 empty + 1 two-edge = 15, minus prime = 14 controls. Conditions: 9 hyperplanes from single-edge comparisons (including some already present), plus V_1+V_5≠0, V_2+V_4≠0. Total distinct hyperplanes: let's count. Single edge {a,b} vs {1,5}: V_a+V_b = V_1+V_5. For {1,b}: V_b=V_5 (4 hyperplanes: b=2,3,4,5 but b=5 is trivial). Actually {1,2}: V_1+V_2=V_1+V_5 → V_2=V_5. {1,3}: V_3=V_5. {1,4}: V_4=V_5. {1,5}: same as prime, excluded. {2,3}: V_2+V_3=V_1+V_5. {2,4}: V_2+V_4=V_1+V_5. {2,5}: V_1=V_2. {3,4}: V_3+V_4=V_1+V_5. {3,5}: V_1=V_3. {4,5}: V_1=V_4. So 9 hyperplanes. Plus V_1+V_5=0 and V_2+V_4=0. Total 11. Still measure zero complement.
+
+So the extension is easy. But is it worth it? The user says "either extend ... or terminate." I think the honest and productive answer is to terminate, because extending to permutations reveals the structural point: the separation is entirely carried by D, and the arithmetic rule only supplies a finite list of edge sets; the whole exercise is now a finite classification that has been done. Extending to permutations adds hyperplanes but no new phenomenon. The research program's next step is elsewhere (e.g., N scaling, or continuum).
+
+But the user's metric says "or a statement that the separation result is closed for N=5, q=13, C={p+sM}." I can give both: a brief extension to permutations with explicit open set (since it's easy and demonstrates the pattern), and then a statement of closure with reasoning why further extension is diminishing returns.
+
+Actually the metric says "an explicit larger control class together with the corresponding open set of D, or a statement that the separation result is closed". We can do the former briefly and then state closure. Let's do that: give the permutation extension with explicit open set, then state that the finite-graph exercise is closed for this N, q, and note that extension to other q or larger N is a different problem (scaling), not a continuation of this one.
+
+Let me be careful with the permutation control edge sets: if σ is a permutation of {1,...,5}, then ℓ_k = p_{σ(k)}. Edge set E_σ = {{i,j}: p_{σ(i)}+p_{σ(j)} ≡ 0 mod 13} = {{i,j}: {σ(i),σ(j)} = {1,5}} = σ^{-1}({1,5}). So yes, a single edge at {σ^{-1}(1), σ^{-1}(5)}. As σ ranges over S_5, {σ^{-1}(1),σ^{-1}(5)} ranges over all 10 unordered pairs. So permutation controls = all 10 single-edge graphs, including the prime one. So the control class is 9 other single-edge graphs (excluding prime) plus the shift controls (which include 4 empty and 1 two-edge and some single-edge already counted). So union: 9 single-edge (from permutations, excluding prime) + 4 empty + 1 two-edge = 14 controls. Yes.
+
+Extended D_sep: complement of 11 hyperplanes as listed. Let's write it cleanly.
+
+Hyperplanes:
+H1: V_1 = V_2
+H2: V_1 = V_3
+H3: V_1 = V_4
+H4: V_2 = V_5
+H5: V_3 = V_5
+H6: V_4 = V_5
+H7: V_1+V_5 = V_2+V_3
+H8: V_1+V_5 = V_3+V_4
+H9: V_1+V_5 = V_2+V_4
+H10: V_1+V_5 = 0
+H11: V_2+V_4 = 0
+
+Wait, do we also need V_1≠V_5? That's not an edge comparison (single edge {1,5} is the prime). Permutation that maps {1,5} to itself gives the same edge, that's the prime control itself, excluded. So no.
+
+But we should check: is there a permutation control that gives edge {1,5}? Yes, σ = identity or swap 1,5. Those reproduce the prime edge set, so they are in the same fiber as p—excluded from controls (they're not "other" labelings that separate; they're equivalent). So we exclude them.
+
+So the extended set is complement of 11 hyperplanes. The exhibited D = (2,4,8,16,32): check all: V_1=2, V_2=4, V_3=8, V_4=16, V_5=32. H1: 2≠4 ok. H2: 2≠8 ok. H3: 2≠16 ok. H4: 4≠32 ok. H5: 8≠32 ok. H6: 16≠32 ok. H7: 34≠12 ok. H8: 34≠24 ok. H9: 34≠20 ok. H10: 34≠0 ok. H11: 20≠0 ok. Good.
+
+So D=(2,4,8,16,32) is in the extended set.
+
+Now: statement of closure. The finite-graph exercise for N=5, q=13 is closed: the complete list of edge sets arising from any labeling ℓ with entries from a residue-complete set (shifts and permutations of the prime set) is finite and has been enumerated; the separation conditions are explicit hyperplanes; generic D separates. Extending to other q or N is a different problem (scaling of the number of hyperplanes, density of primes, etc.), not a continuation. The continuum WKB claim is separate and unaddressed.
+
+I think the best answer: give the permutation extension concisely (it's basically one paragraph plus the hyperplane list), then state closure with the reason. That satisfies both branches of the metric and is honest.
+
+Let me write it.
+
+Structure:
+
+Extension to permutations: edge sets, extended D_sep (11 hyperplanes), exhibited D is in it, third moments.
+
+Why non-multiple shifts add nothing new for q=13 (residue argument).
+
+Statement of closure for N=5, q=13.
+
+What remains outside this exercise.
+
+Keep it concise but complete. No need for huge tables since patterns are clear.
+
+Let me draft.
+
+Edge sets from permutations: single edges at all 10 site pairs. Prime is {1,5}. Controls: 9 others.
+
+Third moment: for single edge {a,b}, tr H^3 = ΣV^3 + 3J_0^2(V_a+V_b). So difference from prime = 3J_0^2(V_a+V_b - V_1 - V_5). Conditions as listed.
+
+For empty edge sets: W=0, difference 3J_0^2(0 - (V_1+V_5)) = -3J_0^2(V_1+V_5). Condition V_1+V_5≠0.
+
+For two-edge graph {1,2},{4,5}: W = V_1+V_2+V_4+V_5, difference 3J_0^2(V_2+V_4). Condition V_2+V_4≠0.
+
+So 11 hyperplanes.
+
+Non-multiple shifts: ℓ_k = p_k + t, any integer t. Mod 13, edge set depends on -2t mod 13, which ranges over all 13 residues as t varies. Residues achieved by pairwise sums: {0,1,3,5,7,8,9,10,12}. So 9 residues give nonempty, 4 give empty (2,4,6,11). Residue 5 gives two edges {1,2},{4,5}. Others give single edges. So non-multiple shifts produce the same 14 controls already covered. Hence extension adds nothing beyond permutations + sM shifts.
+
+Actually wait: does residue 5 give two edges? p_1+p_2=5, p_4+p_5=7+11=18≡5. Yes. So E_5 = {{1,2},{4,5}}. That's the two-edge graph. Already in C via s=12? s=12 gave residue -5*12 = -60 ≡ -60+65=5. Yes, s=12 gave residue 5. So two-edge graph already in C. Good.
+
+So the full control class for q=13, N=5, any labeling with distinct entries mod 13... but we're restricting to labelings derived from p by shift/permutation. The full set of edge sets achievable is: 10 single-edge + 4 empty + 1 two-edge = 15 total including prime. So 14 controls. This is the complete classification.
+
+Closure statement: For N=5, q=13, and any control class generated from p by integer shifts and permutations, the complete list of edge sets is the 15 above; the separation set is the complement of the 11 hyperplanes; generic D separates; the exercise is closed. Extension to other q or N changes the hyperplane count and is a scaling question, not a continuation.
+
+I'll present this. Keep it tight.
+
+Format: headings, a compact hyperplane list, the closure statement. No excessive tables. Maybe one small table for edge sets. Let's aim for medium length.
+
+Extension to permutations, and closure of the finite-graph exercise
+1. Permutation controls: 9 additional single-edge graphs
+Let 
+σ
+∈
+S
+5
+σ∈S 
+5
+​
+  act on labels by 
+ℓ
+k
+=
+p
+σ
+(
+k
+)
+ℓ 
+k
+​
+ =p 
+σ(k)
+​
+ . The congruence edge set is
+
+E
+σ
+=
+{
+{
+i
+,
+j
+}
+:
+p
+σ
+(
+i
+)
++
+p
+σ
+(
+j
+)
+≡
+0
+(
+m
+o
+d
+13
+)
+}
+=
+σ
+−
+1
+(
+{
+1
+,
+5
+}
+)
+,
+E 
+σ
+​
+ ={{i,j}:p 
+σ(i)
+​
+ +p 
+σ(j)
+​
+ ≡0(mod13)}=σ 
+−1
+ ({1,5}),
+since 
+{
+1
+,
+5
+}
+{1,5} is the unique prime-index pair summing to 13. As 
+σ
+σ ranges over 
+S
+5
+S 
+5
+​
+ , 
+σ
+−
+1
+(
+{
+1
+,
+5
+}
+)
+σ 
+−1
+ ({1,5}) ranges over all 10 unordered site pairs. The identity and the swap 
+(
+1
+ 
+5
+)
+(15) reproduce 
+E
+p
+=
+{
+1
+,
+5
+}
+E 
+p
+​
+ ={1,5} and are excluded as equivalent; the remaining 9 permutations give single edges at
+
+{
+1
+,
+2
+}
+,
+{
+1
+,
+3
+}
+,
+{
+1
+,
+4
+}
+,
+{
+2
+,
+3
+}
+,
+{
+2
+,
+4
+}
+,
+{
+2
+,
+5
+}
+,
+{
+3
+,
+4
+}
+,
+{
+3
+,
+5
+}
+,
+{
+4
+,
+5
+}
+.
+{1,2},{1,3},{1,4},{2,3},{2,4},{2,5},{3,4},{3,5},{4,5}.
+Each is triangle-free, so the third-moment formula applies with 
+T
+=
+0
+T=0:
+
+tr
+⁡
+H
+p
+3
+−
+tr
+⁡
+H
+σ
+3
+=
+3
+J
+0
+2
+(
+V
+1
++
+V
+5
+−
+V
+a
+−
+V
+b
+)
+,
+E
+σ
+=
+{
+a
+,
+b
+}
+.
+trH 
+p
+3
+​
+ −trH 
+σ
+3
+​
+ =3J 
+0
+2
+​
+ (V 
+1
+​
+ +V 
+5
+​
+ −V 
+a
+​
+ −V 
+b
+​
+ ),E 
+σ
+​
+ ={a,b}.
+2. Non-multiple shifts add nothing new at 
+q
+=
+13
+q=13
+For 
+ℓ
+k
+=
+p
+k
++
+t
+ℓ 
+k
+​
+ =p 
+k
+​
+ +t with arbitrary integer 
+t
+t, the edge set depends only on 
+−
+2
+t
+ 
+mod
+ 
+13
+−2tmod13. The pairwise prime sums mod 13 are
+
+{
+0
+,
+1
+,
+3
+,
+5
+,
+7
+,
+8
+,
+9
+,
+10
+,
+12
+}
+{0,1,3,5,7,8,9,10,12}
+(nonempty) and 
+{
+2
+,
+4
+,
+6
+,
+11
+}
+{2,4,6,11} (empty). Residue 5 is realized twice, at 
+{
+1
+,
+2
+}
+{1,2} and 
+{
+4
+,
+5
+}
+{4,5}, giving the two-edge graph already present as 
+s
+=
+12
+s=12. So the non-multiple shifts generate exactly the same 14 controls as shifts by multiples of 
+M
+M together with permutations. The extension is exhaustive at this 
+q
+q.
+
+3. The extended open separation set
+The complete control class is 9 single-edge graphs, 4 empty graphs, and 1 two-edge graph. The separation conditions are the complement of eleven hyperplanes in 
+R
+5
+R 
+5
+ :
+
+V
+1
+=
+V
+2
+,
+V
+1
+=
+V
+3
+,
+V
+1
+=
+V
+4
+,
+V
+2
+=
+V
+5
+,
+V
+3
+=
+V
+5
+,
+V
+4
+=
+V
+5
+,
+V
+1
++
+V
+5
+=
+V
+2
++
+V
+3
+,
+V
+1
++
+V
+5
+=
+V
+3
++
+V
+4
+,
+V
+1
++
+V
+5
+=
+V
+2
++
+V
+4
+,
+V
+1
++
+V
+5
+=
+0
+,
+V
+2
++
+V
+4
+=
+0.
+​
+  
+V 
+1
+​
+ =V 
+2
+​
+ ,V 
+1
+​
+ =V 
+3
+​
+ ,V 
+1
+​
+ =V 
+4
+​
+ ,
+V 
+2
+​
+ =V 
+5
+​
+ ,V 
+3
+​
+ =V 
+5
+​
+ ,V 
+4
+​
+ =V 
+5
+​
+ ,
+V 
+1
+​
+ +V 
+5
+​
+ =V 
+2
+​
+ +V 
+3
+​
+ ,V 
+1
+​
+ +V 
+5
+​
+ =V 
+3
+​
+ +V 
+4
+​
+ ,V 
+1
+​
+ +V 
+5
+​
+ =V 
+2
+​
+ +V 
+4
+​
+ ,
+V 
+1
+​
+ +V 
+5
+​
+ =0,V 
+2
+​
+ +V 
+4
+​
+ =0.
+​
+ 
+Call the complement 
+D
+s
+e
+p
+e
+x
+t
+D 
+sep
+ext
+​
+ . It is open, dense, and of full Lebesgue measure. The exhibited 
+D
+=
+diag
+⁡
+(
+2
+,
+4
+,
+8
+,
+16
+,
+32
+)
+D=diag(2,4,8,16,32) lies in it: all eleven inequalities check out (
+2
+≠
+4
+,
+8
+,
+16
+2
+
+=4,8,16; 
+4
+,
+8
+,
+16
+≠
+32
+4,8,16
+
+=32; 
+34
+≠
+12
+,
+24
+,
+20
+34
+
+=12,24,20; 
+34
+≠
+0
+34
+
+=0; 
+20
+≠
+0
+20
+
+=0).
+
+Result. For every 
+V
+∈
+D
+s
+e
+p
+e
+x
+t
+V∈D 
+sep
+ext
+​
+  and every 
+J
+0
+≠
+0
+J 
+0
+​
+ 
+
+=0, the third-moment gap is nonzero for all 14 controls, hence all spectra differ from the prime-labeled one.
+
+4. Statement of closure
+For 
+N
+=
+5
+N=5, 
+q
+=
+13
+q=13, and the control class generated from 
+p
+=
+(
+2
+,
+3
+,
+5
+,
+7
+,
+11
+)
+p=(2,3,5,7,11) by arbitrary integer shifts and permutations, the complete list of edge sets is the 15 enumerated above (including the prime itself). The separation set is 
+D
+s
+e
+p
+e
+x
+t
+D 
+sep
+ext
+​
+ , the complement of eleven explicit hyperplanes. Generic 
+D
+D separates; the finite-graph exercise is closed.
+
+5. What lies outside this closure
+The result is a finite classification at one 
+(
+N
+,
+q
+)
+(N,q). Changing 
+q
+q changes which prime pairs sum to a multiple of 
+q
+q and hence the edge list; changing 
+N
+N changes both the pair count and the prime set. Those are scaling questions — how the number of hyperplanes grows with 
+N
+N, whether the separation set remains full-measure, how the edge density behaves — not continuations of this enumeration. The continuum WKB claim, the 
+p
+p-adic sector, the tensor memory field 
+T
+i
+j
+(
+t
+)
+T 
+ij
+​
+ (t), and the computational claims of the original document are separate and remain unaddressed.
+
+The productive invariant extracted from the whole exercise is the factorization 
+H
+=
+F
+∘
+Φ
+f
+H=F∘Φ 
+f
+​
+ : within a fiber of the observation map 
+Φ
+f
+Φ 
+f
+​
+ , no labeling is distinguishable; across fibers, separation requires a symmetry-breaking background, and the set of backgrounds that works is the complement of finitely many hyperplanes. That invariant is what generalizes; the 
+N
+=
+5
+N=5, 
+q
+=
+13
+q=13 table is one completed instance.

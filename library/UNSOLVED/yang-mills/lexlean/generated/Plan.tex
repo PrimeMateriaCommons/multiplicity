@@ -1,0 +1,35 @@
+\documentclass[11pt]{article}
+\usepackage[T1]{fontenc}
+\usepackage{amsmath,amssymb}
+\begin{document}
+\section*{Semantic declarations}
+\subsection*{\texttt{PhaseId}}
+\noindent Kind: \texttt{inductive}.\par
+\subsection*{\texttt{GateId}}
+\noindent Kind: \texttt{inductive}.\par
+\subsection*{\texttt{PhaseRecord}}
+\noindent Kind: \texttt{structure}.\par
+\subsection*{\texttt{phaseCount}}
+\noindent Kind: \texttt{definition}.\par
+\noindent Type: \texttt{Nat}.\par
+\noindent Definition: \texttt{8}.\par
+\noindent Axiom policy: \texttt{none}.\par
+\subsection*{\texttt{qualityGateCount}}
+\noindent Kind: \texttt{definition}.\par
+\noindent Type: \texttt{Nat}.\par
+\noindent Definition: \texttt{11}.\par
+\noindent Axiom policy: \texttt{none}.\par
+\subsection*{\texttt{defaultPhase}}
+\noindent Kind: \texttt{definition}.\par
+\noindent Type: \texttt{PhaseRecord}.\par
+\noindent Definition: \texttt{(\{ index := 0, gateCount := 11, complete := false \} : PhaseRecord)}.\par
+\noindent Axiom policy: \texttt{none}.\par
+\subsection*{\texttt{planInventory}}
+\noindent Kind: \texttt{theorem}.\par
+\noindent Statement: \texttt{((phaseCount = 8) /\textbackslash{} (qualityGateCount = 11))}.\par
+\noindent Axiom policy: \texttt{none}.\par
+\subsection*{\texttt{initialPhaseIncomplete}}
+\noindent Kind: \texttt{theorem}.\par
+\noindent Statement: \texttt{((defaultPhase).complete = false)}.\par
+\noindent Axiom policy: \texttt{none}.\par
+\end{document}

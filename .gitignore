@@ -1,0 +1,11 @@
+.lexlean/
+**/.lexlean/
+.lake/
+**/.lake/
+.prism/
+.target/
+**/__pycache__/
+**/.pytest_cache/
+*.log
+**/target/
+library/moon-shooting/

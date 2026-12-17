@@ -1,0 +1,17 @@
+{
+  "schema": "av/glossary-entry/v1",
+  "package": "lexlean.std.multiplicity",
+  "version": "1.0.0",
+  "entry": "multiplicity_as_ontology",
+  "tier": "position",
+  "glossary_class": "position_note",
+  "definition": "Multiplicity-as-ontology: multiplicity is the unifying meta-ontological ground across category theory, physics, computation, and philosophy (Badiou vs. Deleuze).",
+  "claim_strength": "position",
+  "annotation": "stated as position; no proof obligation; not an axiom, not a theorem",
+  "source": "primary",
+  "source_anchor": "contracts/Multiplicity Ontological Foundations.md §5, §7",
+  "theorem_obligation": false,
+  "formalization": "none — philosophical claim",
+  "notes": "The language pack cannot prove or disprove this; it hosts it as a note. The review verdict: NOT_EVALUATED — not a proof of a universal functorial or ontological foundation.",
+  "status": "declared"
+}

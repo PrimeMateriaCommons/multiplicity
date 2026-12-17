@@ -1,0 +1,43 @@
+{
+  "schema": "av/library-manifest/v1",
+  "verdict": "NOT_EVALUATED",
+  "components": [
+    {
+      "name": "multiplicity",
+      "path": "library/multiplicity",
+      "type": "lean-formal-module",
+      "language_pack": "language/multiplicity@1.0.0",
+      "verdict": "NOT_EVALUATED"
+    },
+    {
+      "name": "library-lambda-m",
+      "path": "library/lambda-m",
+      "type": "formalization-shard",
+      "verdict": "NOT_EVALUATED"
+    },
+    {
+      "name": "library-history",
+      "path": "library/history",
+      "type": "historical-canon",
+      "verdict": "NOT_EVALUATED"
+    },
+    {
+      "name": "library-moon-shooting",
+      "path": "library/moon-shooting",
+      "type": "experimental-moon-shot",
+      "verdict": "NOT_EVALUATED"
+    },
+    {
+      "name": "library-unsolved",
+      "path": "library/UNSOLVED",
+      "type": "open-problem-register",
+      "verdict": "NOT_EVALUATED"
+    },
+    {
+      "name": "library-docs",
+      "path": "library/docs",
+      "type": "reference-corpus",
+      "verdict": "NOT_EVALUATED"
+    }
+  ]
+}

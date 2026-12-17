@@ -1,0 +1,13 @@
+{
+  "claim_id": "gov-key-rotation-001",
+  "claim_level": "universal",
+  "claim": "Every reachable key history is a valid signature chain: each key after genesis is signed by its predecessor.",
+  "claim_kappa": "sha256:aec98791ecf19dfeaef84a5d2dcd7af96e690c47f90a9c77f223e5fdbae5a6b9",
+  "theory_kappa": "sha256:5339abadbc85426b6ffad6ccd34da752232014862dc25553c7bc6898087e2f12",
+  "cone_state": "unattempted",
+  "parameter": "workflow",
+  "method": "lean4-kernel",
+  "source_doc": "contracts/Multiplicity Ontological Foundations.md",
+  "source_hash": "sha256:aad51b463bed704587311d8d20d2d526c5f6d00061978c1e9d573255a97906c6",
+  "chain_verdict": "NOT_EVALUATED"
+}

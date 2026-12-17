@@ -1,0 +1,18 @@
+#!/usr/bin/env bash
+set -euo pipefail
+
+SCRIPT_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)"
+cd "${SCRIPT_DIR}"
+
+echo "========================================================================"
+echo " multiplicity.av Pre-Commit Quality Gate"
+echo "========================================================================"
+
+if ! ./run-tests.sh; then
+    echo "::error::Pre-commit verification failed; resolve violations before committing." >&2
+    exit 1
+fi
+
+git add reports/TEST_REPORT_LATEST.md reports/test_report_latest.json
+echo "Pre-commit quality gate verified successfully."
+exit 0

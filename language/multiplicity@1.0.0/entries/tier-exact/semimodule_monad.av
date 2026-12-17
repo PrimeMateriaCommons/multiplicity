@@ -1,0 +1,18 @@
+{
+  "schema": "av/glossary-entry/v1",
+  "package": "lexlean.std.multiplicity",
+  "version": "1.0.0",
+  "entry": "semimodule_monad",
+  "tier": "exact",
+  "glossary_class": "definition_and_theorem",
+  "definition": "For any semiring S = (S, +, *, 0, 1), the S-semimodule monad M_S(X) = { f : X → S | supp(f) finite }; Eilenberg–Moore algebras Set^(M_S) correspond to left S-semimodules.",
+  "claim_strength": "exact",
+  "axiom_policy": "\\exactaxioms",
+  "forbidden_axioms_audited": ["propext", "Quot.sound", "Classical.choice", "sorryAx", "*.native_decide.ax_*"],
+  "source": "primary",
+  "source_anchor": "contracts/Multiplicity Ontological Foundations.md §1",
+  "theorem_obligation": true,
+  "formalization": "M_S(X) := { f : X → S | supp(f) finite }",
+  "notes": "Generalization of CM over ℕ to arbitrary semiring S. Correct terminology: ℕ-semimodules (not ℕ-modules).",
+  "status": "declared"
+}

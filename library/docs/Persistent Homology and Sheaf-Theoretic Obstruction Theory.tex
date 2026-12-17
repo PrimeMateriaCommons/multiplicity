@@ -1,0 +1,274 @@
+The critique is correct: the earlier “H¹ = fork detector” statement was too coarse. A scalar consensus sheaf can be written down explicitly, but it exposes a narrower—and more useful—statement:
+
+> **H⁰ counts global sections (component-wise consensus). H¹ detects non-integrability of edge reports, not disagreement per se.** A simple value divergence is integrable and has vanishing H¹. H¹ detects **equivocation / inconsistent overlapping reports**, not partitions with no cross-edges.
+
+Below are the two requested deliverables, with that distinction made explicit.
+
+---
+
+## 1. Explicit consensus sheaf on a single-round broadcast / flooding graph
+
+### Protocol and filtration
+
+Let \(G=(V,E)\) be the message-passing graph, \(|V|=n\). Use a single-round broadcast or synchronous flooding round:
+
+- Each node \(u\) broadcasts a signed state \(m_{u\to v}\in W\) to each neighbor \(v\), where \(W=\mathbb{F}_p^d\).
+- Orient each edge \(e=(u\to v)\) arbitrarily.
+- Define the filtration parameter \(\tau\) as the **maximum message delay** on an edge. Edge \(e\) appears in \(G_\tau=(V,E_\tau)\) when both directional messages on \(e\) have been delivered with delay \(\le\tau\). This gives a nested graph filtration
+  \[
+  G_{\tau_0}\subseteq G_{\tau_1}\subseteq\cdots\subseteq G.
+  \]
+
+This is a concrete, protocol-native filtration; it is not an arbitrary scale parameter.
+
+### Sheaf
+
+Define the cellular sheaf \(\mathcal A\) on each \(G_\tau\):
+
+- Vertex stalk: \(\mathcal A(v)=W\).
+- Edge stalk: \(\mathcal A(e)=W\).
+- Restriction maps:
+  \[
+  \rho_{u\trianglelefteq e}=\mathrm{id}_W,\qquad
+  \rho_{v\trianglelefteq e}=\mathrm{id}_W.
+  \]
+
+The coboundary
+\[
+\delta^0:C^0(G_\tau;\mathcal A)\to C^1(G_\tau;\mathcal A)
+\]
+is
+\[
+(\delta^0 x)_e=x_v-x_u.
+\]
+
+Since \(G_\tau\) is one-dimensional, \(\delta^1=0\), so
+\[
+H^0(G_\tau;\mathcal A)=\ker\delta^0,\qquad
+H^1(G_\tau;\mathcal A)=C^1/\operatorname{im}\delta^0.
+\]
+
+- \(\dim H^0(G_\tau;\mathcal A)=c_\tau d\), where \(c_\tau\) is the number of connected components of \(G_\tau\). A single global consensus on the whole network requires \(c_\tau=1\).
+- \(H^1\) is the space of edge-discrepancy cochains modulo those that come from a global vertex assignment.
+
+### Observed discrepancy cochain and obstruction class
+
+From the protocol messages define the observed discrepancy cochain
+\[
+d^\tau_e \;=\; m_{u\to v}-m_{v\to u},
+\qquad e=(u\to v)\in E_\tau.
+\]
+
+Local consistency on edge \(e\) asks whether there exist vertex values \(x\) such that
+\[
+x_v-x_u=d^\tau_e.
+\]
+
+Global consistency asks whether there exists a global assignment \(x\in C^0(G_\tau;\mathcal A)\) with
+\[
+\delta^0 x=d^\tau.
+\]
+
+This is exactly the vanishing of the cohomology class:
+\[
+\boxed{
+\text{global consistency}
+\iff
+[d^\tau]=0\in H^1(G_\tau;\mathcal A).
+}
+\]
+
+If \([d^\tau]\neq0\), the edge reports cannot be integrated into any global vertex assignment—this is the obstruction class. It is a certificate of **non-integrable edge reports**, typically equivocation or inconsistent overlapping attestations. The support of a cocycle representative localizes the inconsistent edge set.
+
+### Important correction: H¹ is not a disagreement detector
+
+If nodes simply have different values and honestly report them, then
+\[
+d^\tau_e=x_v-x_u
+\]
+for the true vertex assignment \(x\). Hence \(d^\tau=\delta^0 x\) and
+\[
+[d^\tau]=0.
+\]
+
+So a simple fork or partition with honest reports can have vanishing H¹. A partition into \(c\) components with no inconsistent cross-edges gives
+\[
+H^1=0,\qquad \dim H^0=c\,d>d.
+\]
+
+Therefore the correct fork taxonomy is:
+
+| Scenario | H⁰ | H¹ | Interpretation |
+|---|---|---|---|
+| Honest consensus | \(\dim H^0=d\) | \(0\) | one global section |
+| Simple divergence / partition, honest reports | \(\dim H^0=c\,d>d\) | \(0\) | multiple component sections; no non-integrable obstruction |
+| Equivocation / inconsistent edge reports | can be nonzero | possibly nonzero | non-integrable class \([d^\tau]\neq0\) |
+
+This is consistent with the equivocation literature: a cycle residual detects a single-edge fault exactly when the faulty edge lies on a cycle; on a tree, every edge discrepancy is integrable, so H¹ is blind.
+
+### The “persistent H¹ barcode” must be interpreted carefully
+
+The standard persistent \(H^1\) barcode of the filtered sheaf records the cycle space of \(G_\tau\). It can be nonzero even for honest data, simply because the graph has cycles. It is therefore not, by itself, an obstruction detector.
+
+The meaningful persistent object is the interval where the **observed class** \([d^\tau]\) is nonzero:
+\[
+o(\tau)=
+\begin{cases}
+1,&[d^\tau]\neq0,\\
+0,&[d^\tau]=0.
+\end{cases}
+\]
+
+This is a persistence interval of the **class of the observed discrepancy cochain**, not the full \(H^1\) persistence module. If the next action literally computes the standard barcode, the metric will be confounded by cycle rank. The obstruction interval should be computed by augmenting the coboundary reduction with the column representing \(d^\tau\), or by testing exactness at each filtration step.
+
+---
+
+## 2. Detection metric: fraction of divergence scenarios with non-vanishing \([d^\tau]\)
+
+The metric should be stratified by scenario class. Aggregating all “divergence” scenarios into one fraction will misrepresent coverage.
+
+### Scenario A: single-edge equivocation
+
+A faulty node sends different values on different incident edges. For a single faulty edge \(e\), the class \([d^\tau]\) is nonzero exactly when \(e\) lies on a cycle in \(G_\tau\). Therefore, for uniformly injected single-edge faults,
+\[
+\boxed{
+\text{detection fraction}
+=
+\frac{\#\{\text{edges lying on at least one cycle}\}}{|E|}
+=
+1-\frac{\#\{\text{bridges}\}}{|E|}.
+}
+\]
+
+Predictions:
+
+- Tree: \(0\).
+- Ring: \(1\).
+- Dense random graph: approaches \(1\).
+- Graph with cut edges: detection fraction equals the fraction of non-bridge edges.
+
+For multi-edge or multi-node equivocation, detection depends on whether the inconsistent support is a coboundary. A sufficient condition is that the support contains a cycle with nonzero cycle residual; the exact fraction is computed by the rank of the coboundary matrix restricted to the support.
+
+### Scenario B: partition into components with no cross-edges
+
+If the graph disconnects into \(c\) components and each component is internally consistent, then
+\[
+[d^\tau]=0,\qquad \dim H^0=c\,d>d.
+\]
+H¹ detection fraction is \(0\) for pure partitions. Partitions must be detected by the **H⁰ component count**, not by H¹.
+
+### Scenario C: partition with inconsistent cross-edge reports
+
+If cross-edges exist but carry incompatible reports, H¹ may be nonzero. Detection depends on whether the cross-edge discrepancies are integrable by some nonconstant global assignment. This is the equivocation regime, not the pure partition regime.
+
+### Persistent detection metric
+
+For each scenario, report:
+
+- **Detection fraction:** fraction with \(o(\tau)=1\) for at least one \(\tau\).
+- **Birth scale:** smallest \(\tau\) such that \([d^\tau]\neq0\).
+- **Persistence length:** length of the interval where \(o(\tau)=1\).
+- **H⁰ component count:** \(\dim H^0/d\), to catch partitions missed by H¹.
+
+This avoids the misleading claim that H¹ alone detects all forks.
+
+---
+
+## 3. Complexity of computing the persistent obstruction barcode
+
+Let:
+
+- \(n=|V|\),
+- \(m=|E|\le n(n-1)/2\),
+- \(d=\dim W\) (constant in typical ledger-state applications),
+- \(T\) = number of distinct delay thresholds in the filtration, \(T\le m\).
+
+The coboundary matrix at scale \(\tau\) has size
+\[
+|E_\tau|d \;\times\; nd.
+\]
+
+### One-pass persistent reduction
+
+Computing the persistence of the observed class \([d^\tau]\)—equivalently, reducing the coboundary matrix augmented with the discrepancy column—costs at worst
+\[
+\boxed{
+O(m\,n^2 d^3)\ \text{time},
+\qquad
+O(m\,n\,d^2)\ \text{memory}.
+}
+\]
+
+This is the standard worst-case bound for column reduction of a 1-dimensional cellular sheaf coboundary matrix. It is consistent with the polynomial complexity of persistent sheaf cohomology and the \(O(N^3)\) bound for persistent cosheaf homology algorithms.
+
+Consequences:
+
+- **Dense graph:** \(m=O(n^2)\), so
+  \[
+  O(n^4 d^3)\ \text{time},\qquad O(n^3 d^2)\ \text{memory}.
+  \]
+- **Sparse bounded-degree graph:** \(m=O(n)\), so
+  \[
+  O(n^3 d^3)\ \text{time},\qquad O(n^2 d^2)\ \text{memory}.
+  \]
+
+If one recomputes cohomology from scratch at every filtration step, the cost multiplies by \(T\):
+\[
+O(T\,m\,n^2 d^3).
+\]
+
+### Communication complexity
+
+To compute the barcode, nodes must retain or forward the actual message values \(m_{u\to v}\), not just hashes. Per round:
+
+- Each node stores/sends \(O(\deg(v)d)\) values.
+- Total per round: \(O(md)\) values.
+- Over \(T\) filtration thresholds: \(O(Tmd)\) values.
+
+For centralized aggregation:
+
+- \(O(md)\) message payloads to a coordinator, or \(O(n^2d)\) in the dense case.
+
+For distributed aggregation along a spanning tree:
+
+- \(O(n)\) rounds,
+- \(O(n^2d)\) messages worst-case.
+
+### Overhead relative to hash-comparison agreement
+
+A standard hash-comparison agreement round uses:
+
+- \(O(m)\) hashes,
+- \(O(\log |W|)\) bits per hash,
+- \(O(\text{diameter})\) communication rounds.
+
+The sheaf computation therefore has:
+
+- **Bit overhead:** \(O(d)\) more bits per edge, because full states are needed rather than hashes.
+- **Message overhead:** \(O(n)\) more messages if all edge data is centrally collected.
+- **Time overhead:** computation dominates: \(O(n^3/\text{diameter})\) on sparse graphs and \(O(n^4/\text{diameter})\) on dense graphs relative to hash-comparison’s \(O(\text{diameter})\) rounds.
+
+Under partial synchrony:
+
+- After GST, message delays are bounded, so \(T\) is bounded by the number of delay buckets in the post-GST delay range.
+- Before GST, adversarial delays can make \(T\) as large as \(m\). Thus the worst-case pre-GST complexity is the full \(O(mn^2d^3)\) bound; auditing only post-GST consistency gives a bounded-\(T\) version.
+
+### Detection is not control
+
+A nonzero obstruction class certifies inconsistency, but it does **not** restore a global section. Repair requires a separate action:
+
+- discard or quarantine faulty edges, changing the complex \(G_\tau\);
+- re-broadcast or roll back state, changing the cochain \(d^\tau\);
+- solve a least-squares reconciliation problem, which yields only an approximate global section when \([d^\tau]\neq0\).
+
+The cohomological detector should therefore be treated as an **audit/forensic layer**, not as a consensus protocol or a self-healing mechanism.
+
+---
+
+## Bottom line
+
+- The explicit consensus sheaf is well-defined: identity restriction maps on a filtered message graph, with the observed discrepancy cochain \(d^\tau\).
+- H¹ detects **non-integrability** of edge reports, i.e., equivocation-like obstructions on cycles. It does **not** detect simple partitions or honest disagreement.
+- The correct detection metric must be stratified: cycle-edge fraction for equivocation, H⁰ component count for partitions.
+- The standard persistent \(H^1\) barcode is not the obstruction detector; the observed class interval \(o(\tau)\) is.
+- The computation is polynomial but expensive: \(O(mn^2d^3)\) time in one pass, \(O(n^4d^3)\) dense, and communication overhead is \(O(dT)\) bits plus an \(O(n)\) message factor if centralized.

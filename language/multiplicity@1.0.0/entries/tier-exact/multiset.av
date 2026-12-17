@@ -1,0 +1,18 @@
+{
+  "schema": "av/glossary-entry/v1",
+  "package": "lexlean.std.multiplicity",
+  "version": "1.0.0",
+  "entry": "multiset",
+  "tier": "exact",
+  "glossary_class": "definition_and_theorem",
+  "definition": "A multiset over a set X is a finite-support multiplicity function M : X → ℕ, i.e. CM(X) = { f : X → ℕ | supp(f) is finite }.",
+  "claim_strength": "exact",
+  "axiom_policy": "\\exactaxioms",
+  "forbidden_axioms_audited": ["propext", "Quot.sound", "Classical.choice", "sorryAx", "*.native_decide.ax_*"],
+  "source": "primary",
+  "source_anchor": "contracts/Multiplicity Ontological Foundations.md §1",
+  "theorem_obligation": true,
+  "formalization": "Multiset X := X → ℕ",
+  "notes": "Free commutative monoid monad CM on Set; Eilenberg–Moore algebras Set^(CM) ≃ CMon.",
+  "status": "declared"
+}

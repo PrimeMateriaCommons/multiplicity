@@ -1,0 +1,18 @@
+{
+  "schema": "av/glossary-entry/v1",
+  "package": "lexlean.std.multiplicity",
+  "version": "1.0.0",
+  "entry": "k0_representation_ring",
+  "tier": "exact",
+  "glossary_class": "definition_and_theorem",
+  "definition": "K₀(Rep(G)) = R(G): the exact-category Grothendieck construction applied to the category of finite-dimensional unitary representations of G.",
+  "claim_strength": "exact",
+  "axiom_policy": "\\exactaxioms",
+  "forbidden_axioms_audited": ["propext", "Quot.sound", "Classical.choice", "sorryAx", "*.native_decide.ax_*"],
+  "source": "primary",
+  "source_anchor": "contracts/Multiplicity Ontological Foundations.md §3",
+  "theorem_obligation": true,
+  "formalization": "K₀(Rep(G)) := Gr(Rep(G), ⊕, ⊗)",
+  "notes": "Separate entry from groz_gp_completion: K₀ is the exact-category construction, groz_gp_completion is the functor on CMon. Conflating them is a vocabulary error.",
+  "status": "declared"
+}

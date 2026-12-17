@@ -1,0 +1,17 @@
+{
+  "schema": "av/glossary-entry/v1",
+  "package": "lexlean.std.multiplicity",
+  "version": "1.0.0",
+  "entry": "microcanonical_omega",
+  "tier": "structural_count",
+  "glossary_class": "definition_structural_count",
+  "definition": "Ω(E, V, N) = number of microstate configurations with energy E, volume V, particle count N — a count, not a multiplicity M : X → ℕ.",
+  "claim_strength": "structural_count",
+  "typed_as": "count",
+  "source": "primary",
+  "source_anchor": "contracts/Multiplicity Ontological Foundations.md §6 (Tier 2)",
+  "theorem_obligation": false,
+  "formalization": "Ω(E, V, N) ∈ ℕ",
+  "notes": "Ω and τ are counts, not multiplicities M : X → ℕ. The schema distinguishes them; weakening 'multiplicity' to 'multiset-ish' would be a type error.",
+  "status": "declared"
+}

@@ -1,0 +1,18 @@
+{
+  "schema": "av/glossary-entry/v1",
+  "package": "lexlean.std.multiplicity",
+  "version": "1.0.0",
+  "entry": "giry_monad",
+  "tier": "exact",
+  "glossary_class": "definition_and_theorem",
+  "definition": "The Giry monad G on measurable spaces Meas: G(X) = { P : MeasurableSets(X) → [0,1] | P is a probability measure }. Continuous measure-theoretic extension of finite multiplicity functions.",
+  "claim_strength": "exact",
+  "axiom_policy": "\\exactaxioms",
+  "forbidden_axioms_audited": ["propext", "Quot.sound", "Classical.choice", "sorryAx", "*.native_decide.ax_*"],
+  "source": "primary",
+  "source_anchor": "contracts/Multiplicity Ontological Foundations.md §1",
+  "theorem_obligation": true,
+  "formalization": "G(X) := { P : Meas(X) → [0,1] | P probability measure }",
+  "notes": "Infinite-dimensional extension of finite multiplicity distributions; Dirac determinism on standard Borel spaces.",
+  "status": "declared"
+}

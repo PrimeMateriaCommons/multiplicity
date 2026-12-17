@@ -1,0 +1,7 @@
+{
+  "schema": "av/component/v1",
+  "name": "library-history",
+  "type": "historical-canon",
+  "source_path": "library/history",
+  "verdict": "NOT_EVALUATED"
+}

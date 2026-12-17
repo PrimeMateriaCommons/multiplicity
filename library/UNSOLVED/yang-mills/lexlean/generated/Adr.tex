@@ -1,0 +1,37 @@
+\documentclass[11pt]{article}
+\usepackage[T1]{fontenc}
+\usepackage{amsmath,amssymb}
+\begin{document}
+\section*{Semantic declarations}
+\subsection*{\texttt{ImplementationOption}}
+\noindent Kind: \texttt{inductive}.\par
+\subsection*{\texttt{DecisionId}}
+\noindent Kind: \texttt{inductive}.\par
+\subsection*{\texttt{selectedOption}}
+\noindent Kind: \texttt{definition}.\par
+\noindent Type: \texttt{ImplementationOption}.\par
+\noindent Definition: \texttt{ImplementationOption.OptionLayeredTypedPinnedResearchPackage}.\par
+\noindent Axiom policy: \texttt{none}.\par
+\subsection*{\texttt{decisionCount}}
+\noindent Kind: \texttt{definition}.\par
+\noindent Type: \texttt{Nat}.\par
+\noindent Definition: \texttt{12}.\par
+\noindent Axiom policy: \texttt{none}.\par
+\subsection*{\texttt{optionCount}}
+\noindent Kind: \texttt{definition}.\par
+\noindent Type: \texttt{Nat}.\par
+\noindent Definition: \texttt{4}.\par
+\noindent Axiom policy: \texttt{none}.\par
+\subsection*{\texttt{selectedIsLayered}}
+\noindent Kind: \texttt{theorem}.\par
+\noindent Statement: \texttt{(ImplementationOption.OptionLayeredTypedPinnedResearchPackage = selectedOption)}.\par
+\noindent Axiom policy: \texttt{none}.\par
+\subsection*{\texttt{decisionInventory}}
+\noindent Kind: \texttt{theorem}.\par
+\noindent Statement: \texttt{(decisionCount = 12)}.\par
+\noindent Axiom policy: \texttt{none}.\par
+\subsection*{\texttt{optionInventory}}
+\noindent Kind: \texttt{theorem}.\par
+\noindent Statement: \texttt{(optionCount = 4)}.\par
+\noindent Axiom policy: \texttt{none}.\par
+\end{document}

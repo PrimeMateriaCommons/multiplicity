@@ -1,0 +1,18 @@
+{
+  "schema": "av/glossary-entry/v1",
+  "package": "lexlean.std.multiplicity",
+  "version": "1.0.0",
+  "entry": "fock_space",
+  "tier": "exact",
+  "glossary_class": "definition_and_theorem",
+  "definition": "The bosonic Fock space F(H) = Completion(⊕_{n≥0} Sym^n(H)); occupation numbers n_i ∈ ℕ form a finite-support multiplicity function n : Basis(H) → ℕ.",
+  "claim_strength": "exact",
+  "axiom_policy": "\\exactaxioms",
+  "forbidden_axioms_audited": ["propext", "Quot.sound", "Classical.choice", "sorryAx", "*.native_decide.ax_*"],
+  "source": "primary",
+  "source_anchor": "contracts/Multiplicity Ontological Foundations.md §3",
+  "theorem_obligation": true,
+  "formalization": "F(H) := Completion(⊕_{n≥0} Sym^n(H)); n : Basis(H) → ℕ finite support",
+  "notes": "Exact physical realization of the free commutative monoid monad over basis state manifolds.",
+  "status": "declared"
+}

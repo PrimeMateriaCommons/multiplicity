@@ -1,0 +1,5 @@
+FROM rust:1.85-slim
+WORKDIR /app
+COPY library/ ./library/
+RUN cargo build --locked --manifest-path library/Cargo.toml
+CMD ["./target/debug/av-sdk"]

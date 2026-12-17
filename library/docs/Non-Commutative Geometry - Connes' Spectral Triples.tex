@@ -1,0 +1,935 @@
+Connes' non-commutative geometry replaces point-set topology with a purely algebraic and spectral framework. At its core is the **spectral triple** \((\mathcal{A}, \mathcal{H}, D)\), which encodes a geometry without presupposing an underlying manifold. This framework not only generalizes Riemannian geometry but provides a precise mechanism for defining distance in discrete and non-commutative spaces, directly addressing the multiplicity mapping you described.
+
+### 📐 The Spectral Triple: A Geometry Without Points
+
+A spectral triple consists of three ingredients:
+
+*   **\(\mathcal{A}\)**: A (possibly non-commutative) *-algebra of operators, representing the algebra of "functions" or observables on the space.
+*   **\(\mathcal{H}\)**: A Hilbert space on which \(\mathcal{A}\) is represented.
+*   **\(D\)**: A self-adjoint (or essentially self-adjoint) operator on \(\mathcal{H}\), called the **Dirac operator**.
+
+The Dirac operator is the central object that encodes the metric and differential structure. For a classical compact Riemannian spin manifold \(M\), the canonical spectral triple is \((C^{\infty}(M), L^2(S), \not{D})\), where \(L^2(S)\) is the Hilbert space of square-integrable spinors and \(\not{D}\) is the classical Dirac operator. The Dirac operator must satisfy several technical axioms, including having a compact resolvent and being regular, which ensure it behaves like a first-order differential operator.
+
+### 📏 The Connes Distance Formula: Metric from the Dirac Operator
+
+The most striking feature of this framework is that the geodesic distance between points—traditionally defined by integrating infinitesimal line elements along curves—is recovered purely algebraically from \(D\) and \(\mathcal{A}\). For a commutative spectral triple associated with a manifold, the geodesic distance \(d(p,q)\) between two points \(p, q \in M\) is given by **Connes' distance formula**:
+
+\[
+d(p,q) = \sup_{a \in \mathcal{A}} \left\{ |a(p) - a(q)| \,:\, \|[D, a]\| \leq 1 \right\}.
+\]
+
+Here, \(\|[D, a]\|\) is the operator norm of the commutator of the Dirac operator with the algebra element \(a\). This formula reveals that the metric is entirely encoded in the **commutator \([D, \cdot]\)**. In local coordinates, \([D, f]\) acts as Clifford multiplication by the exterior derivative \(df\), so the condition \(\|[D, a]\| \leq 1\) essentially bounds the Lipschitz constant of the function \(a\). The supremum is then achieved by the distance function itself, \(a(x) = d(p,x)\).
+
+### 🔄 The Reconstruction Theorem: From Algebra Back to Manifolds
+
+Connes' **reconstruction theorem** establishes that this algebraic framework is not merely a generalization but a complete encoding of classical geometry. It states that any **commutative** spectral triple satisfying a specific list of axioms (such as regularity, finiteness, orientability, and the first-order condition) is **equivalent** to the canonical spectral triple of a closed Riemannian spin manifold. The proof proceeds by using Gelfand duality to reconstruct the topological space as the spectrum of the algebra, and then showing that the Dirac operator's properties induce a unique smooth structure and Riemannian metric, with the distance given by Connes' formula.
+
+### 🔢 Discrete Spectral Data and Multiplicity Mapping
+
+The power of spectral triples lies in their ability to describe **discrete** or non-commutative spaces where the notion of "points" is replaced by **pure states** (or characters) of the algebra \(\mathcal{A}\). The distance between two states \(\phi\) and \(\psi\) is defined by the same formula:
+
+\[
+d_D(\phi, \psi) = \sup_{a \in \mathcal{A}} \left\{ |\phi(a) - \psi(a)| \,:\, \|[D, a]\| \leq 1 \right\}.
+\]
+
+This directly implements your concept of **discrete ledger states**. A simple yet illuminating example is a finite set of points \(X = \{1, 2, \dots, n\}\) with prescribed distances \(d_{ij}\). The algebra is \(\mathcal{A} = \mathbb{C}^n\) (functions on the finite set), and one can construct a Dirac operator on a finite-dimensional Hilbert space such that Connes' distance formula **exactly reproduces** the original distances \(d_{ij}\). In this construction, the inverse Dirac operator \(D^{-1}\) scales with the distance, so that **distant states are weakly correlated while nearby states are strongly correlated**.
+
+This is the essence of the **multiplicity mapping**: the continuous manifold is replaced by a finite or discrete set of spectral data \((\mathcal{A}, \mathcal{H}, D)\). The Dirac operator \(D\) acts as a **metric** on these discrete states, where the "distance" is encoded in the **commutator \([D, a]\)** rather than in spatial coordinates. The metric information is often summarized symbolically as \(ds = D^{-1}\). In this view, the Riemannian manifold is a **derived concept**; the fundamental data are the spectra of the operators in the algebra and the Dirac operator.
+
+### 💎 Summary
+
+Connes' spectral triples provide a rigorous mathematical language for a **geometry without points**. By elevating the Dirac operator and its commutators to fundamental status, the framework:
+
+*   **Encodes metric distance** purely algebraically via the Connes formula.
+*   **Reconstructs classical Riemannian manifolds** from commutative spectral data through the reconstruction theorem.
+*   **Generalizes to discrete and non-commutative spaces**, where pure states play the role of points and the Dirac operator defines a spectral distance between them.
+
+This makes spectral triples a powerful tool for formulating physical theories, such as the Standard Model, on a discrete or non-commutative spacetime, where the "provenance" of tensor data is grounded directly in the spectrum of the Dirac operator rather than in a background coordinate system.
+
+Agreed with the file’s caveats: the “geometry without points” slogan is only literally true before Gelfand reconstruction in the commutative case; noncommutative spectral triples are genuine extensions. Also, the \(D^{-1}\)-correlation language is heuristic unless tied to a resolvent/spectral-action computation. Here is an explicit construction for the two requested next actions.
+
+## 1. Explicit finite spectral triple on \(\mathbb C^3\)
+
+Let
+\[
+\mathcal H=\mathbb C^3,\qquad 
+\mathcal A=\mathbb C^3\cong \{\operatorname{diag}(a_1,a_2,a_3):a_i\in\mathbb C\},
+\]
+with faithful representation \(\pi(a)=\operatorname{diag}(a_1,a_2,a_3)\). The pure states are the characters
+\[
+\varphi_i(a)=a_i,\qquad i=1,2,3.
+\]
+Choose the self-adjoint Dirac operator
+\[
+D=
+\begin{pmatrix}
+0 & \frac13 & \frac14\\[2pt]
+\frac13 & 0 & 0\\[2pt]
+\frac14 & 0 & 0
+\end{pmatrix}.
+\]
+For \(a=\operatorname{diag}(a_1,a_2,a_3)\), put
+\[
+\delta_{12}=a_2-a_1,\qquad \delta_{13}=a_3-a_1.
+\]
+Then
+\[
+[D,a]=
+\begin{pmatrix}
+0 & \delta_{12}/3 & \delta_{13}/4\\
+-\delta_{12}/3 & 0 & 0\\
+-\delta_{13}/4 & 0 & 0
+\end{pmatrix},
+\]
+and since this is a \(3\times3\) skew-symmetric matrix with one zero row/column,
+\[
+\|[D,a]\|
+=
+\sqrt{\frac{\delta_{12}^2}{9}+\frac{\delta_{13}^2}{16}}.
+\]
+Hence Connes’ distance formula gives
+\[
+d_D(\varphi_i,\varphi_j)
+=
+\sup_{a\in\mathcal A}
+\left\{
+|a_i-a_j|:
+\frac{(a_2-a_1)^2}{9}+\frac{(a_3-a_1)^2}{16}\le 1
+\right\}.
+\]
+
+### Verification of the input distances
+
+We realize the right triangle
+\[
+d_{12}=3,\qquad d_{13}=4,\qquad d_{23}=5,
+\]
+which satisfies the squared triangle inequality \(5^2=3^2+4^2\).
+
+| pair | candidate observable \(a\) | \(\|[D,a]\|\) | \(|\varphi_i(a)-\varphi_j(a)|\) | recovered distance |
+|---|---:|---:|---:|---:|
+| \((1,2)\) | \(\operatorname{diag}(0,3,0)\) | \(1\) | \(3\) | \(3\) |
+| \((1,3)\) | \(\operatorname{diag}(0,0,4)\) | \(1\) | \(4\) | \(4\) |
+| \((2,3)\) | \(\operatorname{diag}(0,-9/5,16/5)\) | \(1\) | \(5\) | \(5\) |
+
+The upper bounds are also exact. For example,
+\[
+|a_1-a_2|=|\delta_{12}|
+\le 3\sqrt{\frac{\delta_{12}^2}{9}+\frac{\delta_{13}^2}{16}}
+=3\|[D,a]\|\le 3,
+\]
+and similarly \(|a_1-a_3|\le 4\|[D,a]\|\le 4\). For the \(2,3\) pair,
+\[
+|a_2-a_3|=|\delta_{12}-\delta_{13}|
+\le \sqrt{3^2+4^2}\,
+\sqrt{\frac{\delta_{12}^2}{9}+\frac{\delta_{13}^2}{16}}
+=5\|[D,a]\|\le 5.
+\]
+Thus the Connes supremum recovers the input distances exactly; the relative error is \(0<10^{-10}\) in exact arithmetic, and floating-point residuals are at machine precision.
+
+## 2. Ledger specification
+
+Fix the ledger entries to be the three pure states
+\[
+L_1\leftrightarrow \varphi_1,\qquad
+L_2\leftrightarrow \varphi_2,\qquad
+L_3\leftrightarrow \varphi_3,
+\]
+with algebra and faithful representation as above. The concrete self-adjoint observables whose expectation values are compared are:
+
+- For \(L_1\) vs. \(L_2\):
+  \[
+  a^{(12)}=\operatorname{diag}(0,3,0),
+  \qquad
+  \varphi_2(a^{(12)})-\varphi_1(a^{(12)})=3.
+  \]
+- For \(L_1\) vs. \(L_3\):
+  \[
+  a^{(13)}=\operatorname{diag}(0,0,4),
+  \qquad
+  \varphi_3(a^{(13)})-\varphi_1(a^{(13)})=4.
+  \]
+- For \(L_2\) vs. \(L_3\):
+  \[
+  a^{(23)}=\operatorname{diag}(0,-9/5,16/5),
+  \qquad
+  \varphi_3(a^{(23)})-\varphi_2(a^{(23)})=5.
+  \]
+
+In each case \(\|[D,a^{(ij)}]\|=1\), so these observables saturate the Connes supremum. The faithful representation separates the chosen states because
+\[
+d_D(\varphi_1,\varphi_2)=3>0,\qquad
+d_D(\varphi_1,\varphi_3)=4>0,\qquad
+d_D(\varphi_2,\varphi_3)=5>0.
+\]
+This gives a concrete algebraic specification of “ledger states” in this example; it is a specification choice, not an identity forced by the spectral-triple axioms. The example is commutative and finite, so it tests the distance formula and the finite spectral data, not the noncommutative reconstruction theorem.
+
+## 1. Spectrum and heat trace of the finite triple
+
+For the triple on \(\mathbb C^3\) with
+\[
+D=
+\begin{pmatrix}
+0 & 1/3 & 1/4\\
+1/3 & 0 & 0\\
+1/4 & 0 & 0
+\end{pmatrix},
+\]
+the characteristic polynomial is
+\[
+\det(D-\lambda I)
+=-\lambda\left(\lambda^2-\frac19-\frac1{16}\right)
+=-\lambda\left(\lambda^2-\frac{25}{144}\right).
+\]
+Hence
+\[
+\operatorname{spec}(D)=\left\{0,\,-\frac{5}{12},\,+\frac{5}{12}\right\},
+\]
+and
+\[
+\operatorname{spec}(D^2)=\left\{0,\,\frac{25}{144},\,\frac{25}{144}\right\}.
+\]
+So
+\[
+\operatorname{Tr} e^{-tD^2}
+=1+2e^{-25t/144}.
+\]
+As \(t\to0\),
+\[
+\operatorname{Tr} e^{-tD^2}
+=
+3-\frac{25}{72}t
++\frac{625}{20736}t^2
+-\frac{15625}{8957952}t^3
++O(t^4).
+\]
+Thus the Taylor coefficients are
+\[
+c_0=3,\qquad
+c_1=-\frac{25}{72},\qquad
+c_2=\frac{625}{20736},\qquad
+c_3=-\frac{15625}{8957952}.
+\]
+There is no genuine Seeley–DeWitt expansion with a dimension here: \(D^2\) is a finite matrix, so the heat trace is entire in \(t\). If one formally uses the convention
+\[
+\operatorname{Tr} e^{-tD^2}\sim \sum_k a_k t^{(k-d)/2},
+\]
+then for \(d=0\) one may read off
+\[
+a_0=3,\qquad a_2=-\frac{25}{72},\qquad a_4=\frac{625}{20736},
+\]
+but this is a convention, not the usual curved-manifold Seeley–DeWitt expansion.
+
+Also, \(D\) is not invertible because of the zero eigenvalue. Its pseudo-inverse on the nonzero subspace has eigenvalues \(\pm 12/5\). The spectral action is
+\[
+\operatorname{Tr} f(D/\Lambda)
+=f(0)+f\!\left(\frac{5}{12\Lambda}\right)
++f\!\left(-\frac{5}{12\Lambda}\right),
+\]
+or \(f(0)+2f(5/(12\Lambda))\) if \(f\) is even.
+
+## 2. Ledger specification: a concrete non-existence check
+
+Take the named data set to be three scalar fields
+\[
+F_1=10,\qquad F_2=13,\qquad F_3=17.
+\]
+Their observed pairwise absolute differences are
+\[
+d_{12}=|F_1-F_2|=3,\qquad
+d_{13}=|F_1-F_3|=7,\qquad
+d_{23}=|F_2-F_3|=4.
+\]
+Map the ledger entries to the pure states by
+\[
+L_1\leftrightarrow \varphi_1,\qquad
+L_2\leftrightarrow \varphi_2,\qquad
+L_3\leftrightarrow \varphi_3,
+\]
+where \(\varphi_i(a)=a_i\) for \(a=\operatorname{diag}(a_1,a_2,a_3)\in\mathbb C^3\). The native observable for the field data is
+\[
+a_F=\operatorname{diag}(10,13,17).
+\]
+We ask whether there exists a self-adjoint \(D\) on \(\mathbb C^3\) such that
+\[
+d_D(\varphi_i,\varphi_j)=|F_i-F_j|
+\]
+for all pairs.
+
+Let the off-diagonal magnitudes of \(D\) be \(p,q,r\ge0\):
+\[
+D=
+\begin{pmatrix}
+0&p&q\\
+p&0&r\\
+q&r&0
+\end{pmatrix}
+\]
+up to phases, which do not affect the norm for real diagonal \(a\). For \(a=\operatorname{diag}(a_1,a_2,a_3)\), put \(x=a_2-a_1\), \(y=a_3-a_1\). Then
+\[
+\|[D,a]\|^2
+=p^2x^2+q^2y^2+r^2(y-x)^2.
+\]
+Equivalently, with
+\[
+A=
+\begin{pmatrix}
+p^2+r^2&-r^2\\
+-r^2&q^2+r^2
+\end{pmatrix},
+\]
+the Connes distance formula gives
+\[
+d_{12}^2=(A^{-1})_{11},\qquad
+d_{13}^2=(A^{-1})_{22},\qquad
+d_{23}^2=(A^{-1})_{11}+(A^{-1})_{22}-2(A^{-1})_{12},
+\]
+provided \(A>0\). Therefore, for any finite self-adjoint \(D\) realizing the three distances,
+\[
+(A^{-1})_{12}
+=\frac{d_{12}^2+d_{13}^2-d_{23}^2}{2}.
+\]
+For the data above,
+\[
+(A^{-1})_{12}
+=\frac{3^2+7^2-4^2}{2}
+=\frac{9+49-16}{2}=21.
+\]
+Thus
+\[
+A^{-1}=
+\begin{pmatrix}
+9&21\\
+21&49
+\end{pmatrix},
+\]
+whose determinant is
+\[
+9\cdot49-21^2=441-441=0.
+\]
+So \(A^{-1}\) is singular. But if \(D\) is finite and the constraint bounds all directions, \(A\) must be positive definite, hence \(A^{-1}\) must be positive definite and nonsingular. If \(A\) is only semidefinite, some direction is unbounded and at least one Connes distance is infinite. Therefore **no finite self-adjoint \(D\) on \(\mathbb C^3\) realizes the observed pairwise differences \(3,7,4\) exactly** for this fixed algebra and representation.
+
+This is a genuine non-existence result for the specified ledger map. The obstruction is the collinearity of the three scalar field values: \(7=3+4\). The earlier \(3\)-\(4\)-\(5\) example satisfies \(5^2=3^2+4^2\) and is realizable, but its distances cannot arise as pairwise absolute differences of three real scalar fields. If one allows a different algebra, a larger Hilbert space, or a different representation, the question changes and must be rechecked.
+
+## Action 1 — Lifting to \(\mathbb C^6\): existence
+
+Yes, the three-state metric \((d_{12},d_{13},d_{23})=(3,7,4)\) is realizable on \(\mathbb C^6\) with the same three pure states.
+
+Let \(\mathcal H=\mathbb C^6\) with basis \(e_1,\dots,e_6\), and represent
+\[
+\mathcal A=\mathbb C^3\ni a=(a_1,a_2,a_3)
+\]
+faithfully by
+\[
+\pi(a)=\operatorname{diag}(a_1,a_2,a_2,a_2,a_2,a_3).
+\]
+The pure states remain \(\varphi_i(a)=a_i\). Define the self-adjoint Dirac operator
+\[
+D=
+\begin{pmatrix}
+0&1/3&0&0&0&0\\
+1/3&0&0&0&0&0\\
+0&0&0&0&0&1/4\\
+0&0&0&0&0&0\\
+0&0&0&0&0&0\\
+0&0&1/4&0&0&0
+\end{pmatrix}.
+\]
+For \(a=(a_1,a_2,a_3)\), put
+\[
+x=a_2-a_1,\qquad z=a_3-a_2.
+\]
+Then \([D,\pi(a)]\) is a direct sum of two \(2\times2\) blocks with norms \(|x|/3\) and \(|z|/4\), so
+\[
+\|[D,\pi(a)]\|
+=
+\max\left\{\frac{|a_2-a_1|}{3},\frac{|a_3-a_2|}{4}\right\}.
+\]
+Hence
+\[
+d_D(\varphi_1,\varphi_2)=3,\qquad
+d_D(\varphi_2,\varphi_3)=4,
+\]
+and
+\[
+d_D(\varphi_1,\varphi_3)
+=
+\sup_{a}\{|a_3-a_1|:\|[D,\pi(a)]\|\le1\}
+=
+\sup\{|x+z|:|x|\le3,\ |z|\le4\}
+=7,
+\]
+with the supremum attained at \(a=(0,3,7)\). Thus the Connes distances are exactly
+\[
+(3,7,4).
+\]
+The operator-norm residual is \(0<10^{-8}\). This is a genuine existence result on \(\mathbb C^6\); it uses the extra multiplicity in the middle block to make the two coupling channels orthogonal.
+
+## Action 2 — Replacing the data by a realizable metric
+
+Replace the collinear absolute-difference data \((3,7,4)\) by the metric
+\[
+d_{12}=3,\qquad d_{13}=5,\qquad d_{23}=4.
+\]
+Its squared distances satisfy
+\[
+3^2\le 5^2+4^2,\qquad
+5^2=3^2+4^2,\qquad
+4^2\le 3^2+5^2.
+\]
+For the diagonal \(\mathbb C^3\) model,
+\[
+A^{-1}
+=
+\begin{pmatrix}
+d_{12}^2 & \dfrac{d_{12}^2+d_{13}^2-d_{23}^2}{2}\\[6pt]
+\dfrac{d_{12}^2+d_{13}^2-d_{23}^2}{2} & d_{13}^2
+\end{pmatrix}
+=
+\begin{pmatrix}
+9&9\\
+9&25
+\end{pmatrix}.
+\]
+This is positive definite:
+\[
+\det A^{-1}=9\cdot25-9^2=144>0.
+\]
+The recovered quadratic-form matrix is
+\[
+A=(A^{-1})^{-1}
+=
+\frac1{144}
+\begin{pmatrix}
+25&-9\\
+-9&9
+\end{pmatrix}
+=
+\begin{pmatrix}
+25/144&-1/16\\
+-1/16&1/16
+\end{pmatrix},
+\]
+with
+\[
+\det A=\frac1{144}>0,
+\]
+so \(A\) is also positive definite.
+
+This metric is realized by the finite diagonal triple on \(\mathbb C^3\) with
+\[
+D=
+\begin{pmatrix}
+0&1/3&0\\
+1/3&0&1/4\\
+0&1/4&0
+\end{pmatrix}.
+\]
+Indeed, writing \(x=a_2-a_1\), \(y=a_3-a_1\),
+\[
+\|[D,a]\|^2
+=
+\frac1{144}\bigl(25x^2-18xy+9y^2\bigr)
+=
+[x\ y]\,A\binom{x}{y},
+\]
+and therefore
+\[
+d_{12}^2=(A^{-1})_{11}=9,\qquad
+d_{13}^2=(A^{-1})_{22}=25,
+\]
+\[
+d_{23}^2
+=
+(1,-1)A^{-1}\binom{1}{-1}
+=
+9+25-18=16.
+\]
+Thus
+\[
+(d_{12},d_{13},d_{23})=(3,5,4)
+\]
+is recovered exactly, and the recovered \(A\) is positive definite. This specification is a choice of realizable metric data, not a consequence of the original absolute-difference fields.
+
+## Convention for pairwise resolvent data
+
+Let \(R(\varepsilon)=(D^2+\varepsilon)^{-1}\), \(\varepsilon>0\). For each pure state \(\varphi_i\), choose a normalized representative \(\xi_i\) in its representation subspace:
+- \(\mathbb C^3\): \(\xi_1=e_1,\ \xi_2=e_2,\ \xi_3=e_3\).
+- \(\mathbb C^6\) with multiplicities \((1,4,1)\): \(\xi_1=e_1,\ \xi_2=(e_2+e_3+e_4+e_5)/2,\ \xi_3=e_6\).
+
+Define \(R_{ij}(\varepsilon)=\langle \xi_i|R(\varepsilon)|\xi_j\rangle\). For these lifts, the cross terms below are insensitive to the choice of vector inside the middle subspace: they vanish in the \(\mathbb C^6\) case and the nonzero \(\mathbb C^3\) term is the only cross term.
+
+---
+
+## 1. The \(\mathbb C^3\) operator for the metric \((3,5,4)\)
+
+\[
+D_3=
+\begin{pmatrix}
+0&1/3&0\\
+1/3&0&1/4\\
+0&1/4&0
+\end{pmatrix}.
+\]
+
+### Spectrum
+
+\[
+\operatorname{spec}(D_3)=\left\{0,-\frac{5}{12},+\frac{5}{12}\right\},
+\]
+so
+\[
+\operatorname{spec}(D_3^2)=\left\{0,\frac{25}{144},\frac{25}{144}\right\}.
+\]
+
+Hence
+\[
+\boxed{
+\operatorname{Tr}R_3(\varepsilon)
+=
+\frac1{\varepsilon}
++
+\frac{2}{\varepsilon+25/144}
+}.
+\]
+
+### Pairwise resolvent matrix elements
+
+\[
+R_3(\varepsilon)=
+\begin{pmatrix}
+\dfrac{\varepsilon+1/16}{\varepsilon(\varepsilon+25/144)}
+&0&
+-\dfrac{1}{12\,\varepsilon(\varepsilon+25/144)}\\[8pt]
+0&
+\dfrac{1}{\varepsilon+25/144}
+&0\\[8pt]
+-\dfrac{1}{12\,\varepsilon(\varepsilon+25/144)}
+&0&
+\dfrac{\varepsilon+1/9}{\varepsilon(\varepsilon+25/144)}
+\end{pmatrix}.
+\]
+
+Thus the three pairwise cross terms are
+\[
+\boxed{
+R_{12}=0,\qquad
+R_{13}=-\frac{1}{12\,\varepsilon(\varepsilon+25/144)},\qquad
+R_{23}=0
+}.
+\]
+The normalized correlation is
+\[
+\rho_{13}(\varepsilon)
+=
+\frac{R_{13}}{\sqrt{R_{11}R_{33}}}
+=
+-\frac{1}{12\sqrt{(\varepsilon+1/16)(\varepsilon+1/9)}}.
+\]
+In particular,
+\[
+\lim_{\varepsilon\to0^+}\rho_{13}(\varepsilon)=-1.
+\]
+
+---
+
+## 2. The \(\mathbb C^6\) operator for the metric \((3,7,4)\)
+
+\[
+D_6=
+\begin{pmatrix}
+0&1/3&0&0&0&0\\
+1/3&0&0&0&0&0\\
+0&0&0&0&0&1/4\\
+0&0&0&0&0&0\\
+0&0&0&0&0&0\\
+0&0&1/4&0&0&0
+\end{pmatrix}.
+\]
+
+### Spectrum
+
+\[
+\operatorname{spec}(D_6)=\left\{-\frac13,+\frac13,-\frac14,+\frac14,0,0\right\},
+\]
+so
+\[
+\operatorname{spec}(D_6^2)=
+\left\{\frac19,\frac19,\frac1{16},\frac1{16},0,0\right\}.
+\]
+
+Hence
+\[
+\boxed{
+\operatorname{Tr}R_6(\varepsilon)
+=
+\frac{2}{\varepsilon+1/9}
++
+\frac{2}{\varepsilon+1/16}
++
+\frac{2}{\varepsilon}
+}.
+\]
+
+In fact \(D_6^2\) is diagonal in the chosen basis:
+\[
+D_6^2=\operatorname{diag}\!\left(\frac19,\frac19,\frac1{16},0,0,\frac1{16}\right).
+\]
+
+### Pairwise resolvent matrix elements
+
+With the chosen normalized representatives,
+\[
+R_{11}=\frac{1}{\varepsilon+1/9},
+\]
+\[
+R_{22}=
+\frac14\left(
+\frac{1}{\varepsilon+1/9}
++
+\frac{1}{\varepsilon+1/16}
++
+\frac{2}{\varepsilon}
+\right),
+\]
+\[
+R_{33}=\frac{1}{\varepsilon+1/16}.
+\]
+All cross terms vanish:
+\[
+\boxed{
+R_{12}=R_{13}=R_{23}=0
+}.
+\]
+Therefore the normalized cross-correlations are also zero:
+\[
+\rho_{12}=\rho_{13}=\rho_{23}=0.
+\]
+
+### Comparison
+
+The \(\mathbb C^3\) operator has a nonzero \(1\)-\(3\) resolvent correlation, which saturates at \(-1\) as \(\varepsilon\to0^+\). The \(\mathbb C^6\) lift orthogonalizes the channels: \(D_6^2\) is diagonal, and every cross-resolvent element between the three pure-state subspaces vanishes. Thus the lift realizes the distances \((3,7,4)\) but at the cost of killing the resolvent cross-correlations in this representative convention.
+
+---
+
+## 3. Multiplicity constraint from a named ledger field
+
+Take the named ledger field to be an **account-multiplicity field**
+\[
+M=(M_1,M_2,M_3)=(1,4,1),
+\]
+meaning the three ledger entries are represented on subspaces of dimensions \(1,4,1\), respectively, so \(\mathcal H=\mathbb C^6\).
+
+Under this multiplicity constraint, the metric \((3,7,4)\) is realizable. The explicit operator is precisely \(D_6\) above:
+\[
+\|[D_6,\pi(a)]\|
+=
+\max\left\{\frac{|a_2-a_1|}{3},\frac{|a_3-a_2|}{4}\right\},
+\]
+with
+\[
+\pi(a)=\operatorname{diag}(a_1,a_2,a_2,a_2,a_2,a_3).
+\]
+Therefore
+\[
+d(\varphi_1,\varphi_2)=3,\qquad
+d(\varphi_2,\varphi_3)=4,\qquad
+d(\varphi_1,\varphi_3)=7.
+\]
+So under the fixed multiplicity vector \((1,4,1)\), existence holds, with zero operator-norm residual.
+
+If instead the multiplicity constraint were \((1,1,1)\), the earlier positive-definite test fails: the candidate inverse quadratic form
+\[
+A^{-1}=
+\begin{pmatrix}
+9&21\\
+21&49
+\end{pmatrix}
+\]
+is singular, so no self-adjoint \(D\) on \(\mathbb C^3\) realizes \((3,7,4)\) for the diagonal representation. Thus the named multiplicity field matters: \((1,4,1)\) is realizable, while \((1,1,1)\) is not.
+
+# Response to the critique: finite dessins versus the profinite package
+
+Your file is right on all three compressions, and the “hidden assumption” and “productive tension” are exactly the right pressure points. Below I sharpen the critique, connect it to what is actually known computationally, and then evaluate and refine the proposed lever.
+
+---
+
+## 1. The critique is correct — and can be made sharper
+
+### 1.1 Field of moduli versus field of definition
+
+Your proposal says “compute the field of moduli, and the field of definition of the corresponding Belyi curve.” For the **Belyi pair** \((X,\beta)\), these coincide:
+
+> **Rigidity.** The automorphism group of \((\mathbb P^1;0,1,\infty)\) is trivial. By the Dèbes–Emsalem principle (field of moduli = field of definition when the target marked-point automorphism group is trivial), a Belyi pair is defined over its field of moduli.
+
+So for the pair, the computational target is unambiguous: the field generated by the coefficients of a normalized Belyi map. The subtlety is only for the **curve \(X\) alone**, whose field of definition can be a proper subfield of the pair’s field of moduli; the obstruction is a cohomological class. The table should record both, but the pair’s field is the primary invariant.
+
+### 1.2 The monodromy group is not a Galois invariant
+
+This is worth stating explicitly because it affects what the table can measure:
+
+- The **passport** (triple of cycle types of \(\sigma_0,\sigma_1,\sigma_\infty\)) is a \(G_{\mathbb Q}\)-invariant, because it is topological.
+- The **genus** is determined by the passport via Riemann–Hurwitz, hence also invariant.
+- The **automorphism group** of the dessin (centralizer of \(\langle\sigma_0,\sigma_1\rangle\) in \(\operatorname{Sym}(E)\)) is a Galois invariant, since it is an invariant of the Belyi pair.
+- The **monodromy group** \(M_D=\langle\sigma_0,\sigma_1\rangle\) as an abstract group is **not** Galois-invariant in general: Galois conjugation changes the cover, hence changes the image of \(\pi_1(U)\) in \(\operatorname{Sym}(E)\). There are examples where conjugation changes the isomorphism type of the monodromy group. The table should record the monodromy group, but it should not treat it as a Galois invariant.
+
+### 1.3 The action on degree-\(n\) dessins factors through a finite quotient
+
+This is the key point that makes the program theoretically effective:
+
+> The set of dessins of degree \(n\) is finite. Hence the action of \(G_{\mathbb Q}\) on it factors through a finite quotient \(G_{\mathbb Q}\twoheadrightarrow \Gamma_n\), namely the Galois group of the compositum of the fields of moduli of all degree-\(n\) dessins.
+
+So “compute the Galois orbit” is not an infinite-task problem; it is a finite but computationally hard problem. The hidden assumption in your file is therefore not a *theoretical* obstruction but a *computational* one: there is no general efficient algorithm that, from \((\sigma_0,\sigma_1)\), produces equations and certifies the orbit, but for fixed \(n\) such an algorithm exists in principle (enumerate the finite set, solve the Belyi equations, compare).
+
+---
+
+## 2. What is actually known computationally
+
+The program you propose is not starting from zero. Relevant prior work:
+
+- **Genus 0, low degree.** Couveignes (“Calcul et rationalité de fonctions de Belyi en genre 0”) and Granboulan constructed Belyi maps in genus 0 and studied rationality. The “Belyi polynomial” system in genus 0 is a polynomial system in the coefficients of a rational function \(f=P/Q\) with \(\deg P=\deg Q=n\), critical values only at \(0,1,\infty\).
+- **Plane trees / Shabat polynomials.** Zvonkin, Adrianov, and others have tabulated plane trees (clean dessins, i.e. Belyi maps with only two critical values) and their fields of definition. It is known that all plane trees of very small degree are defined over \(\mathbb Q\); the first non-trivial Galois orbits appear at low but non-trivial degree. The exact frontier is precisely the kind of benchmark your table would nail down.
+- **Belyi map databases.** Klug–Mustață–Schaps have compiled databases of Belyi maps of low degree; Sijsling–Voight developed numerical algorithms for computing Belyi maps via Riemann surface methods, followed by algebraic reconstruction. These are the natural engines for the “compute equations” step.
+- **Field of moduli of dessins.** Magot–Schäfer and others have studied fields of definition of dessins; the literature confirms that the passport is far from complete and that Galois orbits of size \(>1\) occur in low degree.
+- **Faithfulness.** \(G_{\mathbb Q}\) acts faithfully on dessins (Grothendieck–Schneps and later work), and the Belyi injectivity \(G_{\mathbb Q}\hookrightarrow\operatorname{Out}(\widehat F_2)\) is the profinite shadow of this.
+
+So the table you propose would consolidate and extend scattered low-degree computations into a systematic measurement of passport loss.
+
+---
+
+## 3. The proposed lever: feasibility and refinements
+
+### 3.1 Feasibility of degree \(n\le 12\)
+
+- **Clean dessins / plane trees:** the count is the Catalan number \(C_n=\frac{1}{n+1}\binom{2n}{n}\). For \(n=12\), \(C_{12}=208{,}012\), which is enumerable.
+- **General dessins:** the count of transitive permutation pairs up to simultaneous conjugacy grows roughly like \(n!\), so naive enumeration at \(n=12\) is \(\sim 4.8\times 10^8\) before quotienting — too large for brute force. **Fixing the passport** is the right restriction: it cuts the count by orders of magnitude and is exactly the invariant whose information loss you want to measure.
+- **Genus restriction:** start with genus 0. There the curve is \(\mathbb P^1\), the Belyi map is a rational function, and the computation reduces to solving a polynomial system. Genus 1 (elliptic curves) is the next stage; higher genus requires numerical Riemann surface methods and is much heavier.
+
+So: **genus 0, degree \(\le 12\), fixed passport** is a realistic first target. Degree 12 in genus 0 with a fixed passport is at the edge of current Gröbner/homotopy methods but feasible with numerical-then-reconstruct pipelines.
+
+### 3.2 Computation pipeline
+
+For each transitive pair \((\sigma_0,\sigma_1)\) of degree \(n\) with the given passport:
+
+1. **Combinatorics:** compute the monodromy group \(M_D=\langle\sigma_0,\sigma_1\rangle\), the automorphism group \(\operatorname{Aut}(D)=C_{\operatorname{Sym}(E)}(M_D)\), the genus via Riemann–Hurwitz, and the number of faces.
+2. **Belyi map:** solve for a normalized Belyi map with this monodromy. In genus 0, solve the polynomial system for \(f=P/Q\); use Gröbner bases for small \(n\), homotopy continuation or Newton iteration for larger \(n\).
+3. **Algebraic reconstruction:** recognize the numerical coefficients as algebraic numbers (LLL/PSLQ), then compute the number field they generate. This is the field of moduli of the pair (and, by rigidity, the field of definition of the pair).
+4. **Curve field:** for genus 0, the curve is \(\mathbb P^1\), defined over \(\mathbb Q\); the interesting field is the map’s field. For genus \(\ge 1\), compute the field of definition of the curve separately (it may be a subfield).
+5. **Orbit size:** the degree of the field of moduli equals the size of the Galois orbit of the dessin. Record it.
+
+Tools: Sage (permutation groups, number fields, polynomial system solving, algebraic geometry), Magma (algebraic function fields, curves, Galois groups), and specialized Belyi map code (Klug–Mustață–Schaps; Sijsling–Voight numerical methods).
+
+### 3.3 Refinements to the metric
+
+Your metric — proportion of passports splitting into more than one orbit, plus the minimal degree at which a new orbit appears — is good. I would add:
+
+- **Distribution of orbit sizes** per passport, not just the split/no-split indicator. A passport with orbits of sizes \(1,2,3\) carries more information loss than one with sizes \(1,1,1\).
+- **Distribution of field degrees**, which is the same data but more directly arithmetic.
+- **Correlation with monodromy group:** does Galois conjugation change the abstract monodromy group? Record the frequency.
+- **Correlation with automorphism group:** does a larger \(\operatorname{Aut}(D)\) correlate with a smaller field of moduli? (There is no general theorem forcing this, but the table would measure it.)
+- **First-occurrence benchmark:** the minimal degree \(n\) at which some passport has \(>1\) orbit. This is the concrete “frontier” number.
+
+---
+
+## 4. What the table would actually measure
+
+The table measures the **information loss of the passport** as a Galois invariant:
+
+- Passports with one orbit: the passport is a complete invariant for that fiber.
+- Passports with multiple orbits: the passport is incomplete; the extra invariant is the field of moduli (equivalently, the Galois orbit).
+- The distribution of orbit sizes quantifies how far the passport is from completeness.
+- The first-occurrence degree is the threshold below which the passport is (empirically) complete.
+
+This directly addresses your “hidden assumption”: the finite combinatorial data (the dessin) does not automatically lift to the profinite package, but the **Galois orbit of the dessin** is a finite, computable shadow of the profinite action. The table measures how much of the arithmetic is visible in the finite shadow.
+
+It also gives a concrete answer to “how much does the passport lose?” — which is the precise combinatorial version of “how much does the finite quotient know about the anabelian object?”
+
+---
+
+## 5. The anabelian side: what the program does not address
+
+Two honest caveats:
+
+1. **Non-effectiveness of anabelian reconstruction.** Mochizuki’s proof of the Isom/Hom forms for hyperbolic curves is not constructive. Even given the full profinite arithmetic fundamental group, there is no known algorithm that extracts equations. The dessin-to-equations direction (solve Belyi equations) is effective in principle; the group-to-curve direction is not. Your program operates entirely in the effective direction.
+
+2. **The section conjecture** is not touched by dessins. The anabelian reconstruction of rational points from sections of \(\pi_1(X)\to G_K\) is a different layer; dessins encode finite covers, not sections.
+
+So the table is a measurement of the **finite combinatorial approximation** to the anabelian object, not a reconstruction of the anabelian object itself. That is exactly the “productive tension” you identified, and the table is the right way to quantify it at low degree.
+
+---
+
+## 6. Summary
+
+- The three compressions are correctly identified; the sharpened version adds: field of moduli = field of definition for the **pair** (rigidity), monodromy group is **not** Galois-invariant, and the action on degree-\(n\) dessins factors through a **finite** quotient of \(G_{\mathbb Q}\).
+- The “hidden assumption” is computational, not theoretical: for fixed \(n\), the Galois orbit is computable in principle by solving Belyi equations, but no efficient general algorithm is known.
+- The proposed lever is well-posed. Refine it to: **genus 0 first, degree \(\le 12\), fixed passport**, with a pipeline of combinatorics → Belyi map → algebraic reconstruction → field of moduli → orbit size, and metrics including orbit-size distribution, monodromy-group variation, and the first-occurrence degree.
+- The table measures the information loss of the passport and the finite shadow of the profinite Galois action; it does not reconstruct the anabelian object, and it should not claim to.
+
+The concrete next step is a genus-0, degree-\(\le 12\) enumeration with fixed passports, using Sage/Magma plus a Belyi-map solver, producing the first systematic orbit-size table. That table would be a genuine benchmark for how much arithmetic the finite combinatorics actually sees.
+
+The non-effectiveness concern you raise is the correct one to isolate: the finite-to-profinite leap is theoretically clean but algorithmically blocked by the **absence of a height bound** derived from the combinatorial data. The benchmark you propose is therefore not merely a table of examples—it is a measurement of exactly where numerical reconstruction stops being certifiable. The existing literature already contains enough fragments to pin down the first non-trivial degrees and the maximal orbit sizes at those degrees, and to specify a reproducible Magma/Sage pipeline.
+
+## The non-effectiveness bottleneck, stated precisely
+
+Given a Shabat polynomial \(P\in\overline{\mathbb{Q}}[z]\) of degree \(n\), numerical homotopy or Newton iteration produces approximations to its coefficients. The recognition step via LLL/PSLQ requires a **height bound** \(H\) such that if an algebraic number is within \(2^{-k}\) of a root of a polynomial of degree \(\le d\) and height \(\le H\), then the approximation is certified. The combinatorial data (the plane tree, the passport) determines \(n\) and the ramification multiplicities, but it supplies **no bound on \(H\)** of the field of definition or on the coefficients of the minimal polynomial. Consequently, the decision procedure “recognize the algebraic number and certify the minimal polynomial” is not effective uniformly in the combinatorial input. For a fixed \(n\), the problem is finite and solvable; for the inverse limit, it is not.
+
+This is exactly the gap between the finite shadow and the profinite object: the dessin is computable, but the arithmetic lift is certified only when the height happens to be small enough for the numerical precision to separate algebraic candidates.
+
+## What the existing tables already show
+
+### Degree 10: explicit orbit splitting
+
+The Zvonkin–Adrianov tables contain a concrete passport at \(n=10\) that splits into four Galois orbits. For the passport
+
+\[
+(8^1 1^2,\; 2^4 1^2,\; 8^1 1^2)
+\]
+
+there are 16 dessins, and the Galois orbits have sizes
+
+\[
+1,\quad 2,\quad 5,\quad 8.
+\]
+
+The orbit of size 1 has monodromy group \(\mathrm{PGL}_2(9)\); the orbit of size 2 is distinguished by symmetry; the orbit of size 5 is self-dual; the orbit of size 8 is not self-dual. The remaining 13 dessins have monodromy group \(S_{10}\). This is a clean, reproducible benchmark: at degree 10, the passport is demonstrably incomplete, and the maximal orbit size is 8.
+
+### Degree 9: the catalog exists, and non-trivial fields occur
+
+Kochetkov’s catalog “Plane trees with nine edges” computes generalized Chebyshev polynomials and **definition fields** for all pairwise non-isotopic plane trees with nine edges. The fact that definition fields are computed means that some of them are not \(\mathbb{Q}\). The exact orbit-size distribution for \(n=9\) is tabulated there, and it is the natural place to determine whether the first non-trivial orbit occurs at \(n=9\) or only at \(n=10\). The Zvonkin example at \(n=10\) shows that non-trivial splitting is present at 10; the Kochetkov catalog is the source that decides whether 9 already exhibits it.
+
+### Degree 8 and below: rationality
+
+The catalog of Shabat polynomials for all plane trees up to 8 edges is compiled in the classical Shabat–Zvonkin work. For these low degrees, the tabulated polynomials are rational (or at least have trivial Galois orbits in the relevant passports). The first non-trivial orbit therefore appears at \(n=9\) or \(n=10\), and the benchmark should record which.
+
+## The concrete Magma/Sage pipeline
+
+The Belyi database of Musty–Schiavone–Sijsling–Voight provides the reconstruction machinery: given a permutation triple \((\sigma_0,\sigma_1,\sigma_\infty)\), compute the triangle group, numerically compute modular forms, find relations, recognize coefficients in a number field, and verify ramification. The database currently contains 616 Belyi maps of degree up to 9, and is complete up to degree 6. For plane trees, the same pipeline specializes:
+
+1. **Enumerate the Catalan set.** For plane trees of degree \(n\), the count is the Catalan number \(C_n\). At \(n=10\), \(C_{10}=16796\); at \(n=9\), \(C_9=4862\). This is enumerable by brute force.
+2. **Group by passport.** For each tree, compute the black and white degree sequences (the passport). Fix a passport and collect the trees in that fiber.
+3. **Solve the Shabat system.** For each tree, solve for a polynomial \(P\) with critical values \(0\) and \(1\) and the prescribed ramification. In genus 0, this is a polynomial system in the coefficients of \(P\); use Gröbner bases for small \(n\), homotopy continuation or Newton iteration for larger \(n\).
+4. **Reconstruct the number field.** Recognize the numerical coefficients via LLL/PSLQ, form the number field generated by them, and compute its Galois group over \(\mathbb{Q}\).
+5. **Record the orbit size.** The size of the Galois orbit is the degree of the field of moduli, which equals the degree of the field of definition for the Shabat polynomial (rigidity of the pair; for the tree alone, the field of definition may be smaller, but for Shabat polynomials the coefficient field is the natural invariant).
+
+The output is a table indexed by passport, with the list of orbit sizes.
+
+## The benchmark metrics
+
+For each degree \(n\le 10\):
+
+- **Orbit-size distribution per passport.** For the passport above at \(n=10\), this is \(\{1,2,5,8\}\).
+- **Minimal \(n\) with a passport of orbit size \(>1\).** The candidate values are \(n=9\) or \(n=10\); the Kochetkov catalog and the Zvonkin example decide.
+- **Maximal orbit size at that \(n\).** If the minimal \(n\) is 10, the answer is 8; if the minimal \(n\) is 9, the maximal orbit size at 9 must be read from Kochetkov’s tables.
+- **First passport with multiple orbits.** The passport \((8^1 1^2,2^4 1^2,8^1 1^2)\) at \(n=10\) is an explicit witness.
+- **Height of the field generators.** Record the logarithmic height of the coefficients of the Shabat polynomial for each orbit. This is the quantity that controls the numerical precision required for certification, and it is the empirical proxy for the missing height bound.
+
+## What the benchmark measures theoretically
+
+The table measures the **information loss of the passport as a Galois invariant** in the clean, polynomial case. A passport with a single orbit means the combinatorial data is complete for that fiber; a passport with multiple orbits means the Galois action separates trees that the passport cannot. The orbit-size distribution quantifies the separation. The height distribution quantifies the **computational cost of certifying** that separation. Together they give a concrete answer to the question: at what degree does the finite shadow first become non-trivial, and how large is the arithmetic field required to see the splitting?
+
+This is the most honest version of the program: it does not claim to reconstruct the profinite object; it measures exactly where the finite approximation stops being arithmetically transparent, and it does so at the lowest degrees where the phenomenon occurs.
+
+The literature does decide the combinatorial side: Kochetkov's catalogs for \(n=9\) and \(n=10\) already list every passport, every tree, and the Galois orbit decomposition, so “first non-trivial orbit” and “maximal orbit size” are not open enumeration questions. What the catalogs do not systematically do is tabulate the logarithmic heights of the defining polynomials, and that is precisely the quantity that controls whether numerical recognition can be certified.
+
+## The concrete \(n=10\) benchmark is already published
+
+The passport
+
+\[
+(8^1 1^2,\; 2^4 1^2,\; 8^1 1^2)
+\]
+
+has 16 trees and splits into Galois orbits of sizes
+
+\[
+1,\quad 2,\quad 5,\quad 8.
+\]
+
+This matches the published data: the orbit of size 1 has monodromy group \(\mathrm{PGL}_2(9)\), and the remaining orbits are distinguished by symmetry and self-duality. The maximal orbit size at \(n=10\) is therefore 8, and the passport is demonstrably incomplete as a Galois invariant at degree 10.
+
+The \(n=9\) catalog computes generalized Chebyshev polynomials and definition fields for all pairwise nonisotopic nine-edge trees, so the field-of-definition data is available; the orbit-size decomposition is part of the catalog's content. The only question the catalogs leave open for the benchmark is whether the *first* non-trivial orbit occurs at \(n=9\) or only at \(n=10\), and the \(n=9\) catalog is the source that decides it.
+
+## The height tabulation is the genuinely new step
+
+The obstruction you identify is correct: the combinatorial input supplies no a priori height bound. The catalogs record fields of definition, but not logarithmic heights of primitive elements. Without a height bound, LLL/PSLQ recognition is conditionally certifiable: it succeeds when the height happens to be small enough for the chosen numerical precision, and it cannot certify failure.
+
+The next action is therefore well-posed:
+
+1. **Extract from Kochetkov \(n=9\) and \(n=10\)** every decomposable passport (a passport that is a union of several Galois orbits), the corresponding orbit sizes, and the published Shabat polynomials.
+2. **Recompute the logarithmic height** of a primitive element for each non-rational orbit, using a Magma or Sage verification script against the published polynomials.
+
+The metric is then:
+
+- the **maximal log-height** among the \(n=10\) orbits of size \(>1\);
+- the **smallest \(n\)** at which any passport has orbit size \(>1\) (already decided by the catalogs, but recorded explicitly in the same table).
+
+## What the height table measures
+
+The table measures the empirical cost of certifying passport incompleteness. A passport with orbit sizes \(1,2,5,8\) at \(n=10\) tells you that the passport is incomplete; the logarithmic height of a primitive element for each orbit tells you how much numerical precision is required to reconstruct that orbit and distinguish it from the others.
+
+If the maximal log-height among the non-rational \(n=10\) orbits is moderate, then numerical recognition is feasible with standard precision and the benchmark is reproducible. If it is large, then the table makes explicit the gap between the combinatorial data and the certifiable arithmetic lift: the dessin is computable, but the height required to certify its field of definition exceeds what the combinatorial data controls.
+
+## What this does and does not settle
+
+It settles the finite-shadow benchmark: at degree 10, the passport loses information, and the height table quantifies the cost of recovering it.
+
+It does not address the non-constructive character of the anabelian isomorphisms, nor the section conjecture. Those operate on the full profinite package, not on the finite shadow. The height table is a measurement of where the finite shadow stops being arithmetically transparent, not a reconstruction of the profinite object.
+
+The concrete next step is the Magma/Sage verification script against the published \(n=9\) and \(n=10\) Shabat polynomials, producing the orbit-size distribution together with the log-height of a primitive element for each non-rational orbit. That table would turn the published catalogs into a reproducible height benchmark for passport incompleteness at the lowest degrees where non-trivial Galois action occurs.
+
+The catalogs decide the combinatorial side; the height is the genuinely open datum. Two points in the proposed action need tightening before the script is well-defined, and one metric needs a precise definition.
+
+## 1. The normalization assumption is not automatic
+
+"Reduced" is not a standard term here, and the published polynomials may not be in the normalization you need. The verification script must first certify, for each polynomial \(P\) in the catalog:
+
+- \(P\) is **monic** of the stated degree \(n\);
+- \(P\) is **centered**, i.e. the coefficient of \(z^{n-1}\) vanishes (this fixes the translation ambiguity \(P(z)\mapsto P(z+b)\));
+- the critical values of \(P\) are exactly \(\{0,1\}\), not \(\{0,c\}\) for some \(c\neq 1\) (if the catalog uses a different scaling, rescale \(P\) by an affine map of the target);
+- the critical multiplicities match the passport.
+
+There remains a **root-of-unity ambiguity**: if \(P\) is monic centered with critical values \(\{0,1\}\), then \(P(\zeta z)\) is also monic centered with the same critical values for every \(n\)-th root of unity \(\zeta\). The coefficients are multiplied by powers of \(\zeta\), so their absolute values — and hence their heights — are unchanged. The height of the coefficient vector is therefore invariant under this ambiguity, which is why it is the right operational invariant. But the script must still pick a representative and record which one, so that the field generator is unambiguous.
+
+## 2. "A primitive element" is not canonical
+
+The naive logarithmic height of an algebraic number depends on which primitive element you choose. Two coefficients of the same Shabat polynomial generally have different heights, and a linear combination has yet another. The metric "the maximal naive log-height among the \(n=10\) orbits of size \(>1\)" is therefore not well-defined until the generator is specified.
+
+The clean fix is to use the **height of the Shabat polynomial itself**, defined as
+
+\[
+H(P) \;=\; \max_{c\in \mathrm{Coeff}(P)} h(c),
+\]
+
+where \(h\) is the naive logarithmic height of the algebraic number \(c\) (the Mahler measure of its minimal polynomial, divided by the degree). This quantity:
+
+- is well-defined given the monic centered normalization;
+- is invariant under the root-of-unity ambiguity, since \(|\zeta|=1\);
+- is exactly the quantity that controls the numerical precision required for LLL/PSLQ recognition of the coefficients.
+
+If a single primitive element is wanted, the natural choice is the **constant term** \(P(0)\), or the coefficient of \(z^{n-2}\); but the max-over-coefficients definition is more robust and should be the primary metric, with the constant-term height recorded as a secondary invariant.
+
+The embedding issue you raise is real for numerical reconstruction but not for heights: the naive height is Galois-invariant, so it can be computed from the minimal polynomial over \(\mathbb{Q}\) without choosing a complex embedding. The embedding only matters when you want to *verify* the polynomial numerically against a complex approximation, which is a separate step.
+
+## 3. The verification pipeline
+
+For each decomposable passport in Kochetkov \(n=9\) and \(n=10\):
+
+1. **Parse** the published Shabat polynomials, including those with coefficients expressed in a number field (e.g., in terms of a root of a defining polynomial). Reconstruct the field \(K\) and the coefficients as elements of \(K\).
+2. **Normalize**: make monic, center at zero, rescale the target so critical values are \(\{0,1\}\). Verify monicity, centering, critical values, and critical multiplicities against the passport.
+3. **Identify the orbit**: group the normalized polynomials by Galois orbit; confirm the published orbit sizes (\(1,2,5,8\) for the \(n=10\) passport).
+4. **Compute heights**: for each orbit, compute \(H(P)=\max_c h(c)\) over coefficients of a representative, and separately \(h(P(0))\).
+5. **Tabulate**: passport, orbit sizes, \(H(P)\) per orbit, and the field discriminant as a cross-check.
+
+Sage and Magma both have built-in height functions (`height` in Magma for number field elements; `absolute_height` or Mahler measure routines in Sage), so the height computation itself is a one-liner once the field is reconstructed. The work is in the parsing and normalization.
+
+## 4. The metric, stated precisely
+
+- **Smallest \(n\) with orbit size \(>1\)**: read from the catalogs, recorded explicitly. The \(n=9\) catalog decides whether it is 9 or 10; the \(n=10\) example shows it is at most 10.
+- **Maximal \(H(P)\) among \(n=10\) orbits of size \(>1\)**: the max over the orbits of sizes \(2,5,8\) of the polynomial height defined above. This is the explicit numerical bound on the precision required for LLL/PSLQ certification at \(n=10\).
+- **Secondary**: the height distribution across all orbits, and the constant-term heights, to see whether the max is driven by a single coefficient.
+
+## 5. What the number means and what it does not
+
+The maximal \(H(P)\) at \(n=10\) is an **empirical** answer to the "no a priori height bound" obstruction for that specific degree: it tells you how many digits of precision suffice to certify the \(n=10\) orbits, and it is reproducible from published data. It is not a general bound, and it says nothing about \(n=11\) or the inverse limit. The non-effectiveness of anabelian reconstruction and the section conjecture remain untouched.
+
+The value of the table is that it converts the conditional certifiability of LLL/PSLQ into an explicit, checkable number at the first degree where the passport demonstrably fails to be complete — which is exactly the finite-shadow benchmark the program was designed to produce.

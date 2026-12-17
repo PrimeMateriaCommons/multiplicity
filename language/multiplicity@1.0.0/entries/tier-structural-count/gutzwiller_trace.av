@@ -1,0 +1,17 @@
+{
+  "schema": "av/glossary-entry/v1",
+  "package": "lexlean.std.multiplicity",
+  "version": "1.0.0",
+  "entry": "gutzwiller_trace",
+  "tier": "structural_count",
+  "glossary_class": "definition_structural_count",
+  "definition": "Gutzwiller trace formula: semiclassical density of states d(E) ≈ Γ(E) + (1/π) Σ_p Σ_{r=1}^∞ A_{p,r} cos(r(S_p/ℏ − π μ_p/2)); orbit proliferation N(T) ~ exp(h_T·T)/(h_T·T).",
+  "claim_strength": "structural_count",
+  "typed_as": "structural_correspondence",
+  "source": "primary",
+  "source_anchor": "contracts/Multiplicity Ontological Foundations.md §6 (Tier 2)",
+  "theorem_obligation": false,
+  "formalization": "d(E) ≈ Γ(E) + (1/π) Σ_p Σ_r A_{p,r} cos(...)",
+  "notes": "Semiclassical approximation; structural correspondence between classical orbit multiplicity and quantum spectral multiplicity.",
+  "status": "declared"
+}

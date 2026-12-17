@@ -1,0 +1,14 @@
+spec = "lexlean/lexicon/1"
+package = "lexlean.std.multiplicity"
+version = "1.0.0"
+language = "1.2"
+imports = ["lexlean.std.bool@1.2.0", "lexlean.std.nat@1.2.0", "prism.arch@1.0.0", "prism.qual@1.0.0", "prism.sec@1.0.0"]
+tier_count = 4
+axiom_policy = "theory_kappa"
+axiom_set_declared = true
+axiom_set_hash = "sha256:0000000000000000000000000000000000000000000000000000000000000000"
+forbidden_axioms = ["propext", "Quot.sound", "Classical.choice", "sorryAx", "*.native_decide.ax_*"]
+tier_1_axiom_cone = "declared-and-hashed"
+tier_2_typed_as = ["count", "structural_correspondence"]
+tier_3_obligation = "none"
+position_note_present = true

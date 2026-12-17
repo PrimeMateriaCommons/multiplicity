@@ -1,0 +1,47 @@
+{
+  "schema": "prism/session/2",
+  "starter": null,
+  "status": {
+    "checked": {
+      "source": "blake3:b6089dd2c17293fca8818da8af0d45b494cb6c8fe344960349458af9c8eafe19",
+      "at": "2026-11-27T23:10:06.171Z",
+      "where": "wasm",
+      "ms": 141,
+      "semanticId": "sha256:ae9f3b3428425eddabada7fc86abd9dc54a8145533819cfabebe2873051a5c3e"
+    },
+    "proved": {
+      "source": "blake3:b6089dd2c17293fca8818da8af0d45b494cb6c8fe344960349458af9c8eafe19",
+      "at": "2026-11-27T23:10:09.663Z",
+      "where": "kernel",
+      "seconds": 0.7,
+      "semanticId": "sha256:ae9f3b3428425eddabada7fc86abd9dc54a8145533819cfabebe2873051a5c3e"
+    },
+    "holo": "/run/media/multiplic/AGI/prismagi/mount/MUTLIPLICITY/multiplicity/Invariants/.prism/build/invariants.holo",
+    "built": {
+      "source": "blake3:b6089dd2c17293fca8818da8af0d45b494cb6c8fe344960349458af9c8eafe19",
+      "page": null,
+      "pageKind": "generated",
+      "path": "/run/media/multiplic/AGI/prismagi/mount/MUTLIPLICITY/multiplicity/Invariants/.prism/build/invariants.holo",
+      "site": "/run/media/multiplic/AGI/prismagi/mount/MUTLIPLICITY/multiplicity/Invariants/.prism/site",
+      "address": "blake3:aa5de6c4d6bb6ca51aa237e7022e9020bd0d4a64a56e36763bc54a4670201d2e",
+      "semanticId": "sha256:ae9f3b3428425eddabada7fc86abd9dc54a8145533819cfabebe2873051a5c3e",
+      "at": "2026-11-27T23:10:09.899Z",
+      "seconds": 0.9,
+      "passed": 1,
+      "total": 1,
+      "builder": "evaluator-guest",
+      "carries": {
+        "snapshot": true,
+        "sources": true,
+        "proof": true
+      }
+    },
+    "lastBuild": {
+      "source": "blake3:b6089dd2c17293fca8818da8af0d45b494cb6c8fe344960349458af9c8eafe19",
+      "result": {
+        "ok": true,
+        "address": "blake3:aa5de6c4d6bb6ca51aa237e7022e9020bd0d4a64a56e36763bc54a4670201d2e"
+      }
+    }
+  }
+}

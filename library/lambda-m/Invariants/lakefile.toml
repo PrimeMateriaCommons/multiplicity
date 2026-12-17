@@ -1,0 +1,6 @@
+name = "invariants_host"
+version = "0.1.0"
+defaultTargets = ["InvariantsHost"]
+
+[[lean_lib]]
+name = "InvariantsHost"

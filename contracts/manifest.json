@@ -1,0 +1,18 @@
+{
+  "schema": "av/contracts-manifest/v1",
+  "verdict": "NOT_EVALUATED",
+  "transmission_classifications": {
+    "Multiplicity Ontological Foundations.md": "local"
+  },
+  "entries": [
+    {
+      "id": "multiplicity-ontological-foundations",
+      "source": "contracts/Multiplicity Ontological Foundations.md",
+      "anchor": "contracts/multiplicity.av",
+      "source_hash": "sha256:aad51b463bed704587311d8d20d2d526c5f6d00061978c1e9d573255a97906c6",
+      "source_type": "doc",
+      "phase": "S0",
+      "verdict": "NOT_EVALUATED"
+    }
+  ]
+}

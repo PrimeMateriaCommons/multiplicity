@@ -1,0 +1,30 @@
+\documentclass[11pt]{article}
+\usepackage[T1]{fontenc}
+\usepackage{amsmath,amssymb}
+\begin{document}
+\section*{Semantic declarations}
+\subsection*{\texttt{governanceTotal}}
+\noindent Kind: \texttt{definition}.\par
+\noindent Type: \texttt{Nat}.\par
+\noindent Definition: \texttt{YangMills.Governance.boundaryCount}.\par
+\noindent Axiom policy: \texttt{none}.\par
+\subsection*{\texttt{planTotal}}
+\noindent Kind: \texttt{definition}.\par
+\noindent Type: \texttt{Nat}.\par
+\noindent Definition: \texttt{(YangMills.Plan.phaseCount + YangMills.Plan.qualityGateCount)}.\par
+\noindent Axiom policy: \texttt{none}.\par
+\subsection*{\texttt{adrTotal}}
+\noindent Kind: \texttt{definition}.\par
+\noindent Type: \texttt{Nat}.\par
+\noindent Definition: \texttt{YangMills.Adr.decisionCount}.\par
+\noindent Axiom policy: \texttt{none}.\par
+\subsection*{\texttt{compileManifest}}
+\noindent Kind: \texttt{definition}.\par
+\noindent Type: \texttt{Nat}.\par
+\noindent Definition: \texttt{((governanceTotal + planTotal) + adrTotal)}.\par
+\noindent Axiom policy: \texttt{none}.\par
+\subsection*{\texttt{manifestTotal}}
+\noindent Kind: \texttt{theorem}.\par
+\noindent Statement: \texttt{(compileManifest = 38)}.\par
+\noindent Axiom policy: \texttt{none}.\par
+\end{document}

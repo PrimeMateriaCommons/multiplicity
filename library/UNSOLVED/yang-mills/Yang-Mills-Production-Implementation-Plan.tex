@@ -1,0 +1,703 @@
+\documentclass[11pt,a4paper]{article}
+
+% -----------------------------------------------------------------------------
+% Self-contained: uses only standard CTAN packages available in TeX Live.
+% Build: pdflatex Yang-Mills-Production-Implementation-Plan.tex
+% -----------------------------------------------------------------------------
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage[margin=2.2cm]{geometry}
+\usepackage{amsmath,amssymb,mathtools}
+\usepackage{booktabs,longtable,array}
+\usepackage{xcolor}
+\usepackage{enumitem}
+\usepackage{listings}
+\usepackage{fancyhdr}
+\usepackage{hyperref}
+
+\hypersetup{
+  colorlinks=true,
+  linkcolor=blue!60!black,
+  urlcolor=blue!55!black,
+  citecolor=green!40!black,
+  pdftitle={Production-Grade Implementation Plan: Prime-Indexed Scalar Spectral Surrogate},
+  pdfsubject={Implementation plan derived from Yang-Mills Toy Model Revision Plan},
+  pdfauthor={Research Engineering}
+}
+
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{\small\textsc{PSSM Production Implementation Plan}}
+\fancyhead[R]{\small v1.0.0 --- 2026-11-22}
+\fancyfoot[L]{\small Internal research-engineering document}
+\fancyfoot[R]{\small Page \thepage}
+
+\lstset{
+  basicstyle=\ttfamily\footnotesize,
+  columns=fullflexible,
+  keepspaces=true,
+  breaklines=true,
+  frame=single,
+  framerule=0.4pt,
+  rulecolor=\color{gray!60},
+  backgroundcolor=\color{gray!4},
+  xleftmargin=1em,
+  xrightmargin=1em,
+  aboveskip=0.8em,
+  belowskip=0.8em
+}
+
+\newcommand{\sourceDoc}{\texttt{Yang-Mills Toy Model Revision Plan.txt}}
+\newcommand{\pkg}{\texttt{pssm}}
+\newcommand{\statuslabel}[1]{\textbf{#1}}
+\newcommand{\claimbox}[1]{%
+  \begin{center}\fbox{\parbox{0.92\linewidth}{#1}}\end{center}}
+
+\title{\textbf{Production-Grade Implementation Plan for the\\Prime-Indexed Scalar Spectral Surrogate Toy Model}%
+\thanks{Engineering specification derived from \sourceDoc{}. All mathematical
+assertions inherit the epistemic status assigned by the source document.}}
+\author{Research Engineering\\PRISMA/AGI Workspace}
+\date{Version 1.0.0 --- 22 November 2026}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+This document specifies the engineering realisation of the revised speculative
+framework described in \sourceDoc{} as a \emph{production-grade research
+software package}: versioned, typed, reproducible, independently verifiable,
+auditable, and governed by explicit claim-labeling rules. The implementation is
+named \pkg{} (Prime-Indexed Spectral Surrogate Model). The plan maps every
+mathematical construct in the source --- prime-indexed scalar surrogates,
+commutative multiset products, conjectured regularised determinants, heuristic
+spectral lower bounds, UV-cutoff oscillator networks, matrix feedback recursion,
+and information-theoretic diagnostics --- onto concrete modules, interfaces,
+tests, and release gates.
+
+The plan deliberately preserves and enforces the source document's boundaries:
+no four-dimensional quantum Yang--Mills theory is built, no Wightman or
+Osterwalder--Schrader axioms are verified, no gauge-invariant continuum limit is
+claimed, and \textbf{no solution to the Yang--Mills existence and mass gap
+problem is asserted}. Conjectures, heuristics, and finite-dimensional numerical
+observations are represented as first-class typed objects and are prevented by
+automated gates from being reported as established results.
+\end{abstract}
+
+\noindent\textbf{Keywords:} reproducible research software, spectral surrogate,
+numerical verification, claim governance, traceability, architecture decision
+record, prime-indexed operators.
+
+\section{Document control}
+\begin{table}[h]
+  \centering
+  \begin{tabular}{ll}
+    \toprule
+    Field & Value \\
+    \midrule
+    Document ID & YM-PLAN-001 \\
+    Version & 1.0.0 \\
+    Status & \statuslabel{Approved for implementation} \\
+    Date & 2026-11-22 \\
+    Owner & Research Engineering (PSSM workstream) \\
+    Source of truth & \sourceDoc{} (local, read-only input) \\
+    Governing ADR & \texttt{ADR-001-Production-Grade-Spectral-Surrogate-Implementation.tex} \\
+    Change policy & Semantic changes require a superseding ADR and a minor/major version bump \\
+    Output location & \texttt{.../mount/UNSOLVED/yang-mills/} (all artefacts stay in this folder) \\
+    \bottomrule
+  \end{tabular}
+\end{table}
+
+\section{Epistemic contract (non-negotiable)}
+\label{sec:contract}
+The source document is a careful demotion of earlier speculative claims. The
+implementation must be at least as careful as the text. The following
+constraints are therefore \emph{hard requirements} with automated enforcement,
+not stylistic preferences.
+
+\claimbox{%
+\textbf{Scope warning.} This package implements a finite-dimensional,
+commutative, scalar, prime-indexed toy model. It is \emph{not} a gauge theory.
+It has no non-Abelian generators, no local gauge covariance, no four-dimensional
+spacetime locality, and no continuum limit. Numerical values such as
+$0.63\,\mathrm{GeV}$ and $1.50\,\mathrm{GeV}$ are internal
+parameterisations of truncated scalar modes, not QCD predictions. The integer
+$503$ is an arbitrary truncation threshold, not a physical scale.}
+
+\begin{longtable}{p{0.9cm}p{5.2cm}p{8.2cm}}
+  \toprule
+  ID & Boundary inherited from the source & Engineering enforcement \\
+  \midrule
+  \endhead
+  H1 & No 4D quantum Yang--Mills field theory is constructed. &
+  No Lie-algebra, connection, link-variable, ghost, or field-strength modules
+  exist in \pkg{}. A negative import test fails if gauge-shaped symbols appear
+  in the public API. \\
+  H2 & Wightman / Osterwalder--Schrader axioms are not verified. &
+  Axiom names may appear only as text in the compliance matrix with status
+  \texttt{UNVERIFIED}. No code path computes or certifies them. \\
+  H3 & No gauge-invariant continuum limit is established. &
+  There is no lattice spacing parameter, no Wilson action, no scale setting, and
+  no extrapolation routine. Configuration schema rejects \texttt{lattice\_spacing}
+  and \texttt{beta} keys. \\
+  H4 & No Clay Millennium Prize solution is claimed or implied. &
+  CI claim-linter rejects the forbidden-claim lexicon (Appendix~\ref{app:lexicon})
+  in source, docs, commit messages, release notes, and generated reports. \\
+  H5 & Every assertion is labelled conjecture, heuristic, or numerical
+  observation. &
+  Mandatory \texttt{EpistemicStatus} field on all results, diagnostics, report
+  rows, and stored artefacts; serialisation fails closed on unknown labels. \\
+  H6 & Physical units are never attached without provenance. &
+  Values in GeV carry a \texttt{units} field and a \texttt{provenance} field.
+  Default provenance for toy values is \texttt{INTERNAL\_PARAMETERISATION}. \\
+  H7 & Integer labels are not mass scales. &
+  Prime infimum $\min p_i = 2$ is stored as an arithmetic fact with status
+  \texttt{FACT}; any downstream use in an energy-gap narrative requires a
+  reviewed ADR amendment. \\
+  \bottomrule
+\end{longtable}
+
+\section{Goals and non-goals}
+\subsection{Goals}
+\begin{enumerate}[label=G\arabic*,leftmargin=2em]
+  \item \textbf{Faithful encoding.} Every definition and declared assumption in
+  the source has a single, unambiguous implementation and a traceable test.
+  \item \textbf{Reproducibility.} A clean-machine rebuild reproduces every
+  published number and figure from pinned inputs, pinned dependencies, and a
+  recorded seed within a stated numerical tolerance.
+  \item \textbf{Verification hierarchy.} Exact rational checks for algebraic
+  identities; high-precision oracle checks for analytic quantities; property
+  tests for structural invariants; regression fixtures for numerical outputs.
+  \item \textbf{Claim governance.} Machine-enforced separation of proved facts,
+  conjectures, conditional heuristics, and numerical observations.
+  \item \textbf{Traceability.} Source section $\rightarrow$ module $\rightarrow$
+  test $\rightarrow$ ADR decision $\rightarrow$ release artefact is
+  bidirectional and machine-readable.
+  \item \textbf{Operational quality.} Strict typing, linting, SBOM, dependency
+  hashing, CI/CD gates, semantic versioning, signed provenance, and a documented
+  release/rollback procedure.
+  \item \textbf{Documentation.} A mathematical specification, generated API
+  reference, this plan, and a governing ADR live beside the code and are
+  versioned with it.
+  \item \textbf{Measured performance.} Vectorised kernels with declared
+  complexity and benchmark gates for the supported truncation regime
+  ($N \le 10^4$ modes by default).
+\end{enumerate}
+
+\subsection{Non-goals}
+\begin{enumerate}[label=NG\arabic*,leftmargin=2em]
+  \item Constructing or approximating a four-dimensional gauge theory (H1).
+  \item Verifying any QFT axiom system (H2) or cluster decomposition.
+  \item Introducing lattice gauge actions, Wilson loops, RG flow, $\Lambda_{\rm QCD}$,
+  dimensional transmutation, or continuum/thermodynamic extrapolation (H3).
+  \item Claiming, hinting at, or benchmarking against a mass-gap proof (H4).
+  \item Treating lattice glueball masses as validation targets; the comparison
+  table is explicitly illustrative and generated from a compliance matrix.
+  \item Interpreting entropy or KL-divergence decay as evidence of a spectral gap.
+  \item Building a distributed service platform, message bus, or web UI for a
+  finite-dimensional numerical library.
+\end{enumerate}
+
+\section{Best-practice baseline}
+``Production grade'' is defined operationally by the table below. Each practice
+is chosen because it reduces a concrete failure mode identified in the source
+document (overclaiming, unstated assumptions, unreproducible numbers, and
+ambiguous provenance).
+
+\begin{longtable}{p{3.0cm}p{5.0cm}p{7.3cm}}
+  \toprule
+  Area & Practice & Concrete mechanism in \pkg{} \\
+  \midrule
+  \endhead
+  Version control & Trunk-based development, protected main branch, conventional
+  commits & \texttt{Conventional Commits 1.0}; every commit references a work-item
+  ID; signed commits for releases. \\
+  Versioning & Semantic Versioning 2.0.0 + PEP 440 & \texttt{MAJOR.MINOR.PATCH};
+  any semantic change to a conjecture label or diagnostic requires MINOR or MAJOR
+  bump. \\
+  Typing & Strict static typing & \texttt{mypy --strict} and \texttt{pyright strict}
+  on \texttt{src/}; public API is fully annotated; \texttt{py.typed} shipped. \\
+  Style & Deterministic format/lint & \texttt{ruff} format + lint; \texttt{pre-commit}
+  hooks; zero-warning policy. \\
+  Testing & Test pyramid + property-based testing & Unit, property, integration,
+  regression, and \emph{negative} tests; \texttt{Hypothesis} for algebraic laws. \\
+  Numerical assurance & Two-oracle verification & \texttt{fractions.Fraction}/\texttt{sympy}
+  for exact identities; \texttt{mpmath} at 50 decimal digits for analytic residuals;
+  NumPy/SciPy for production speed. \\
+  Reproducibility & Environment and input pinning & Hashed lock-file, OCI image by
+  digest, fixed seeds, content-addressed run manifests, archived golden fixtures. \\
+  Supply chain & SBOM and provenance & CycloneDX SBOM per release; SLSA-style
+  build attestation; no runtime network access; Renovate for dependency updates. \\
+  Configuration & Schema-first, versioned & JSON Schema / Pydantic models;
+  unknown keys rejected; all constants named (notably \texttt{TRUNCATION\_PRIME=503}). \\
+  CI/CD & Gated pipeline & Lint $\rightarrow$ types $\rightarrow$ unit $\rightarrow$
+  property $\rightarrow$ integration $\rightarrow$ numerical audit $\rightarrow$
+  claim-lint $\rightarrow$ build $\rightarrow$ publish. \\
+  Documentation & Docs-as-code & LaTeX specification, ADRs, generated API docs,
+  changelog; examples executed as doctests. \\
+  Governance & ADRs and CODEOWNERS & Architecture changes require an ADR;
+  mathematical-semantics changes require review by the mathematical owner. \\
+  Release & Tag, archive, rollback & Signed tag, Zenodo-style archival with DOI,
+  release checklist, tested rollback to previous signed artefact. \\
+  \bottomrule
+\end{longtable}
+
+\section{System architecture}
+\subsection{Layered design}
+The core is pure and side-effect free; all nondeterminism and I/O live at the
+edges. This is what makes independent verification and fail-closed claim
+governance possible.
+
+\begin{lstlisting}
+L3  interfaces/    CLI, LaTeX/CSV report renderer, notebook adapters (non-prod)
+      |                       depends on
+L2  application/   use cases: compute_spectrum, run_experiment,
+      |            validate_manifest, render_compliance_matrix; ports (RNG, clock,
+      |            store, backend)
+      |                       depends on
+L1  domain/        primes, surrogate, multiset algebra, assumptions,
+      |            spectral operators, zeta/determinant, oscillator,
+      |            feedback iteration, diagnostics, epistemic types
+      |
+L0  shared/        numeric precision policy, config schema, claim registry,
+                   provenance record, error taxonomy
+
+infrastructure/  implements ports: NumPy/SciPy backend, mpmath oracle backend,
+                 HDF5/JSON artefact store, container entry point
+\end{lstlisting}
+
+\subsection{Design rules}
+\begin{enumerate}[label=D\arabic*,leftmargin=2em]
+  \item Domain functions are pure: no global state, no implicit RNG, no clock reads.
+  \item Every mathematical object carries its \texttt{EpistemicStatus}
+  (\texttt{FACT}, \texttt{CONJECTURE}, \texttt{HEURISTIC},
+  \texttt{NUMERICAL\_OBSERVATION}, \texttt{UNVERIFIED}).
+  \item Every numerical result carries an error estimate and the backend/precision
+  used to obtain it.
+  \item Assumptions are data, not comments: formal self-adjointness and
+  trace-class properties are \texttt{Assumption} records with
+  \texttt{status=UNPROVEN} and a citation to the source section.
+  \item Dependency inversion: domain depends only on \texttt{shared}; backends
+  implement ports declared in \texttt{application}.
+  \item Serialisation is strict and fail-closed: an unknown status label is a
+  hard error, never silently coerced.
+  \item Configuration is immutable after load; run manifests are content-addressed.
+  \item No module may import a gauge/Lattice namespace; enforced by an import-boundary
+  test.
+  \item Deterministic by default: fixed algorithms, fixed reduction order where
+  feasible, documented BLAS-thread policy.
+  \item Public API surface is minimal; internal helpers are private by convention
+  and by \texttt{\_\_all\_\_}.
+\end{enumerate}
+
+\section{Component specification}
+\subsection{Mapping from source to implementation}
+\begin{longtable}{p{2.6cm}p{4.0cm}p{4.6cm}p{4.1cm}}
+  \toprule
+  Source section & Component (module) & Key API & Verification \\
+  \midrule
+  \endhead
+  Definition of scalar surrogate &
+  \texttt{domain.surrogate} &
+  \texttt{PrimeIndex}, \texttt{SurrogateField} &
+  Exact-integer prime sieve tests; coefficient-sum identity \\
+  Commutativity of multiset product &
+  \texttt{domain.multiset} &
+  \texttt{commutative\_product}, \texttt{commutator} &
+  Property tests: commutativity, associativity, identity; $\texttt{commutator}=0$ \\
+  Non-mass-gap nature of primes &
+  \texttt{domain.primes} &
+  \texttt{prime\_infimum} &
+  Exact test returning $2$ with \texttt{FACT} label \\
+  Operator assumptions &
+  \texttt{domain.assumptions} &
+  \texttt{Assumption}, \texttt{AssumptionSet} &
+  Serialisation test: status cannot be upgraded to \texttt{PROVEN} \\
+  Regularised determinant identity &
+  \texttt{domain.spectral.determinant} &
+  \texttt{regularised\_det}, \texttt{zeta\_residual} &
+  50-digit mpmath oracle on fixtures; residual reported with label \\
+  Spectral lower bound &
+  \texttt{domain.spectral.bounds} &
+  \texttt{heuristic\_lower\_bound} &
+  Formula test; name constant $503$; \texttt{HEURISTIC} label assertion \\
+  Oscillator network + UV cutoff &
+  \texttt{domain.oscillator} &
+  \texttt{OscillatorSpectrum}, \texttt{zero\_point\_energy} &
+  Analytic harmonic-oscillator fixtures; cutoff convergence study \\
+  Mass-scale diagnostics &
+  \texttt{domain.diagnostics.mass} &
+  \texttt{MassScaleDiagnostic} &
+  Provenance assertion; illustrative-comparison renderer test \\
+  Feedback recursion &
+  \texttt{domain.feedback} &
+  \texttt{FeedbackIteration}, \texttt{ContractionMonitor} &
+  Positivity/trace preservation; contraction criterion test \\
+  Entropy / KL diagnostics &
+  \texttt{domain.diagnostics.info} &
+  \texttt{von\_neumann\_entropy}, \texttt{kl\_divergence} &
+  Known-distribution fixtures; stability near zero eigenvalues \\
+  Comparative framework matrix &
+  \texttt{shared.compliance} &
+  \texttt{ComplianceMatrix} &
+  Single-source-of-truth test; all statuses non-\texttt{PROVEN} where required \\
+  \bottomrule
+\end{longtable}
+
+\subsection{Prime-indexed scalar surrogate}
+The fundamental object is a labelled scalar amplitude
+\begin{equation}
+  A^{\mathrm{sur}}_{\mu}(x) \;=\; \sum_{i=1}^{N} c_i(x)\,p_i ,
+  \qquad p_1=2,\; p_2=3,\; p_3=5,\;\ldots
+\end{equation}
+where the index $\mu$ is an \emph{indexing label only} and must never be
+documented as a Lorentz index. Code identifiers use \texttt{surrogate\_amplitude}
+rather than \texttt{A\_mu} to prevent semantic drift. Primes are generated by a
+deterministic sieve with exact integers; coefficients are real or complex arrays
+with a declared dtype. Domain validation rejects non-positive indices,
+non-prime weights, and ragged coefficient shapes.
+
+\subsection{Commutative multiset algebra}
+\begin{equation}
+  p_i\,p_j = p_j\,p_i, \qquad [p_i,p_j]=0 .
+\end{equation}
+The algebra exposes a \texttt{commutator} operation whose result is identically
+zero; this is a \texttt{FACT} about the implementation and simultaneously a
+\emph{negative capability statement}: no $f^{abc}$ structure constants exist.
+Property tests sample thousands of index pairs and assert commutativity,
+associativity, and identity laws. An import-boundary test asserts that no
+non-Abelian structure-constant symbol is defined anywhere in the package.
+
+\subsection{Prime arithmetic versus physical mass}
+The arithmetic fact $\min_i p_i = p_1 = 2 > 0$ is stored as \texttt{FACT} with a
+guard that blocks any conversion into a physical energy scale. The code contains
+no dimensional-transmutation mechanism, no $\beta$-function, and no
+$\Lambda_{\rm QCD}$; a test verifies that the configuration schema has no key
+that could encode one.
+
+\subsection{Assumptions, determinant, and spectral bounds}
+The following records are implemented as data with fixed status:
+\begin{itemize}
+  \item \textbf{Assumption 1 (unproved):} $X(s)$ is densely defined, symmetric,
+  and self-adjoint on $\mathcal{D}(X)$ for $\operatorname{Re}s>1$.
+  \item \textbf{Assumption 2 (unproved):} $X(s)$ is trace class for
+  $\operatorname{Re}s>1$, so a regularised Fredholm determinant is defined.
+  \item \textbf{Conjecture (unproved):}
+  \begin{equation}
+    \det_{\mathrm{reg}}\!\bigl(I-X(s)\bigr) \;\stackrel{?}{=}\; \frac{C(s)}{\zeta(s)} ,
+    \qquad \text{status}=\texttt{CONJECTURE}.
+  \end{equation}
+  \item \textbf{Conditional heuristic:}
+  \begin{equation}
+    \inf \sigma(H'_{\infty}) \;\ge\; \Lambda_m \cdot 503^{\alpha} > 0 ,
+    \qquad \text{status}=\texttt{HEURISTIC}.
+  \end{equation}
+\end{itemize}
+The integer $503$ is the named constant \texttt{TRUNCATION\_PRIME} with an inline
+provenance comment and no units. Report renderers must print the status label
+adjacent to every displayed equation; a report missing labels fails its golden
+test. The analytic layer compares candidate determinants against a high-precision
+zeta evaluation and stores the residual, never a ``verification'' of the identity.
+
+\subsection{Scalar oscillator network and UV cutoff}
+\begin{equation}
+  H_{\mathrm{scalar}} = \sum_k \left[
+    -\frac{\hbar^2}{2m}\frac{\partial^2}{\partial q_k^2}
+    + \frac{1}{2}m\omega_k^2 q_k^2 \right],
+  \qquad
+  E_0 = \sum_k \frac{1}{2}\hbar\omega_k\, f(k/\Lambda_{\mathrm{UV}}) .
+\end{equation}
+The cutoff family $f$ is a selectable, documented, smooth function (default:
+exponential suppression) with tests for smoothness, monotonicity, and the
+limit $f\to 1$ as $\Lambda_{\mathrm{UV}}\to\infty$. This regularisation is
+labelled an \emph{ad hoc computational prescription}, explicitly not a
+field-theoretic renormalisation scheme. Zero-point energies are reported with
+truncation-error estimates obtained by comparing successive cutoff scales.
+
+\subsection{Mass-scale diagnostics and lattice comparison}
+The values $0.63\,\mathrm{GeV}$ and $1.50\,\mathrm{GeV}$ are stored as fixtures
+with \texttt{provenance=INTERNAL\_PARAMETERISATION}. The comparison against
+lattice glueball results is rendered from the machine-readable compliance
+matrix with a compulsory banner: \emph{illustrative comparison; no validation
+claimed}. The renderer test asserts that the banner survives every output format
+(\LaTeX{}, CSV, Markdown). No common plotting axis is produced without the banner.
+
+\subsection{Feedback recursion and information diagnostics}
+\begin{equation}
+  \rho_{n+1} = M(\rho_n) + \lambda\,F(\rho_n), \qquad
+  S(\rho) = -\operatorname{Tr}(\rho\ln\rho), \qquad
+  D_{\mathrm{KL}}(\rho_{n+1}\,\Vert\,\rho_n) .
+\end{equation}
+The iteration is implemented as a generic, bounded fixed-point engine with
+configurable stopping criteria. For linear $M$ with $\|M\|<1$ a contraction
+check is computed and reported as a \texttt{FACT} about the numerical scheme;
+otherwise convergence remains a \texttt{NUMERICAL\_OBSERVATION}. Density-matrix
+positivity and unit trace are enforced after each step (with a documented
+tolerance). Entropy and KL use log-stabilised eigenvalues so near-zero modes do
+not produce infinities. Any observed monotone decrease is tagged
+\texttt{NUMERICAL\_OBSERVATION} and is explicitly barred from use as a gap
+argument.
+
+\section{Verification and validation strategy}
+\subsection{Verification hierarchy}
+\begin{enumerate}[label=V\arabic*,leftmargin=2em]
+  \item \textbf{Exact layer:} identities over integers/rationals are checked with
+  \texttt{Fraction} or \texttt{sympy}; no floating point is trusted here.
+  \item \textbf{Oracle layer:} analytic quantities are cross-checked at 50 decimal
+  digits with \texttt{mpmath}; residuals are recorded, thresholds are tight but
+  realistic ($10^{-10}$ relative on the fixture set).
+  \item \textbf{Structural layer:} property tests for algebraic laws, schema
+  validation, epistemic-label propagation, and import boundaries.
+  \item \textbf{Regression layer:} golden fixtures with tolerances and hash of
+  the generating manifest; any drift requires an explicit, reviewed update.
+  \item \textbf{Reproducibility layer:} clean-container rebuild from scratch on
+  a second machine; bit-for-bit comparison where the backend permits, otherwise
+  tolerance-based comparison with the difference explained.
+\end{enumerate}
+
+\subsection{Test suites}
+\begin{table}[h]
+  \centering
+  \begin{tabular}{lll}
+    \toprule
+    Suite & Scope & Gate \\
+    \midrule
+    \texttt{tests/unit/} & Individual domain functions & 100\% pass, $\ge 90\%$ domain coverage \\
+    \texttt{tests/property/} & Algebraic laws, schema, labels & 100\% pass, $\ge 500$ examples/law \\
+    \texttt{tests/integration/} & Use-case pipelines & 100\% pass \\
+    \texttt{tests/regression/} & Golden numerical outputs & Within declared tolerances \\
+    \texttt{tests/negative/} & No gauge code, no forbidden claims & Must fail on violation \\
+    \texttt{tests/repro/} & Clean-room rebuild & Reproduces manifest digest \\
+    \bottomrule
+  \end{tabular}
+\end{table}
+
+\subsection{Numerical error budget}
+\begin{longtable}{p{4.0cm}p{3.0cm}p{8.3cm}}
+  \toprule
+  Quantity & Tolerance & Rationale \\
+  \midrule
+  \endhead
+  Prime sieve output & Exact & Integer arithmetic; no tolerance permitted \\
+  Multiset commutativity residual & $0$ (exact) & Algebraic identity \\
+  $\zeta(s)$ / determinant residual & $10^{-10}$ rel. & 50-digit oracle; difference is implementation error \\
+  Zero-point energy $E_0$ & $10^{-8}$ rel. plus cutoff trend & Truncation dominates; trend must decrease \\
+  Eigenvalues (small matrices) & $10^{-10}$ abs. & Dense LAPACK reference \\
+  Entropy / KL & $10^{-12}$ abs. & Log-stabilised implementation \\
+  Cross-BLAS reproducibility & $10^{-12}$ rel. & Reduction-order differences documented \\
+  \bottomrule
+\end{longtable}
+
+\section{CI/CD pipeline}
+\begin{longtable}{p{3.2cm}p{8.1cm}p{4.0cm}}
+  \toprule
+  Stage & Actions & Blocking condition \\
+  \midrule
+  \endhead
+  \texttt{precommit} & Format, lint, secret scan, commit-message check & Any finding \\
+  \texttt{types} & \texttt{mypy --strict}, \texttt{pyright strict} & Any error \\
+  \texttt{test} & Unit + property + integration on Python/OS/BLAS matrix & Any failure \\
+  \texttt{numerical} & Oracle residuals, golden fixtures, error-budget check & Out-of-tolerance result \\
+  \texttt{claims} & Forbidden-lexicon scan of code, docs, notes, generated tables & Any forbidden claim \\
+  \texttt{compliance} & Compliance-matrix consistency and label audit & Missing or upgraded status \\
+  \texttt{build} & Wheel/sdist, container by digest, SBOM, provenance attestation & Build failure / missing attestation \\
+  \texttt{repro} & Clean-room rebuild of a random fixture & Digest mismatch \\
+  \texttt{publish} & Signed tag, changelog, archive release & Any prior gate red \\
+  \bottomrule
+\end{longtable}
+Nightly jobs extend the matrix to optional backends and run longer convergence
+studies. A red gate blocks all merges; rollback is a signed revert plus a new
+patch release, never a manual state change.
+
+\section{Repository layout}
+All paths are relative to the \texttt{yang-mills} folder. No artefact is written
+outside this folder.
+\begin{lstlisting}
+yang-mills/
+  Yang-Mills Toy Model Revision Plan.txt        # read-only source input
+  Yang-Mills-Production-Implementation-Plan.tex # this document
+  ADR-001-Production-Grade-Spectral-Surrogate-Implementation.tex
+  pyproject.toml                 # PEP 621 metadata, pinned build backend
+  requirements.lock              # hashed, architecture-specific lock file
+  Dockerfile                     # reproducible OCI image
+  Makefile                       # make test / make audit / make release
+  src/pssm/
+    __init__.py  py.typed
+    shared/        precision.py config.py claims.py provenance.py errors.py
+                   compliance.py epistemic.py
+    domain/        primes.py surrogate.py multiset.py assumptions.py
+                   spectral/{operator,determinant,bounds}.py
+                   oscillator.py feedback.py
+                   diagnostics/{mass,info,spectrum}.py
+    application/   ports.py compute_spectrum.py run_experiment.py
+                   validate_manifest.py render_report.py
+    infrastructure/ numpy_backend.py mpmath_oracle.py artefact_store.py
+    interfaces/    cli.py report_latex.py report_csv.py
+  tests/           unit/ property/ integration/ regression/ negative/ repro/
+  configs/         experiments/*.json  schemas/*.json
+  docs/            mathematical-specification.tex api/ adr/ CHANGELOG.md
+  artifacts/       manifests/ golden/ sbom/ reports/   (content-addressed)
+  scripts/         audit_claims.py build_report.py verify_repro.py
+  .github/workflows/ci.yml release.yml
+  .pre-commit-config.yaml  CODEOWNERS  SECURITY.md
+\end{lstlisting}
+
+\section{Work breakdown and exit criteria}
+\begin{longtable}{p{1.1cm}p{3.4cm}p{7.1cm}p{3.7cm}}
+  \toprule
+  Phase & Deliverable & Scope & Exit criterion \\
+  \midrule
+  \endhead
+  P0 & Governance and scaffold & ADR, repo layout, CI skeleton, claim lexicon,
+  config schema, CODEOWNERS & Claim-linter rejects a seeded bad commit \\
+  P1 & Domain core & Primes, surrogate, multiset algebra, epistemic types,
+  assumptions & Exact and property suites green; import boundaries enforced \\
+  P2 & Spectral layer & Zeta/determinant oracle, heuristic bound, residuals &
+  Oracle residuals within budget; labels present in all outputs \\
+  P3 & Oscillator and mass diagnostics & Cutoff family, $E_0$, mass fixtures,
+  illustrative table & Convergence trend captured; banner survives all renderers \\
+  P4 & Feedback engine & Iteration, contraction monitor, entropy/KL,
+  density-matrix guards & Known-distribution fixtures and stability tests green \\
+  P5 & Reporting and traceability & Compliance matrix, LaTeX/CSV reports,
+  traceability matrix & Every source section mapped; report golden tests green \\
+  P6 & Hardening & Performance, SBOM, provenance, reproducibility, security &
+  All gates green on clean container; no critical CVEs \\
+  P7 & Release and handover & SemVer tag, archived release, changelog, final audit &
+  Signed artefact reproduced on second machine; audit signed off \\
+  \bottomrule
+\end{longtable}
+Estimates are deliberately omitted: phase length depends on the review capacity
+of the mathematical owner, which is the governing constraint, not code volume.
+
+\section{Quality gates / definition of done}
+\begin{longtable}{p{5.0cm}p{4.0cm}p{6.3cm}}
+  \toprule
+  Metric & Threshold & Check \\
+  \midrule
+  \endhead
+  Strict type coverage & 100\% of \texttt{src/} & \texttt{mypy --strict} \\
+  Lint/format findings & 0 & \texttt{ruff}, \texttt{pre-commit} \\
+  Domain line coverage & $\ge 90\%$ & \texttt{coverage.py} \\
+  Overall line coverage & $\ge 80\%$ & \texttt{coverage.py} \\
+  Property examples per law & $\ge 500$ & \texttt{Hypothesis} stats \\
+  Oracle residual & $\le 10^{-10}$ rel. & Numerical audit job \\
+  Reproducibility & 100\% of published fixtures & \texttt{make repro} \\
+  Forbidden claims & 0 & \texttt{scripts/audit\_claims.py} \\
+  Traceability coverage & 100\% of source sections & Matrix consistency test \\
+  Public API documentation & 100\% & Docstring + generated API check \\
+  SBOM and attestation & Present for every release & Build job \\
+  \bottomrule
+\end{longtable}
+
+\section{Risks and mitigations}
+\begin{longtable}{p{4.0cm}p{1.5cm}p{1.5cm}p{8.3cm}}
+  \toprule
+  Risk & Likelihood & Impact & Mitigation \\
+  \midrule
+  \endhead
+  Overclaiming in prose or figures & Medium & Critical & Mandatory status labels, claim lint,
+  negative tests, mandatory illustrative banners \\
+  Misreading $\mu$ as a Lorentz index & Medium & High & Renamed API symbols; documentation lint;
+  ADR glossary entry \\
+  Treating $p_i\ge 2$ as a mass gap & Medium & Critical & \texttt{FACT} guard on prime infimum;
+  no energy-scale conversion API; H7 review gate \\
+  Trace-class/self-adjointness assumed but used as proved & Medium & High &
+  \texttt{Assumption} records with frozen \texttt{UNPROVEN} status; serialisation fails closed \\
+  Numerical instability near determinant zeros & High & Medium & Oracle cross-check, residual
+  logging, condition-number warnings, no silent clamping \\
+  BLAS non-determinism & Medium & Medium & Documented thread policy, tolerance-based repro gate,
+  fixed reduction order in oracle path \\
+  Source citation [1] is an opaque drive link & High & Medium & Treat source as local immutable
+  input; record its SHA-256 in the manifest; flag citation rot in open questions \\
+  Dependency drift / CVEs & Medium & Medium & Hashed lock file, Renovate, SBOM, nightly audit \\
+  Scope creep toward gauge theory & Medium & Critical & H1--H3 negative tests, config key denylist,
+  ADR amendment required \\
+  \bottomrule
+\end{longtable}
+
+\section{Traceability matrix}
+\begin{longtable}{p{4.6cm}p{4.0cm}p{3.8cm}p{2.9cm}}
+  \toprule
+  Source content & Module & Test anchor & ADR decision \\
+  \midrule
+  \endhead
+  Executive summary / boundaries & \texttt{shared.claims}, \texttt{shared.compliance} &
+  \texttt{negative/test\_claims.py} & D-5, D-6, D-7 \\
+  Scalar surrogate definition & \texttt{domain.surrogate} & \texttt{unit/test\_surrogate.py} & D-1, D-2 \\
+  Commutativity / no non-Abelian term & \texttt{domain.multiset} &
+  \texttt{property/test\_multiset.py} & D-1, D-11 \\
+  Prime infimum is not a mass gap & \texttt{domain.primes} &
+  \texttt{unit/test\_primes.py} & D-5, D-11 \\
+  Formal assumptions & \texttt{domain.assumptions} & \texttt{unit/test\_assumptions.py} & D-5 \\
+  Regularised determinant conjecture & \texttt{domain.spectral.determinant} &
+  \texttt{regression/test\_det.py} & D-2, D-4 \\
+  Conditional lower-bound heuristic & \texttt{domain.spectral.bounds} &
+  \texttt{unit/test\_bounds.py} & D-5, D-8 \\
+  Oscillator and UV cutoff & \texttt{domain.oscillator} &
+  \texttt{integration/test\_oscillator.py} & D-4, D-8 \\
+  Mass diagnostics / lattice table & \texttt{domain.diagnostics.mass} &
+  \texttt{regression/test\_report.py} & D-6, D-7 \\
+  No lattice validation & \texttt{shared.compliance} & \texttt{negative/test\_no\_lattice.py} & D-11 \\
+  Feedback recursion & \texttt{domain.feedback} & \texttt{unit/test\_feedback.py} & D-2, D-4 \\
+  Entropy / KL interpretation & \texttt{domain.diagnostics.info} &
+  \texttt{unit/test\_info.py} & D-5, D-6 \\
+  Open questions & \texttt{docs/}, issue tracker & \texttt{compliance} audit & D-10, D-12 \\
+  \bottomrule
+\end{longtable}
+
+\section{Acceptance checklist}
+\begin{enumerate}[label=\(\square\), leftmargin=2em]
+  \item All seven epistemic constraints H1--H7 have an enforcing test and an owner.
+  \item A clean container reproduces every published number from a manifest digest.
+  \item Every conjecture, heuristic, and assumption is labelled in code, stored data, and rendered reports.
+  \item No module implements or imports gauge-theoretic, lattice, or continuum concepts; negative tests prove it.
+  \item The illustrative comparison banner appears with the lattice table in every output format.
+  \item The forbidden-claim lexicon scan reports zero hits on the entire repository.
+  \item The source input's SHA-256 is recorded in the release manifest.
+  \item The ADR is accepted, referenced by the changelog, and superseded only by another ADR.
+\end{enumerate}
+
+\section{Open questions carried from the source}
+The source document lists three legitimate mathematical open questions. They remain
+open in this implementation and are tracked as research issues, not as work items
+with promised solutions:
+\begin{enumerate}[label=OQ\arabic*,leftmargin=2em]
+  \item Under what precise conditions on $c_i(x)$ is $X(s)$ provably trace class,
+  so that $\det_{\mathrm{reg}}(I-X(s))$ defines an analytic function on
+  $\operatorname{Re}s>1$?
+  \item How do eigenvalues of prime-weighted finite matrices distribute as
+  $N\to\infty$?
+  \item Can the ad hoc feedback recursion be mapped onto a non-linear
+  optimisation algorithm with proven convergence bounds?
+\end{enumerate}
+Engineering follow-up: resolve the provenance of source citation [1] and replace
+the opaque link with an archived, hash-addressed copy.
+
+\appendix
+\section{Forbidden-claim lexicon (initial set)}
+\label{app:lexicon}
+The claim linter rejects the following patterns in any repository text or
+generated artefact unless wrapped in an explicit negation marker approved by
+the mathematical owner:
+\begin{itemize}
+  \item ``solution to the Yang--Mills mass gap problem'';
+  \item ``proof of the mass gap'' / ``mass gap proved'';
+  \item ``verified Wightman axioms'' / ``verified OS positivity'' / ``reflection positivity established'';
+  \item ``gauge invariant continuum limit'' in any affirmative context;
+  \item ``confirms QCD'' / ``validated by lattice QCD'' / ``matches glueball mass'';
+  \item ``physical mass scale from primes'' / ``dimensional transmutation in this model'';
+  \item ``entanglement entropy proves the gap''.
+\end{itemize}
+The lexicon is versioned in \texttt{shared/claims.py} and may only be relaxed by
+a superseding ADR with mathematical-owner approval.
+
+\section{Reference practices (non-normative)}
+\begin{itemize}
+  \item Semantic Versioning 2.0.0; Conventional Commits 1.0.0.
+  \item PEP 8, PEP 484, PEP 621, PEP 440 (Python packaging and typing).
+  \item FAIR Guiding Principles for scientific data management and stewardship.
+  \item ACM Artifact Review and Badging (reproducibility / reusability).
+  \item SLSA v1.0 supply-chain provenance; CycloneDX or SPDX SBOM.
+  \item ISO/IEC 25010 product-quality model (as a checklist, not a certification).
+\end{itemize}
+
+\end{document}

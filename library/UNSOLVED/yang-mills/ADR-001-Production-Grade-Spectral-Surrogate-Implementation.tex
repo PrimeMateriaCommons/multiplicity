@@ -1,0 +1,394 @@
+\documentclass[11pt,a4paper]{article}
+
+% -----------------------------------------------------------------------------
+% Self-contained ADR: standard CTAN packages only.
+% Build: pdflatex ADR-001-Production-Grade-Spectral-Surrogate-Implementation.tex
+% -----------------------------------------------------------------------------
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage[margin=2.2cm]{geometry}
+\usepackage{amsmath,amssymb}
+\usepackage{booktabs,longtable,array}
+\usepackage{xcolor}
+\usepackage{enumitem}
+\usepackage{listings}
+\usepackage{fancyhdr}
+\usepackage{hyperref}
+
+\hypersetup{
+  colorlinks=true,
+  linkcolor=blue!60!black,
+  urlcolor=blue!55!black,
+  pdftitle={ADR-001: Production-Grade Spectral Surrogate Implementation},
+  pdfsubject={Architecture decision record for the PSSM implementation},
+  pdfauthor={Research Engineering}
+}
+
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{\small\textsc{ADR-001 --- Production-Grade Spectral Surrogate}}
+\fancyhead[R]{\small Accepted --- 2026-11-22}
+\fancyfoot[L]{\small governs YM-PLAN-001 v1.0.0}
+\fancyfoot[R]{\small Page \thepage}
+
+\lstset{
+  basicstyle=\ttfamily\footnotesize,
+  columns=fullflexible,
+  keepspaces=true,
+  breaklines=true,
+  frame=single,
+  framerule=0.4pt,
+  rulecolor=\color{gray!60},
+  backgroundcolor=\color{gray!4},
+  xleftmargin=1em,
+  xrightmargin=1em,
+  aboveskip=0.8em,
+  belowskip=0.8em
+}
+
+\newcommand{\sourceDoc}{\texttt{Yang-Mills Toy Model Revision Plan.txt}}
+\newcommand{\pkg}{\texttt{pssm}}
+\newcommand{\planDoc}{\texttt{Yang-Mills-Production-Implementation-Plan.tex}}
+
+\title{\textbf{ADR-001: Production-Grade Reference Implementation\\of the Prime-Indexed Scalar Spectral Surrogate}}
+\author{Research Engineering\\PRISMA/AGI Workspace}
+\date{22 November 2026}
+
+\begin{document}
+\maketitle
+
+\begin{table}[h]
+  \centering
+  \begin{tabular}{ll}
+    \toprule
+    Field & Value \\
+    \midrule
+    ADR ID & ADR-001 \\
+    Title & Production-grade reference implementation of the PSSM toy model \\
+    Status & \textbf{Accepted} \\
+    Date & 2026-11-22 \\
+    Deciders & Project owner; Research engineering lead \\
+    Consulted & Mathematical owner (epistemic-boundary review) \\
+    Supersedes & None \\
+    Related & \planDoc{} (YM-PLAN-001 v1.0.0) \\
+    Tags & architecture, reproducibility, verification, claim-governance \\
+    Amendment rule & A new ADR supersedes this one; no silent edits to decisions D-1--D-12 \\
+    \bottomrule
+  \end{tabular}
+\end{table}
+
+\section{Context}
+The input document \sourceDoc{} is a deliberate revision of an earlier
+speculative framework. It demotes every ambitious statement to its proper
+epistemic status: the prime-indexed construction is a scalar, commutative,
+finite-dimensional toy model; it is not a gauge theory; no Wightman or
+Osterwalder--Schrader axioms are verified; no gauge-invariant continuum limit is
+established; and nothing in it solves or bears on the Clay Yang--Mills existence
+and mass gap problem. The document itself notes that the source of the original
+formulation is an opaque external link, that the integer $503$ is an arbitrary
+truncation threshold, and that the quoted GeV-scale values are internal
+parameterisations rather than QCD predictions.
+
+Turning such a document into maintainable software creates a specific risk
+profile that ordinary application engineering does not face:
+
+\begin{itemize}
+  \item \textbf{Epistemic drift.} A symbol named \texttt{A\_mu}, a comment saying
+  ``gap'', or a table placed next to lattice results can silently imply a
+  physical claim the mathematics does not support.
+  \item \textbf{Unstated assumptions.} Self-adjointness and trace-class
+  properties are expressly \emph{assumed}; code that treats them as established
+  would be more assertive than the source text.
+  \item \textbf{Unreproducible numerics.} Truncated spectral calculations with
+  ad hoc UV cutoffs are sensitive to precision, reduction order, and hidden
+  configuration. Numbers without manifests are unauditable.
+  \item \textbf{Documentation drift.} A compliance matrix maintained by hand
+  will eventually contradict the code or the source document.
+\end{itemize}
+
+At the same time, the work is a small, pure, finite-dimensional numerical
+library. Heavy distributed infrastructure would add failure modes without
+reducing any of the risks above. A decision is needed that fixes the engineering
+shape of the implementation before code is written, and that makes the
+epistemic boundaries enforceable rather than advisory.
+
+\section{Decision drivers}
+\begin{enumerate}[label=DD\arabic*,leftmargin=2em]
+  \item \textbf{P0 --- Epistemic safety.} It must be mechanically impossible for
+  the package or its reports to assert a mass-gap proof, QFT axiom verification,
+  or gauge/continuum result.
+  \item \textbf{P0 --- Reproducibility.} Every published number must be
+  regenerable from a pinned, hashed, self-contained input set on a clean machine.
+  \item \textbf{P1 --- Independent verification.} Algebraic identities and
+  analytic quantities must be checkable by an implementation path distinct from
+  the production path.
+  \item \textbf{P1 --- Traceability.} Each source-section claim must map to code,
+  tests, and this decision record, in both directions.
+  \item \textbf{P1 --- Maintainability.} Small typed surface, clear layering,
+  low review burden for the mathematical owner.
+  \item \textbf{P2 --- Performance.} Adequate speed for the declared truncation
+  regime without premature parallelism or exotic hardware.
+  \item \textbf{P2 --- Delivery speed and ecosystem fit.} Standard Python
+  tooling, no bespoke platform to operate.
+\end{enumerate}
+
+\section{Considered options}
+\begin{longtable}{p{3.0cm}p{5.6cm}p{6.7cm}}
+  \toprule
+  Option & Description & Assessment \\
+  \midrule
+  \endhead
+  \textbf{A. Exploratory script / notebook} & One script or notebook producing the
+  reported numbers, with prose disclaimers. & Fastest to start; zero enforcement of
+  boundaries; no reproducibility after environment drift; no independent oracle;
+  disclaimers detach from artefacts when copied. Rejected. \\
+  \textbf{B. Layered, typed, pinned research package} & Pure domain core in Python
+  with strict typing, hashed dependencies and container, test/verification
+  pyramid, machine-readable claim labels and compliance matrix, gated CI,
+  ADR-governed changes. & Meets all P0/P1 drivers with modest tooling; reviewable
+  by a small team; directly supports the plan's phases and gates. \textbf{Chosen}. \\
+  \textbf{C. Formal-methods-first (Lean/Coq) with extracted code} & Prove the
+  algebraic and convergence properties first, then extract executable code. &
+  Highest assurance for structural laws, but the source explicitly leaves the
+  central analytic properties unproved; formalising them is a research project,
+  not an implementation strategy, and would delay all numerical diagnostics.
+  Rejected as the primary path; retained as a future research option. \\
+  \textbf{D. Polyglot microservice platform} & Separate services for spectral
+  solving, reporting, and experiment tracking behind a message bus. & Adds
+  deployment, networking, and consistency failure modes to a single-process
+  numerical library; no driver requires horizontal scaling. Rejected. \\
+  \bottomrule
+\end{longtable}
+
+\section{Decision}
+We adopt \textbf{Option B}. The implementation is a single, layered, strictly
+typed Python package named \pkg{}, built and released with pinned dependencies,
+a verification pyramid, and automated claim governance. The following
+sub-decisions are binding; each is cross-referenced by the implementation plan.
+
+\begin{longtable}{p{1.0cm}p{4.3cm}p{6.0cm}p{4.0cm}}
+  \toprule
+  ID & Decision & Rationale & Plan gate / anchor \\
+  \midrule
+  \endhead
+  D-1 & Four-layer architecture: pure \texttt{domain}, use-case
+  \texttt{application}, \texttt{infrastructure} adapters, thin
+  \texttt{interfaces}; shared cross-cutting package. & Keeps mathematics testable
+  without I/O, lets the oracle backend be swapped, and prevents UI concerns from
+  leaking into definitions. & Design rules D1--D3; import-boundary test \\
+  D-2 & Python 3.12+, strict static typing, NumPy/SciPy for production paths,
+  \texttt{mpmath} at 50 digits as an independent oracle, exact rational arithmetic
+  for identities. & Standard ecosystem; two independent verification paths;
+  explicit precision policy instead of accidental float behaviour. & \texttt{mypy
+  --strict}; numerical audit stage \\
+  D-3 & Reproducibility by construction: hashed lock file, OCI image pinned by
+  digest, fixed seeds, content-addressed run manifests, archived golden fixtures. &
+  Directly addresses the opaque-provenance risk in the source. & \texttt{make
+  repro}; clean-room rebuild gate \\
+  D-4 & Verification pyramid: unit, property, integration, regression, plus a
+  dedicated numerical audit and declared error budget. & Detects algebraic drift
+  and floating-point surprises early; gives numerical tolerances explicit owners. &
+  Section~7 of the plan \\
+  D-5 & Mandatory epistemic status on every result, diagnostic, assumption,
+  and artefact; serialisation fails closed on unknown or upgraded labels. &
+  Makes the source's demotions executable and ensures assumptions are never
+  silently promoted to facts. & H5, H7; label audit test \\
+  D-6 & CI claim-linter plus compulsory illustrative banners in generated
+  tables/figures; versioned forbidden-claim lexicon. & Prevents overclaiming in
+  prose, commit messages, release notes, and rendered output, not just in code. &
+  \texttt{claims} CI stage; Appendix~A of the plan \\
+  D-7 & Machine-readable compliance matrix as the single source of truth for all
+  comparison tables and status statements. & Eliminates documentation drift by
+  construction. & \texttt{compliance} CI stage \\
+  D-8 & Schema-first, immutable configuration; all magic numbers named, in
+  particular \texttt{TRUNCATION\_PRIME = 503} with provenance comment; UV-cutoff
+  family selectable and documented. & The source stresses that $503$ has no
+  dynamical meaning and the cutoff is ad hoc; code must say so. & Config schema
+  tests; integration tests \\
+  D-9 & Gated CI/CD with SBOM, SLSA-style build attestation, Semantic Versioning,
+  signed tags, and tested rollback. & Production-grade supply-chain and release
+  hygiene without changing the mathematical surface. & Build and publish stages \\
+  D-10 & Docs-as-code: LaTeX mathematical specification, this ADR, generated API
+  reference, changelog; semantic changes to model statements require an ADR
+  amendment. & Keeps the epistemic contract aligned with code over time. &
+  Traceability matrix; release checklist \\
+  D-11 & No gauge-theory, lattice, renormalisation, or continuum code; negative
+  tests and configuration-key denylists enforce H1--H3. & Converts non-goals into
+  executable constraints. & \texttt{tests/negative/} \\
+  D-12 & No premature parallelism; deterministic default reduction order,
+  documented BLAS-thread policy, benchmark gates for $N \le 10^{4}$ modes. &
+  Preserves reproducibility while keeping the supported regime fast. & Repro and
+  benchmark gates \\
+  \bottomrule
+\end{longtable}
+
+\subsection{Status vocabulary}
+\begin{longtable}{p{3.8cm}p{11.5cm}}
+  \toprule
+  Label & Meaning and permitted usage \\
+  \midrule
+  \endhead
+  \texttt{FACT} & Exact, checkable statement about integers or the implementation
+  (e.g.\ $\min p_i = 2$, multiset commutativity). May be asserted without caveat. \\
+  \texttt{ASSUMPTION} / \texttt{UNPROVEN} & An input premise explicitly declared
+  unproved by the source (self-adjointness, trace class). Serialised as
+  \texttt{UNPROVEN}, a member of the \texttt{UNVERIFIED} family. Must be displayed
+  with its source-section reference. \\
+  \texttt{CONJECTURE} & Unproved formal identity, e.g.\ the regularised determinant
+  relation. Must never be rendered with an equality sign unqualified. \\
+  \texttt{HEURISTIC} & Conditional bound such as $\inf\sigma(H'_{\infty}) \ge
+  \Lambda_m\,503^{\alpha}$; valid only under stated assumptions. \\
+  \texttt{NUMERICAL\_OBSERVATION} & Finite-dimensional behaviour observed in a run
+  (e.g.\ entropy decrease). No continuum or physical interpretation may be attached. \\
+  \texttt{UNVERIFIED} & Umbrella status for anything not established; the safe
+  default when a new result type is introduced without an explicit label. \\
+  \bottomrule
+\end{longtable}
+
+\section{Consequences}
+\subsection{Positive}
+\begin{itemize}
+  \item The source document's caution becomes executable: a contributor cannot
+  accidentally turn a conjecture into a fact without changing frozen data and
+  failing a test.
+  \item Numbers are auditable end-to-end from a manifest digest, which is
+  especially important because the original formulation's citation is opaque.
+  \item Two independent numeric paths (production and high-precision oracle)
+  make residual reporting routine rather than exceptional.
+  \item The package is small enough for the mathematical owner to review in
+  full; layering keeps review focused.
+  \item All non-goals are tested, so scope creep toward gauge theory is caught
+  at merge time.
+\end{itemize}
+
+\subsection{Negative}
+\begin{itemize}
+  \item More upfront engineering: schema, claim registry, CI matrix, and
+  provenance tooling must exist before the first scientific result is trusted.
+  \item Strict typing and dual numeric paths add development time and require
+  familiarity with both NumPy and \texttt{mpmath}.
+  \item Some results cannot be called ``verified'' even when numerically stable;
+  reports must carry qualifiers that may feel verbose.
+  \item Oracle comparisons add CI runtime and require version-pinned precision
+  behaviour.
+\end{itemize}
+
+\subsection{Neutral}
+\begin{itemize}
+  \item The repository remains a research artefact with a toy model, not a
+  physics library; naming and documentation must continue to say so.
+  \item Formal verification (Option C) remains available as a later,
+  research-driven ADR; this decision does not foreclose it.
+  \item No user-facing service is implied; the interface is a CLI plus generated
+  reports.
+\end{itemize}
+
+\section{Compliance with source boundaries}
+\begin{longtable}{p{0.9cm}p{4.0cm}p{4.0cm}p{6.4cm}}
+  \toprule
+  ID & Source boundary & Enforcing decision & Verification \\
+  \midrule
+  \endhead
+  H1 & No 4D quantum Yang--Mills theory & D-1, D-11 & Negative import/symbol test;
+  API review \\
+  H2 & Axioms not verified & D-5, D-7 & Compliance matrix statuses; no axiom
+  computation exists \\
+  H3 & No continuum limit & D-8, D-11 & Config-key denylist; negative test \\
+  H4 & No prize claim & D-6 & Claim-linter on all text and generated artefacts \\
+  H5 & Assertions labelled & D-5 & Serialisation fail-closed test; label audit \\
+  H6 & Units with provenance & D-5, D-7 & Fixture provenance assertion \\
+  H7 & Primes are not a mass scale & D-5, D-11 & \texttt{FACT}-guard; no energy
+  conversion API \\
+  \bottomrule
+\end{longtable}
+
+\section{Risks and mitigations}
+\begin{longtable}{p{4.2cm}p{11.1cm}}
+  \toprule
+  Risk & Mitigation \\
+  \midrule
+  \endhead
+  Contributors bypass labels for convenience & Frozen schema, CODEOWNERS review,
+  CI label audit; no escape hatch except an ADR amendment. \\
+  Determinism lost through BLAS or concurrency & D-12 policy, tolerance-based
+  repro gate, documented reduction order in oracle path. \\
+  Claim lexicon becomes stale & Versioned lexicon in \texttt{shared/claims.py};
+  review at every release; negation markers require mathematical-owner approval. \\
+  High-precision oracle disagrees with production path & Treated as a defect,
+  not a tolerance negotiation; residual budgets change only via reviewed fixture update. \\
+  Source citation [1] remains unverifiable & Archive the local input by SHA-256 in
+  every release manifest; track replacement of the link as an open question. \\
+  Formal-methods ambition resurfaces mid-project & Route through a new ADR with
+  explicit scope and schedule impact; do not mix with implementation phases. \\
+  \bottomrule
+\end{longtable}
+
+\section{Acceptance criteria}
+This decision is considered successfully implemented when all of the following
+hold on a clean machine:
+\begin{enumerate}[label=AC\arabic*,leftmargin=2em]
+  \item \texttt{make audit} passes: strict types, lint, all test suites, numerical
+  audit, claim lint, and compliance audit.
+  \item A clean-container rebuild reproduces every published fixture digest.
+  \item Every emitted result object and report table carries an epistemic status;
+  no forbidden claim appears anywhere in the repository.
+  \item Negative tests confirm the absence of gauge, lattice, continuum, and
+  renormalisation constructs.
+  \item The compliance matrix reproduces the source document's comparative
+  framework with unchanged statuses, and the illustrative banner is present.
+  \item The release artefact contains a signed tag, SBOM, provenance attestation,
+  and the SHA-256 of \sourceDoc{}.
+\end{enumerate}
+
+\section{Follow-ups and open questions}
+\begin{enumerate}[label=F\arabic*,leftmargin=2em]
+  \item Resolve the provenance of source citation [1] and replace the opaque link
+  with an archived, hash-addressed copy.
+  \item Keep the three source open questions (trace-class conditions, eigenvalue
+  asymptotics, convergence bounds for the feedback recursion) as research issues;
+  do not schedule them as promised deliverables.
+  \item Evaluate, in a separate ADR, whether a Lean formalisation of the
+  commutative algebra layer is worth pursuing after P1 of the plan.
+  \item Review the forbidden-claim lexicon and error budget at each minor release.
+\end{enumerate}
+
+\section{Traceability and references}
+\begin{itemize}
+  \item Input: \sourceDoc{} (local, read-only; SHA-256 recorded at release).
+  \item Governing plan: \planDoc{} (YM-PLAN-001 v1.0.0), especially
+  Sections~2--3, 6--8, and 12.
+  \item Standards and practices: Semantic Versioning 2.0.0; Conventional Commits
+  1.0.0; PEP 8/484/621/440; FAIR Guiding Principles; ACM Artifact Review and
+  Badging; SLSA v1.0; CycloneDX/SPDX SBOM.
+  \item Decisions D-1--D-12 are referenced by the traceability matrix in
+  Section~13 of the plan.
+\end{itemize}
+
+\appendix
+\section{Glossary}
+\begin{description}
+  \item[PSSM] Prime-Indexed Spectral Surrogate Model; the implementation codename
+  and Python package \pkg{}.
+  \item[Surrogate amplitude] The labelled scalar quantity
+  $A^{\mathrm{sur}}_{\mu}(x)=\sum_i c_i(x)p_i$; the index $\mu$ is a label, not
+  a spacetime or Lorentz index.
+  \item[Compliance matrix] Machine-readable record of which axiomatic or physical
+  requirements are present, absent, or unverified in the toy model.
+  \item[Claim lint] Automated scan for language that overstates the epistemic
+  status of a result.
+  \item[Oracle path] An independent, high-precision or exact computation used
+  only to check residuals, never shipped as the default solver.
+\end{description}
+
+\section{Decision-log}
+\begin{longtable}{p{2.3cm}p{2.6cm}p{10.4cm}}
+  \toprule
+  Date & Version & Change \\
+  \midrule
+  \endhead
+  2026-11-22 & 1.0.0 & Initial accepted decision; establishes Option B and
+  decisions D-1--D-12. \\
+  \bottomrule
+\end{longtable}
+
+\end{document}

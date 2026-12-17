@@ -1,0 +1,171 @@
+The Lean 4 formalization architecture for Quiver representations and Schur's Lemma within the Multiplicity Theory framework models distributed node topologies and orthogonal state isolation.
+
+---
+
+### 1. Quiver Representation Structure (`QuiverRep.lean`)
+
+In Multiplicity Theory, quivers formalize exact message-passing topologies and state-transition vectors across sovereign nodes, where vertices represent local node memory spaces and arrows represent validated state-transition operators.
+
+```lean
+namespace MultiplicityTheory.Quiver
+
+-- Directed graph structure for node network topology
+class Quiver (V : Type u) (E : Type v) where
+  source : E → V
+  target : E → V
+
+variable {V E : Type} [Quiver V E] (K : Type) [Field K]
+
+-- Quiver representation assigning vector spaces to vertices and linear maps to arrows
+structure QuiverRep where
+  vertexSpace : V → Type u_1
+  [addCommGroup : ∀ v, AddCommGroup (vertexSpace v)]
+  [module : ∀ v, Module K (vertexSpace v)]
+  arrowMap : ∀ e : E, vertexSpace (Quiver.source e) →ₗ[K] vertexSpace (Quiver.target e)
+
+-- Morphism of quiver representations (natural transformation)
+structure QuiverHom (R S : QuiverRep K) where
+  homComponent : ∀ v, R.vertexSpace v →ₗ[K] S.vertexSpace v
+  commutes : ∀ e : E, 
+    S.arrowMap e ∘ₗ homComponent (Quiver.source e) = 
+    homComponent (Quiver.target e) ∘ₗ R.arrowMap e
+
+end MultiplicityTheory.Quiver
+
+```
+
+---
+
+### 2. Schur's Lemma and Intertwiners (`SchurLemma.lean`)
+
+Schur's Lemma enforces strict structural isolation between orthogonal state channels in prime-indexed tensor networks ($\Lambda_m$). It guarantees that distinct, non-isomorphic execution streams cannot cross-contaminate state, providing the algebraic foundation for cryptographic envelope sealing.
+
+```lean
+namespace MultiplicityTheory.Representation
+
+variable {G : Type} [Group G] (K : Type) [Field K]
+
+-- Abstract group representation space
+structure Rep where
+  carrier : Type u
+  [addCommGroup : AddCommGroup carrier]
+  [module : Module K carrier]
+  action : G → carrier ≃ₗ[K] carrier
+  action_mul : ∀ g h v, action (g * h) v = action g (action h v)
+  action_one : ∀ v, action (1 : G) v = v
+
+-- Intertwining operator (G-equivariant map)
+structure Intertwiner (V W : Rep K) where
+  toLinearMap : V.carrier →ₗ[K] W.carrier
+  equivariant : ∀ (g : G) (v : V.carrier), 
+    toLinearMap (V.action g v) = W.action g (toLinearMap v)
+
+-- Irreducibility condition
+def IsIrreducible (V : Rep K) : Prop :=
+  ∀ (U : Submodule K V.carrier), (∀ g v, v ∈ U → V.action g v ∈ U) → (U = ⊥ ∨ U = ⊤)
+
+-- Formal skeleton of Schur's Lemma for algebraically closed fields
+theorem schurs_lemma [IsAlgClosed K] {V W : Rep K} 
+  (hV : IsIrreducible K V) (hW : IsIrreducible K W) 
+  (f : Intertwiner K V W) :
+  (f.toLinearMap = 0) ∨ (∃ (inv : W.carrier →ₗ[K] V.carrier), 
+    ∀ v, inv (f.toLinearMap v) = v ∧ ∀ w, f.toLinearMap (inv w) = w) := 
+sorry
+
+end MultiplicityTheory.Representation
+
+```
+
+---
+```rust
+// rust/kani_harnesses/quiver_invariants_harness.rs
+
+use kani;
+
+/// Represents a vertex state within a quiver transition network,
+/// bounded by prime-indexed tensor capacity constraints (Lambda_m).
+#[derive(Copy, Clone, Debug)]
+pub struct QuiverVertexState {
+    pub node_id: u32,
+    pub potential: i64,
+    pub capacity_bound: i64,
+}
+
+/// Represents a directed arrow (edge) carrying a linear transition operator
+/// with scaling factor `weight`.
+#[derive(Copy, Clone, Debug)]
+pub struct QuiverArrow {
+    pub source_id: u32,
+    pub target_id: u32,
+    pub weight: i32,
+}
+
+/// Executes a bounded state propagation step across a quiver arrow,
+/// verifying that transition invariants and capacity bounds are preserved.
+pub fn propagate_state(source: &QuiverVertexState, arrow: &QuiverArrow) -> Result<i64, &'static str> {
+    // Enforce quiver source consistency
+    if source.node_id != arrow.source_id {
+        return Err("Source mismatch in quiver transition");
+    }
+
+    // Compute linear transition map: target_potential = source.potential * weight
+    // Guard against overflow and capacity violations
+    let propagated = match source.potential.checked_mul(arrow.weight as i64) {
+        Some(val) => val,
+        None => return Err("Integer overflow during state propagation"),
+    };
+
+    if propagated.abs() > source.capacity_bound {
+        return Err("State propagation violated Lambda_m capacity boundary");
+    }
+
+    Ok(propagated)
+}
+
+#[kani::proof]
+pub fn verify_quiver_transition_invariants() {
+    // Symbolic inputs for verification within bounded operational ranges
+    let source_id: u32 = kani::any();
+    let target_id: u32 = kani::any();
+    
+    let potential: i64 = kani::any();
+    kani::assume(potential >= -1000 && potential <= 1000);
+
+    let capacity_bound: i64 = kani::any();
+    kani::assume(capacity_bound >= 1 && capacity_bound <= 5000);
+
+    let weight: i32 = kani::any();
+    kani::assume(weight >= -5 && weight <= 5);
+
+    let source = QuiverVertexState {
+        node_id: source_id,
+        potential,
+        capacity_bound,
+    };
+
+    let arrow = QuiverArrow {
+        source_id,
+        target_id,
+        weight,
+    };
+
+    match propagate_state(&source, &arrow) {
+        Ok(result_potential) => {
+            // Invariant 1: Resulting state magnitude must not exceed capacity bound
+            assert!(result_potential.abs() <= source.capacity_bound);
+            
+            // Invariant 2: Zero potential maps to zero potential
+            if source.potential == 0 {
+                assert_eq!(result_potential, 0);
+            }
+        }
+        Err(_err) => {
+            // Failure paths must strictly correspond to out-of-bound conditions or overflow
+            let expected_overflow = source.potential.checked_mul(arrow.weight as i64).is_none();
+            let expected_bound_exceeded = (source.potential.saturating_mul(arrow.weight as i64)).abs() > source.capacity_bound;
+            assert!(expected_overflow || expected_bound_exceeded);
+        }
+    }
+}
+
+```
