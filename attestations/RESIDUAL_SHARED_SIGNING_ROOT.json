@@ -1,0 +1,16 @@
+{
+  "schema": "av/residual/v1",
+  "residual_id": "RESIDUAL_SHARED_SIGNING_ROOT",
+  "layer": "operator",
+  "severity": "medium",
+  "status": "open",
+  "target": "per-chain signing keys (declared), shared root accepted as by-design pending migration",
+  "description": "One ML-DSA-87 private key (~/.av-keys/ml-dsa-87-private.pem) is the signing root for three chains: prime-kuramoto, architectural-vectors, multiplicity.av. The docs chain uses a separate documentation-steward key.",
+  "blast_radius": "One key compromise invalidates ML-DSA-87 attribution for all three chains; custody is per-key, not per-chain.",
+  "immediate_fix": "None for sharing — custody fix is chmod 0600 (done, RESIDUAL_OPERATOR_KEY_CUSTODY). Sharing requires key generation + re-signing.",
+  "declared_target": "Per-chain keys: one ML-DSA-87 key per chain (3 keys total). Migration is not a precondition for the transposition being citable.",
+  "alternative_accepted": "Shared signing root documented as by-design; blast radius = the three chains.",
+  "related_contracts": ["prime-kuramoto", "architectural-vectors", "multiplicity-ontological-foundations"],
+  "source_scripts": ["compute-and-sign-kappa.mjs", "sign-kappa-bundle.mjs"],
+  "recorded_at": "2026-12-17"
+}

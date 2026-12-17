@@ -1,14 +1,14 @@
 # multiplicity.av Verification Report
 
-- **Timestamp:** `2026-12-17T13:19:29.353692+00:00`
+- **Timestamp:** `2026-12-17T14:50:21.182022+00:00`
 - **Final Verdict:** **PASSED**
-- **Total Duration:** `505.45 ms`
+- **Total Duration:** `976.16 ms`
 
 | Check | Name | Status | Duration | Summary |
 |---|---|---|---|---|
-| `AUDIT` | Fail-closed repository audit | **PASSED** | 109.22 ms | Audit checks passed. |
-| `S5` | S5 tensor-header and cone-check verification | **PASSED** | 33.88 ms | [S5.8] PASS: transmission mismatch negative control rejected |
-| `TYPEWRITER` | Typewriter deterministic rendering tests | **PASSED** | 361.41 ms | 8 passed in 0.03s |
+| `AUDIT` | Fail-closed repository audit | **PASSED** | 175.43 ms | Audit checks passed. |
+| `S5` | S5 tensor-header and cone-check verification | **PASSED** | 51.56 ms | [S5.8] PASS: transmission mismatch negative control rejected |
+| `TYPEWRITER` | Typewriter deterministic rendering tests | **PASSED** | 743.08 ms | 8 passed in 0.05s |
 
 ## Diagnostics
 
@@ -49,5 +49,5 @@ Audit checks passed.
 - **Exit code:** `0`
 ```text
 ........                                                                 [100%]
-8 passed in 0.03s
+8 passed in 0.05s
 ```
