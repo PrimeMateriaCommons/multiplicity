@@ -2,7 +2,8 @@
   "schema": "av/contracts-manifest/v1",
   "verdict": "NOT_EVALUATED",
   "transmission_classifications": {
-    "Multiplicity Ontological Foundations.md": "local"
+    "Multiplicity Ontological Foundations.md": "local",
+    "Multiplicity Matrix Vector Dynamics.md": "local"
   },
   "entries": [
     {
@@ -10,6 +11,15 @@
       "source": "contracts/Multiplicity Ontological Foundations.md",
       "anchor": "contracts/multiplicity.av",
       "source_hash": "sha256:aad51b463bed704587311d8d20d2d526c5f6d00061978c1e9d573255a97906c6",
+      "source_type": "doc",
+      "phase": "S0",
+      "verdict": "NOT_EVALUATED"
+    },
+    {
+      "id": "multiplicity-matrix-vector-dynamics",
+      "source": "contracts/Multiplicity Matrix Vector Dynamics.md",
+      "anchor": "contracts/multiplicity-matrix-vector-dynamics.av",
+      "source_hash": "sha256:2ca503fd33220304af522bdf8d85acb98c10e4dbd97db8c8e59fca7477ef43ea",
       "source_type": "doc",
       "phase": "S0",
       "verdict": "NOT_EVALUATED"

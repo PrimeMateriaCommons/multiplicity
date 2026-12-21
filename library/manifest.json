@@ -38,6 +38,13 @@
       "path": "library/docs",
       "type": "reference-corpus",
       "verdict": "NOT_EVALUATED"
+    },
+    {
+      "name": "multiplicity-matrix-vector-dynamics",
+      "path": "library/multiplicity-matrix-vector-dynamics",
+      "type": "doc-contract-component",
+      "language_pack": "language/multiplicity@1.0.0",
+      "verdict": "NOT_EVALUATED"
     }
   ]
 }

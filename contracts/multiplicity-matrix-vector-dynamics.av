@@ -1,0 +1,33 @@
+{
+  "schema": "av/contract/v1",
+  "contract_id": "multiplicity-matrix-vector-dynamics",
+  "source_type": "doc",
+  "source_path": "contracts/Multiplicity Matrix Vector Dynamics.md",
+  "source_hash": "sha256:2ca503fd33220304af522bdf8d85acb98c10e4dbd97db8c8e59fca7477ef43ea",
+  "phase": "S0",
+  "status": "source-bound",
+  "date": "2026-12-21",
+  "preserved_verdict": "NOT_EVALUATED",
+  "description": "Comprehensive Analysis of Multiplicity Matrix Multiplication and Vector Operator Dynamics — prime-encoded outer-product interaction matrices, prime Graph Laplacian spectral theory, eigenvalue degeneracy and controllability, Bauer–Fike perturbation identity preservation, and the Lean 4 / Kani formal verification pipeline for matrix-vector operators.",
+  "anchor_kappa": "",
+  "acceptance_criteria": [
+    "source_hash matches sha256(canonical Multiplicity Matrix Vector Dynamics.md)",
+    "prime multiset encoding Phi(m) = product p_i^(e_i) is strictly injective over finite multisets (Fundamental Theorem of Arithmetic)",
+    "outer-product interaction matrix M = p * p^T is real symmetric, rank-one, positive semidefinite, non-zero eigenvalue lambda_1 = ||p||_2^2 with eigenvector p",
+    "prime Graph Laplacian L = D - p * p^T has null vector e = (1,...,1)^T; non-zero eigenvalues strictly interlace diagonal degree entries D_ii",
+    "eigenvalue degeneracy: 1 <= mu_G(lambda_i) <= mu_A(lambda_i); defective eigenvalues require Jordan form",
+    "network controllability: minimum driver nodes n_D = max_q mu_q(A) bounded by geometric multiplicity of structural zero eigenvalues",
+    "Bauer–Fike disjoint disk identity preservation: ||E||_2 < 0.5 / kappa_0(V) guarantees perturbed eigenvalues retain unique prime labels",
+    "iterative squaring D -> D^2 preserves spectral projections P_i = e_i * e_i^T and ordering, magnitude diverges to infinity",
+    "verification pipeline: Lean 4 kernel soundness, Aeneas/Hax extraction, rustc semantics, Kani bounded model checking up to unwinding depth U",
+    "MCP verification tools: verify_lean_spec, extract_rust_hax, run_kani_verification, synthesize_verification_report",
+    "excised claims flagged: quantum speedup via prime basis relabeling is unitary-equivalent (no complexity change); prime-power moduli N = p^k are Shor-factored",
+    "sources are primary literature / public references, versioned in sources section"
+  ],
+  "inputs": {
+    "contract_source": "contracts/Multiplicity Matrix Vector Dynamics.md"
+  },
+  "outputs": {
+    "component": "library/multiplicity-matrix-vector-dynamics.av"
+  }
+}

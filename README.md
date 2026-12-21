@@ -12,6 +12,8 @@ Architecural Vectors (`.av`) transposition of the multiplicity project.
 |---|---|
 | `contracts/Multiplicity Ontological Foundations.md` | Source contract (canonical `.md`) |
 | `contracts/multiplicity.av` | Compiled anchor (`.av` → `.md` binding) |
+| `contracts/Multiplicity Matrix Vector Dynamics.md` | Source contract (canonical `.md`) |
+| `contracts/multiplicity-matrix-vector-dynamics.av` | Compiled anchor (`.av` → `.md` binding) |
 | `contracts/manifest.json` | Contracts manifest |
 | `language/multiplicity@1.0.0/lexicon.toml` | Language pack manifest (`@1.0.0`, `theory_kappa`) |
 | `language/multiplicity@1.0.0/entries/tier-exact/` | Tier 1 exact entries (12: multiset, multiset_monad, fta_bijection, representation_ring, dim_spin_j, fock_space, k0_representation_ring, groz_gp_completion, semimodule_monad, giry_monad, provenance_semiring, peter_weyl) |
@@ -20,6 +22,7 @@ Architecural Vectors (`.av`) transposition of the multiplicity project.
 | `language/multiplicity@1.0.0/entries/position/` | Position note (1: multiplicity_as_ontology) |
 | | **Total: 21 glossary entries + 4 tier READMEs** |
 | `library/multiplicity.av` | Component manifest |
+| `library/multiplicity-matrix-vector-dynamics.av` | Library component `.av` for the dynamics contract |
 | `library/manifest.json` | Library manifest |
 | `scripts/audit.sh` | Fail-closed repository audit |
 | `scripts/s5-markdown-hook.py` | S5 tensor-header and cone-check verifier |

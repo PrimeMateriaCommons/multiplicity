@@ -1,0 +1,19 @@
+{
+  "schema": "av/component/v1",
+  "name": "multiplicity-matrix-vector-dynamics",
+  "type": "doc-contract-component",
+  "source_path": "library/multiplicity-matrix-vector-dynamics",
+  "language_pack": "language/multiplicity@1.0.0",
+  "digests": {},
+  "verdict": "NOT_EVALUATED",
+  "source_contract": "contracts/Multiplicity Matrix Vector Dynamics.md",
+  "source_contract_anchor": "contracts/multiplicity-matrix-vector-dynamics.av",
+  "source_hash": "sha256:e19e5c0e95b85a23ecced7a0b7548cc175996f80cfd6ac5079804eda4b47fdae",
+  "glossary": {
+    "package": "lexlean.std.multiplicity",
+    "version": "1.0.0",
+    "language": "1.2",
+    "tier_count": 4,
+    "axiom_policy": "theory_kappa"
+  }
+}
