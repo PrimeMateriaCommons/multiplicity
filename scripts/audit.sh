@@ -2,6 +2,10 @@
 set -euo pipefail
 
 # Fail-closed repository audit script for apps/multiplicity.av
+# Canonicalization (audit.sh computes sha256 over this exact form):
+#   BOM strip -> CRLF/LF normalize -> per-line trailing-whitespace strip
+#   -> single trailing newline.  scripts/audit.sh recomputes this;
+#   any .md -> .av source_hash must match it.
 AV_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)"
 echo "Auditing ${AV_DIR}"
 

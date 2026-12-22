@@ -1,0 +1,50 @@
+name: multiplicity.av Audit
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  audit:
+    name: Fail-closed audit + binding checks
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Setup Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Pin toolchain (reproducibility)
+        run: |
+          export LC_ALL=C
+          export SOURCE_DATE_EPOCH=0
+          export PYTHONHASHSEED=0
+
+      - name: Run fail-closed audit (manifest source_hash binds, attestations, library components)
+        run: bash scripts/audit.sh
+
+      - name: Run verdict schema tests
+        run: python3 scripts/test-verdict-schema.py
+
+      - name: Run MCP parity tests
+        run: python3 scripts/test-mcp-parity.py
+
+      - name: Publish job summary
+        if: always()
+        run: |
+          echo "## Audit results" >> "$GITHUB_STEP_SUMMARY"
+          echo "scripts/audit.sh + test-verdict-schema.py + test-mcp-parity.py" >> "$GITHUB_STEP_SUMMARY"
