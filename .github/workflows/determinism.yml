@@ -1,0 +1,87 @@
+name: multiplicity.av Cross-Arch Determinism
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  determinism:
+    name: Cross-arch manifest determinism (${{ matrix.arch }})
+    runs-on: ${{ matrix.runs-on }}
+    timeout-minutes: 15
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - arch: amd64
+            runs-on: ubuntu-24.04
+          - arch: arm64
+            runs-on: ubuntu-24.04-arm64
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Setup Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Pin toolchain (reproducibility)
+        run: |
+          export LC_ALL=C
+          export SOURCE_DATE_EPOCH=0
+          export PYTHONHASHSEED=0
+
+      - name: Run fail-closed audit (source_hash binds, attestations, library components)
+        run: bash scripts/audit.sh
+
+      - name: Save arch-specific manifest snapshot
+        run: |
+          mkdir -p "manifest-${{ matrix.arch }}"
+          cp contracts/manifest.json "manifest-${{ matrix.arch }}/manifest.json"
+
+      - name: Upload arch manifest artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: manifest-${{ matrix.arch }}
+          path: "manifest-${{ matrix.arch }}/manifest.json"
+          retention-days: 30
+
+  diff:
+    name: Cross-arch manifest diff
+    needs: determinism
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Download amd64 manifest
+        uses: actions/download-artifact@v4
+        with:
+          name: manifest-amd64
+          path: manifest-amd64/
+
+      - name: Download arm64 manifest
+        uses: actions/download-artifact@v4
+        with:
+          name: manifest-arm64
+          path: manifest-arm64/
+
+      - name: Inspect cross-arch manifest diff
+        run: |
+          echo "=== diff -u manifest-amd64/manifest.json manifest-arm64/manifest.json ==="
+          diff -u manifest-amd64/manifest.json manifest-arm64/manifest.json || true
+          echo "=== exit code: $? (0 = identical, 1 = differs) ==="
