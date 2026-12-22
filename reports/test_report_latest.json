@@ -1,7 +1,7 @@
 {
-  "timestamp": "2026-12-22T11:26:49.113626+00:00",
+  "timestamp": "2026-12-22T11:27:51.594561+00:00",
   "final_verdict": "PASSED",
-  "total_duration_ms": 493.14,
+  "total_duration_ms": 516.38,
   "checks": [
     {
       "id": "AUDIT",
@@ -9,7 +9,7 @@
       "cmd": "bash scripts/audit.sh",
       "status": "PASSED",
       "exit_code": 0,
-      "duration_ms": 106.03,
+      "duration_ms": 117.22,
       "summary": "Audit checks passed.",
       "stdout": "Auditing /run/media/multiplic/AGI1/archi-vectors/02_crates/multiplicity\nVerified 1 cone_state attestation record(s) in attestations/.\nVerified 2 manifest entries, 1 attestation record(s), 7 library components, language pack multiplicity@1.0.0 (0 binding warnings).\nVERDICT SCHEMA PASS: 6 valid + 9 fail-closed rejections verified.\n  - closed: produced_by=fixture\n  - closed_negation: produced_by=fixture\n  - open_under_budget: produced_by=fixture\n  - unattempted: produced_by=fixture\nMCP mode: wrapper of av check (surface parity verified; content parity tautological).\nCoverage: 4/6 cone_states covered; invalid_object and unreachable deferred.\nScope: verifies MCP wrapper serialization on fixture inputs; kernel verdict correctness is verified at the source.\nFixture parity: 4/4. Real-tool parity: skipped (av-sdk binary not built).\nPARITY PASS: 4/4 outcome classes verified (surface + conditional schema).\nAudit checks passed.\n",
       "stderr": ""
@@ -20,7 +20,7 @@
       "cmd": "python3 scripts/s5-markdown-hook.py",
       "status": "PASSED",
       "exit_code": 0,
-      "duration_ms": 33.63,
+      "duration_ms": 33.55,
       "summary": "[S5.8] PASS: transmission mismatch negative control rejected",
       "stdout": "[S5.1/S5.2] PASS: 1/1 headers present and recomputed == declared (1/2 files tracked)\n[S5.3/S5.4] PASS: adjacency edges=0, ||G||_1 = 0.0000 < 1.0\n[S5.5] PASS: non-contractive negative control rejected (||G||_1 = 1.2000 >= 1.0)\n[S5.6] PASS: reducible negative control rejected (file_tensor == sum(sub_parts))\n[S5.7] PASS: transmission labels validated on all headers\n[S5.8] PASS: transmission mismatch negative control rejected\n",
       "stderr": "[S5.1] NOTE: 1/2 files have tensor headers; 1 not yet tracked\n"
@@ -31,7 +31,7 @@
       "cmd": "python3 -m pytest typewriter/tests/test_typewriter.py -q",
       "status": "PASSED",
       "exit_code": 0,
-      "duration_ms": 351.38,
+      "duration_ms": 363.61,
       "summary": "8 passed in 0.03s",
       "stdout": "........                                                                 [100%]\n8 passed in 0.03s\n",
       "stderr": ""
