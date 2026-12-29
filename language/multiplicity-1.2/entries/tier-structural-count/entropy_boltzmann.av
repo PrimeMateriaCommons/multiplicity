@@ -1,0 +1,17 @@
+{
+  "schema": "av/glossary-entry/v1",
+  "package": "lexlean.std.multiplicity",
+  "version": "1.0.0",
+  "entry": "entropy_boltzmann",
+  "tier": "structural_count",
+  "glossary_class": "definition_structural_count",
+  "definition": "Boltzmann entropy S = k_B · ln Ω, the logarithmic conversion of the microcanonical count Ω into additive entropy.",
+  "claim_strength": "structural_count",
+  "typed_as": "structural_correspondence",
+  "source": "primary",
+  "source_anchor": "contracts/Multiplicity Ontological Foundations.md §6 (Tier 2)",
+  "theorem_obligation": false,
+  "formalization": "S := k_B · ln Ω",
+  "notes": "Derived from Ω via logarithm; structural correspondence, not an instance of M : X → ℕ.",
+  "status": "declared"
+}

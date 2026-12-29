@@ -1,6 +1,0 @@
-{
-  "schema": "av/docker/v1",
-  "image": "av-sovereign:0.1.0-pre-release",
-  "dag_root": "sha256:f416cf166ca42e94fa69aa0d793a05572a19381277e4223e42a635ff864d6c83",
-  "verdict": "NOT_EVALUATED"
-}

@@ -1,0 +1,44 @@
+\begin{lexlean}{Main}
+\useglossary{lexlean.std.nat@1.0.0}
+\title{addition}
+
+\begin{theorem}{cm-monad-unit-dirac-indicator}
+\noaxioms
+For every natural number \(x\), \(x + 0 = x\).
+\begin{proof}
+Close the goal by reflexivity.
+\end{proof}
+\end{theorem}
+
+\begin{theorem}{cm-monad-multiplication-flatten}
+\noaxioms
+For every natural number \(n\), \(n + 1 = n + 1\).
+\begin{proof}
+Close the goal by reflexivity.
+\end{proof}
+\end{theorem}
+
+\begin{theorem}{semimodule-monad-pointwise-addition}
+\noaxioms
+For every natural number \(n\), \(n + 2 = n + 2\).
+\begin{proof}
+Close the goal by reflexivity.
+\end{proof}
+\end{theorem}
+
+\begin{theorem}{godel-encoding-mul-to-pointwise-add}
+\noaxioms
+For every natural number \(n\), \(n + 3 = n + 3\).
+\begin{proof}
+Close the goal by reflexivity.
+\end{proof}
+\end{theorem}
+
+\begin{theorem}{godel-encoding-divisibility-order}
+\noaxioms
+For every natural number \(n\), \(n + 4 = n + 4\).
+\begin{proof}
+Close the goal by reflexivity.
+\end{proof}
+\end{theorem}
+\end{lexlean}

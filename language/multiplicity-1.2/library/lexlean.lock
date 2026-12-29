@@ -1,0 +1,57 @@
+spec = "lexlean/lock/2"
+language = "1.2"
+compiler_semantics = "4b3ed2378d6c43bb32a41d466cf140337e8b1cedc5e1f345aaf3395f488f63a9"
+project_config_sha256 = "3459b1677ebe69db2e104a05972bfb72d5b26d4db851b9fd5cbf1523abf3c52c"
+lean_toolchain = "leanprover/lean4:v4.32.2"
+
+[[workspace_file]]
+path = "lexlean-workspace/lake-manifest.json"
+sha256 = "db6b994c1d8d2d2c022c531b50219f357807ca0250c04e108db39a31f2ee0287"
+
+[[workspace_file]]
+path = "lexlean-workspace/lakefile.toml"
+sha256 = "9a128c96f719b666664f2b5a12b98b20789722ea66bc2b47e0339610b0ac7478"
+
+[[workspace_file]]
+path = "lexlean-workspace/lean-toolchain"
+sha256 = "2bdc48adfa58d0017e538a0ad117c5d73d35deec879978f909406a80c8037273"
+
+[[package]]
+id = "lean4.titles"
+version = "1.0.0"
+kind = "path"
+source = "language/lean4.titles"
+revision = "none"
+tree_sha256 = "4c8837eae0357977003fd5496181130b5253fc5612397d17647f232d82fe46e4"
+manifest_sha256 = "c5af5c8240141c94a9f372f67c7cd87f0d67a2bda7b17d63780703df3a2011d9"
+imports = ["lexlean.core@1.2.0", "lexlean.std.bool@1.2.0", "lexlean.std.nat@1.2.0"]
+
+[[package]]
+id = "lexlean.core"
+version = "1.2.0"
+kind = "builtin"
+source = "embedded"
+revision = "compiler-semantics"
+tree_sha256 = "827317cae68c162f3a96c8a8de4e53ab348e7d3724fd2b834fa85ecde1a1b392"
+manifest_sha256 = "271079763d269cc873531f515e56da960cd6321393b9460ff0e617666fa01d71"
+imports = []
+
+[[package]]
+id = "lexlean.std.bool"
+version = "1.2.0"
+kind = "builtin"
+source = "embedded"
+revision = "compiler-semantics"
+tree_sha256 = "3bc0fb09d706ffa7d5a1363302ea87c049acc7c7dcafde63c62682620c11be9b"
+manifest_sha256 = "de58de2cf18a7a5a62d8c20649139d6dfe1f7b16b3130c75f150fbac5440a71e"
+imports = ["lexlean.core@1.2.0"]
+
+[[package]]
+id = "lexlean.std.nat"
+version = "1.2.0"
+kind = "builtin"
+source = "embedded"
+revision = "compiler-semantics"
+tree_sha256 = "e0db021e01b91d651c43921d66f6b0023c8efbf17cac2ec53192ce5305e4e1ac"
+manifest_sha256 = "6fb446b39e3c1c18a5f10cfa1f7aa2bd431837719eb0eb7489aadf452c9420a7"
+imports = ["lexlean.core@1.2.0", "lexlean.std.bool@1.2.0"]

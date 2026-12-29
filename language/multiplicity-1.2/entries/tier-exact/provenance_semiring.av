@@ -1,0 +1,18 @@
+{
+  "schema": "av/glossary-entry/v1",
+  "package": "lexlean.std.multiplicity",
+  "version": "1.0.0",
+  "entry": "provenance_semiring",
+  "tier": "exact",
+  "glossary_class": "definition_and_theorem",
+  "definition": "A K-relation annotates every tuple t with semiring element K(t); addition represents alternative computation paths (union), multiplication represents joint steps (join). Bag semantics = ℕ-semiring.",
+  "claim_strength": "exact",
+  "axiom_policy": "\\exactaxioms",
+  "forbidden_axioms_audited": ["propext", "Quot.sound", "Classical.choice", "sorryAx", "*.native_decide.ax_*"],
+  "source": "primary",
+  "source_anchor": "contracts/Multiplicity Ontological Foundations.md §2",
+  "theorem_obligation": true,
+  "formalization": "K-relation: t ↦ K(t) ∈ (K, +, *, 0, 1)",
+  "notes": "Bag semantics under provenance semirings are concrete Eilenberg–Moore semimodule constructions tracking causal history.",
+  "status": "declared"
+}

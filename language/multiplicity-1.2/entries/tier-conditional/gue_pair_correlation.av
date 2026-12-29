@@ -1,0 +1,17 @@
+{
+  "schema": "av/glossary-entry/v1",
+  "package": "lexlean.std.multiplicity",
+  "version": "1.0.0",
+  "entry": "gue_pair_correlation",
+  "tier": "conditional",
+  "glossary_class": "annotation_conditional",
+  "definition": "GUE pair-correlation density p(0, u) ~ (π²/3)·u² as u → 0 (Dyson level repulsion); matches spacing statistics of high-lying non-trivial zeros of ζ(s) in computed ranges.",
+  "claim_strength": "conditional",
+  "annotation": "statistical evidence, not proof",
+  "source": "primary",
+  "source_anchor": "contracts/Multiplicity Ontological Foundations.md §4 (Tier 3)",
+  "theorem_obligation": false,
+  "formalization": "p(0, u) ~ (π²/3)·u² as u → 0",
+  "notes": "Empirical/statistical evidence for local simple zeros; does not prove global zero simplicity or the Hilbert–Pólya conjecture.",
+  "status": "declared"
+}

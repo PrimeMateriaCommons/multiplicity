@@ -8,4 +8,9 @@
 **/.pytest_cache/
 *.log
 **/target/
+**/node_modules/
+**/dist/
+*.py[cod]
+language/multiplicity-1.2/library/library.zip
+language/multiplicity-1.2/library/library II.zip
 library/moon-shooting/

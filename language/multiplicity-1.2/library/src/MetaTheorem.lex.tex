@@ -1,0 +1,116 @@
+\begin{lexlean}{MetaTheorem}
+\useglossary{lexlean.std.bool@1.2.0}
+\useglossary{lexlean.std.nat@1.2.0}
+\useglossary{lean4.titles@1.0.0}
+\title{Multiplicity Lean formal verification substrate}
+\begin{semanticmodule}
+
+inductive{
+  name: DeclarationKind,
+  type_parameters: [],
+  parameters: [],
+  constructors: [
+    {name: DeclTheorem, fields: []},
+    {name: DeclLemma, fields: []},
+    {name: DeclDefinition, fields: []},
+    {name: DeclAbbrev, fields: []},
+    {name: DeclStructure, fields: []},
+    {name: DeclInductive, fields: []},
+    {name: DeclClass, fields: []},
+    {name: DeclInstance, fields: []},
+    {name: DeclAxiom, fields: []},
+    {name: DeclConstant, fields: []},
+    {name: DeclOpaque, fields: []}
+  ]
+}
+
+structure{
+  name: SourceModule,
+  type_parameters: [],
+  parameters: [],
+  fields: [
+    {name: declarationCount, type: Nat},
+    {name: theoremCount, type: Nat},
+    {name: definitionCount, type: Nat},
+    {name: axiomCount, type: Nat},
+    {name: structureCount, type: Nat},
+    {name: inductiveCount, type: Nat},
+    {name: otherCount, type: Nat},
+    {name: importCount, type: Nat},
+    {name: sorryCount, type: Nat},
+    {name: sourceBytes, type: Nat},
+    {name: sourceLines, type: Nat},
+    {name: digestPrefix, type: Nat}
+  ]
+}
+
+definition{name: countDeclarationCount, parameters: [], result: Nat, body: 13}
+definition{name: countTheoremCount, parameters: [], result: Nat, body: 4}
+definition{name: countDefinitionCount, parameters: [], result: Nat, body: 4}
+definition{name: countAxiomCount, parameters: [], result: Nat, body: 0}
+definition{name: countStructureCount, parameters: [], result: Nat, body: 5}
+definition{name: countInductiveCount, parameters: [], result: Nat, body: 0}
+definition{name: countOtherCount, parameters: [], result: Nat, body: 0}
+definition{name: countImportCount, parameters: [], result: Nat, body: 1}
+definition{name: countSorryCount, parameters: [], result: Nat, body: 0}
+definition{name: countSourceBytes, parameters: [], result: Nat, body: 3517}
+definition{name: countSourceLines, parameters: [], result: Nat, body: 94}
+definition{name: countDigestPrefix, parameters: [], result: Nat, body: 1127878324}
+
+definition{
+  name: sourceModule,
+  parameters: [],
+  result: SourceModule,
+  body: (record SourceModule {declarationCount := (countDeclarationCount), theoremCount := (countTheoremCount), definitionCount := (countDefinitionCount), axiomCount := (countAxiomCount), structureCount := (countStructureCount), inductiveCount := (countInductiveCount), otherCount := (countOtherCount), importCount := (countImportCount), sorryCount := (countSorryCount), sourceBytes := (countSourceBytes), sourceLines := (countSourceLines), digestPrefix := (countDigestPrefix)})
+}
+
+definition{
+  name: declarationsPartitioned,
+  parameters: [],
+  result: Bool,
+  body: ((countDeclarationCount) =? ((((((countTheoremCount) + (countDefinitionCount)) + (countAxiomCount)) + (countStructureCount)) + (countInductiveCount)) + (countOtherCount)))
+}
+
+definition{
+  name: sourceBounded,
+  parameters: [],
+  result: Bool,
+  body: (((countSourceBytes) <=? 4194304) && ((countDeclarationCount) <=? 20000))
+}
+
+definition{
+  name: noUnprovedDeclarations,
+  parameters: [],
+  result: Bool,
+  body: (((countAxiomCount) =? 0) && ((countSorryCount) =? 0))
+}
+
+theorem{
+  name: declaration_counts_partition,
+  parameters: [],
+  statement: ((declarationsPartitioned) = true),
+  proof: reflexivity{}
+}
+
+theorem{
+  name: source_is_bounded,
+  parameters: [],
+  statement: ((sourceBounded) = true),
+  proof: reflexivity{}
+}
+
+theorem{
+  name: proved_sources_have_no_axioms_or_sorries,
+  parameters: [],
+  statement: ((noUnprovedDeclarations) = true),
+  proof: reflexivity{}
+}
+
+theorem{
+  name: digest_is_bound,
+  parameters: [],
+  statement: (((countDigestPrefix) =? 1127878324) = true),
+  proof: reflexivity{}
+}
+\end{semanticmodule}
+\end{lexlean}

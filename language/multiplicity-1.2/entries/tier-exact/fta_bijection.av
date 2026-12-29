@@ -1,0 +1,18 @@
+{
+  "schema": "av/glossary-entry/v1",
+  "package": "lexlean.std.multiplicity",
+  "version": "1.0.0",
+  "entry": "fta_bijection",
+  "tier": "exact",
+  "glossary_class": "definition_and_theorem",
+  "definition": "Exact bijection between finite-support prime-multiplicity functions e : P → ℕ and positive integers ℕ⁺: n = Π_{p∈P} p^{e(p)}. Multiplication ↦ functional addition; divisibility ↦ pointwise order; GCD ↦ pointwise min; LCM ↦ pointwise max.",
+  "claim_strength": "exact",
+  "axiom_policy": "\\exactaxioms",
+  "forbidden_axioms_audited": ["propext", "Quot.sound", "Classical.choice", "sorryAx", "*.native_decide.ax_*"],
+  "source": "primary",
+  "source_anchor": "contracts/Multiplicity Ontological Foundations.md §1",
+  "theorem_obligation": true,
+  "formalization": "e : P → ℕ finite support ≃ n ∈ ℕ⁺",
+  "notes": "Foundation of Gödel numbering; group completion of (ℕ⁺, *) yields (ℚ_{>0}, *) via e : P → ℤ with sign generator.",
+  "status": "declared"
+}

@@ -1,0 +1,6 @@
+name = "multiplicity_ontological_foundations_host"
+version = "0.1.0"
+defaultTargets = ["MultiplicityOntologicalFoundationsHost"]
+
+[[lean_lib]]
+name = "MultiplicityOntologicalFoundationsHost"

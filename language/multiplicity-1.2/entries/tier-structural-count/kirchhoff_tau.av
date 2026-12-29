@@ -1,0 +1,17 @@
+{
+  "schema": "av/glossary-entry/v1",
+  "package": "lexlean.std.multiplicity",
+  "version": "1.0.0",
+  "entry": "kirchhoff_tau",
+  "tier": "structural_count",
+  "glossary_class": "definition_structural_count",
+  "definition": "τ(G) = number of spanning trees of graph G, given exactly by the Kirchhoff Matrix–Tree theorem — a count, not a multiplicity M : X → ℕ.",
+  "claim_strength": "structural_count",
+  "typed_as": "count",
+  "source": "primary",
+  "source_anchor": "contracts/Multiplicity Ontological Foundations.md §6 (Tier 2)",
+  "theorem_obligation": false,
+  "formalization": "τ(G) ∈ ℕ",
+  "notes": "Exact combinatorial counting theorem; distinct from multiplicity mapping.",
+  "status": "declared"
+}

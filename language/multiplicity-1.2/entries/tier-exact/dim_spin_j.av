@@ -1,0 +1,18 @@
+{
+  "schema": "av/glossary-entry/v1",
+  "package": "lexlean.std.multiplicity",
+  "version": "1.0.0",
+  "entry": "dim_spin_j",
+  "tier": "exact",
+  "glossary_class": "definition_and_theorem",
+  "definition": "For SU(2), the irreducible representation V_j indexed by spin j ∈ {0, 1/2, 1, 3/2, …} has dimension dim V_j = 2j + 1. In a spherically symmetric Hamiltonian this is the energy-level degeneracy.",
+  "claim_strength": "exact",
+  "axiom_policy": "\\exactaxioms",
+  "forbidden_axioms_audited": ["propext", "Quot.sound", "Classical.choice", "sorryAx", "*.native_decide.ax_*"],
+  "source": "primary",
+  "source_anchor": "contracts/Multiplicity Ontological Foundations.md §3",
+  "theorem_obligation": true,
+  "formalization": "dim V_j = 2j + 1",
+  "notes": "Zeeman effect splits 2j+1 degeneracy into 2j+1 sublevels under axial magnetic field; Zeeman itself is Tier 3 illustration, see tier-conditional/zeeman_illustration.",
+  "status": "declared"
+}

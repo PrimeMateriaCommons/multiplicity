@@ -1,0 +1,18 @@
+{
+  "schema": "av/glossary-entry/v1",
+  "package": "lexlean.std.multiplicity",
+  "version": "1.0.0",
+  "entry": "peter_weyl",
+  "tier": "exact",
+  "glossary_class": "definition_and_theorem",
+  "definition": "Peter–Weyl theorem: any finite-dimensional unitary representation V of compact G decomposes uniquely as V = ⨁_{λ∈Irr(G)} V_λ^{⊕ m_λ}, with m : Irr(G) → ℕ a finite-support multiplicity function.",
+  "claim_strength": "exact",
+  "axiom_policy": "\\exactaxioms",
+  "forbidden_axioms_audited": ["propext", "Quot.sound", "Classical.choice", "sorryAx", "*.native_decide.ax_*"],
+  "source": "primary",
+  "source_anchor": "contracts/Multiplicity Ontological Foundations.md §3",
+  "theorem_obligation": true,
+  "formalization": "V ≅ ⨁_{λ∈Irr(G)} V_λ^{⊕ m_λ}; m : Irr(G) → ℕ finite support",
+  "notes": "Direct sums form additive commutative monoid; its Grothendieck completion is R(G) = K₀(Rep(G)).",
+  "status": "declared"
+}

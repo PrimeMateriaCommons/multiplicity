@@ -1,0 +1,18 @@
+{
+  "schema": "av/glossary-entry/v1",
+  "package": "lexlean.std.multiplicity",
+  "version": "1.0.0",
+  "entry": "representation_ring",
+  "tier": "exact",
+  "glossary_class": "definition_and_theorem",
+  "definition": "The representation ring R(G) = K₀(Rep(G)) is the Grothendieck group completion of the additive commutative monoid of direct sums of irreducible representations, with tensor product as multiplication.",
+  "claim_strength": "exact",
+  "axiom_policy": "\\exactaxioms",
+  "forbidden_axioms_audited": ["propext", "Quot.sound", "Classical.choice", "sorryAx", "*.native_decide.ax_*"],
+  "source": "primary",
+  "source_anchor": "contracts/Multiplicity Ontological Foundations.md §3",
+  "theorem_obligation": true,
+  "formalization": "R(G) := K₀(Rep(G)) = Gr(⊕-monoid of Irr(G)), multiplication = ⊗",
+  "notes": "Distinct from groz_gp_completion (the functor on CMon); representation_ring is the exact-category construction R(G) = K₀(Rep(G)).",
+  "status": "declared"
+}

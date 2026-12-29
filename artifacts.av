@@ -8,7 +8,7 @@
   },
   "artifacts": {
     "av-cli": {
-      "version": "0.1.0",
+      "version": "1.5.5",
       "release": "pre-release",
       "primary_hash": "sha256:d9166169f7e5e3113601c97c1bc726f35f3041a5c3745e3cecea76c2a9838ea6",
       "secondary_hash": "sha256:7a9058440660a7ca87747d8c441ce359543dc757daa6152d51071eaef67d1888",
@@ -26,5 +26,6 @@
       "s9_signature": "attestations/s9-governance.sig"
     }
   },
-  "version": "0.1.0-pre-release"
+  "version": "1.5.5",
+  "claim_class": "empirical"
 }

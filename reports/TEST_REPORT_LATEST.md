@@ -1,14 +1,14 @@
 # multiplicity.av Verification Report
 
-- **Timestamp:** `2026-12-22T11:27:51.594561+00:00`
+- **Timestamp:** `2026-12-29T20:35:10.075055+00:00`
 - **Final Verdict:** **PASSED**
-- **Total Duration:** `516.38 ms`
+- **Total Duration:** `789.62 ms`
 
 | Check | Name | Status | Duration | Summary |
 |---|---|---|---|---|
-| `AUDIT` | Fail-closed repository audit | **PASSED** | 117.22 ms | Audit checks passed. |
-| `S5` | S5 tensor-header and cone-check verification | **PASSED** | 33.55 ms | [S5.8] PASS: transmission mismatch negative control rejected |
-| `TYPEWRITER` | Typewriter deterministic rendering tests | **PASSED** | 363.61 ms | 8 passed in 0.03s |
+| `AUDIT` | Fail-closed repository audit | **PASSED** | 123.45 ms | Audit checks passed. |
+| `S5` | S5 tensor-header and cone-check verification | **PASSED** | 41.98 ms | [S5.8] PASS: transmission mismatch negative control rejected |
+| `TYPEWRITER` | Typewriter deterministic rendering tests | **PASSED** | 622.68 ms | 8 passed in 0.04s |
 
 ## Diagnostics
 
@@ -16,7 +16,7 @@
 - **Command:** `bash scripts/audit.sh`
 - **Exit code:** `0`
 ```text
-Auditing /run/media/multiplic/AGI1/archi-vectors/02_crates/multiplicity
+Auditing /run/media/multiplic/AGI2/07_projects/05_systems/archi-vectors/apps/architectural-vectors/multiplicity
 Verified 1 cone_state attestation record(s) in attestations/.
 Verified 2 manifest entries, 1 attestation record(s), 7 library components, language pack multiplicity@1.0.0 (0 binding warnings).
 VERDICT SCHEMA PASS: 6 valid + 9 fail-closed rejections verified.
@@ -51,5 +51,5 @@ Audit checks passed.
 - **Exit code:** `0`
 ```text
 ........                                                                 [100%]
-8 passed in 0.03s
+8 passed in 0.04s
 ```

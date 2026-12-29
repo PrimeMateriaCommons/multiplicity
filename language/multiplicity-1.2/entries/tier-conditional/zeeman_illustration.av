@@ -1,0 +1,17 @@
+{
+  "schema": "av/glossary-entry/v1",
+  "package": "lexlean.std.multiplicity",
+  "version": "1.0.0",
+  "entry": "zeeman_illustration",
+  "tier": "conditional",
+  "glossary_class": "annotation_conditional",
+  "definition": "Zeeman effect: external magnetic field H_z splits the SU(2) degeneracy 2j+1 into 2j+1 energy sublevels ΔE = g·μ_B·m_j·H_z, m_j ∈ {−j, …, j}.",
+  "claim_strength": "conditional",
+  "annotation": "illustrates Tier 1 representation-theoretic degeneracy; not a Tier 1 claim",
+  "source": "primary",
+  "source_anchor": "contracts/Multiplicity Ontological Foundations.md §3 (Tier 3 illustration)",
+  "theorem_obligation": false,
+  "formalization": "ΔE = g·μ_B·m_j·H_z",
+  "notes": "Placed under Tier 3 as an illustration of Tier 1 structure, not as a Tier 1 claim. dim V_j = 2j+1 (Tier 1) is the exact claim; Zeeman is the physical illustration.",
+  "status": "declared"
+}
